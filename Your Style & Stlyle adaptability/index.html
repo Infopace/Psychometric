@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Leadership Style & Adaptability · Your Style & Style adaptability</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #f5f7fa;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      padding: 12px 16px;
+      color: #1e293b;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    button, input, textarea { font: inherit; }
+
+    .brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #d0d7de;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.5px;
+      background: #1e293b;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 40px;
+    }
+    .logo-text {
+      font-weight: 700;
+      font-size: 18px;
+      color: #0b1e33;
+    }
+    .logo-text span { font-weight: 300; color: #4b5a6f; }
+    .brand-nav {
+      display: flex;
+      gap: 20px;
+      font-weight: 500;
+      font-size: 13px;
+      color: #2d3a4f;
+    }
+    .brand-nav a {
+      text-decoration: none;
+      color: #1e293b;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+      transition: 0.2s;
+    }
+    .brand-nav a:hover, .brand-nav .active { border-bottom-color: #1e293b; }
+    .brand-nav .active { font-weight: 700; }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.02);
+      padding: 16px 16px 20px;
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e9edf2;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+    .card-header h2 {
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.3px;
+      color: #0b1e33;
+    }
+    .badge {
+      background: #eef2f6;
+      padding: 4px 14px;
+      border-radius: 40px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e293b;
+      white-space: nowrap;
+    }
+
+    .progress-container {
+      background: #f0f3f7;
+      border-radius: 60px;
+      height: 6px;
+      width: 100%;
+      margin: 4px 0 12px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      background: #1e293b;
+      height: 6px;
+      border-radius: 60px;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: #3d4e66;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 3px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label {
+      font-weight: 600;
+      font-size: 12px;
+      color: #1e2a3d;
+      letter-spacing: 0.3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .req { color: #b91c1c; font-weight: 700; }
+    .form-input {
+      height: 38px;
+      border: 1px solid #d0d7de;
+      border-radius: 10px;
+      padding: 0 12px;
+      font-size: 13px;
+      background: #fff;
+      transition: 0.2s;
+      width: 100%;
+    }
+    .form-input:focus {
+      outline: 2px solid #1e293b;
+      outline-offset: 1px;
+      border-color: transparent;
+    }
+    .form-input.input-invalid { border-color: #b91c1c; outline: 2px solid rgba(185,28,28,0.25); }
+    .phone-wrap { display: flex; align-items: stretch; }
+    .phone-prefix {
+      background: #f0f3f7;
+      border: 1px solid #d0d7de;
+      border-right: none;
+      border-radius: 10px 0 0 10px;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      font-weight: 600;
+      font-size: 13px;
+      color: #1e293b;
+    }
+    .phone-wrap .form-input { border-radius: 0 10px 10px 0; }
+    .form-error { color: #b91c1c; font-size: 11px; margin-top: 2px; display: none; }
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 8px 0 2px;
+    }
+    .consent-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #1e293b;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .consent-label {
+      font-size: 13px;
+      color: #2d3a4f;
+      line-height: 1.4;
+    }
+    .consent-label a {
+      color: #1e293b;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #1e293b;
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+      letter-spacing: 0.2px;
+    }
+    .btn:hover:not(:disabled) { background: #0b1e33; transform: scale(0.98); }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      background: #a0afbe;
+    }
+    .btn-full { width: 100%; }
+    .btn-secondary {
+      background: transparent;
+      color: #1e293b;
+      border: 1px solid #d0d7de;
+    }
+    .btn-secondary:hover:not(:disabled) { background: #f0f3f7; }
+    .btn svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2; fill: none; }
+
+    .resume-card {
+      background: #f8fafc;
+      border-left: 4px solid #1e293b;
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .resume-card p { font-weight: 500; color: #1e293b; font-size: 13px; }
+    .resume-card .actions { display: flex; gap: 8px; }
+
+    .hdr-strip {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      gap: 10px;
+    }
+    .hdr-instructions { flex: 1; }
+    .hdr-instructions strong {
+      display: block;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: #0b1e33;
+    }
+    .hdr-instructions ol {
+      font-size: 12px;
+      color: #2d3a4f;
+      padding-left: 18px;
+      line-height: 1.5;
+      margin: 0;
+    }
+    .hdr-instructions li { margin-bottom: 1px; }
+
+    /* VERTICAL SCALE with numbering */
+    .hdr-scale { display: flex; flex-direction: column; gap: 3px; width: 100%; }
+    .hdr-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+    }
+    .hdr-cell, .hdr-score, .hdr-subtotal {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #d0d7de;
+      background: #f8fafc;
+      font-weight: 600;
+      font-size: 10px;
+      color: #1e293b;
+      border-radius: 4px;
+      padding: 4px 2px;
+      flex: 1;
+      min-height: 28px;
+      text-align: center;
+    }
+    .hdr-cell {
+      background: #f0f3f7;
+      font-weight: 700;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .hdr-score, .hdr-subtotal {
+      background: #eef2f6;
+      border-color: #c8d0d8;
+      font-weight: 700;
+    }
+    .hdr-score { flex: 0.5; }
+    .hdr-subtotal {
+      flex: 0.5;
+      background: #1e293b;
+      color: #fff;
+      border-color: #1e293b;
+    }
+    .hdr-label {
+      font-weight: 600;
+      font-size: 10px;
+      color: #3d4e66;
+      min-width: 60px;
+      flex-shrink: 0;
+      text-align: right;
+      padding-right: 6px;
+    }
+    /* numbered scale inside cells */
+    .scale-number {
+      display: inline-block;
+      margin-right: 2px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+    .hdr-cell .scale-label { font-weight: 400; }
+
+    .pair-row {
+      display: flex;
+      gap: 10px;
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .grid-side { flex: 1; min-width: 0; }
+    .grid-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 3px 4px 3px 8px;
+      border-bottom: 1px solid #edf1f7;
+      min-height: 34px;
+      gap: 4px;
+      background: #fff;
+    }
+    .q-text {
+      font-size: 12px;
+      font-weight: 450;
+      color: #1e293b;
+      flex: 1;
+      padding-right: 4px;
+      line-height: 1.3;
+    }
+    .radios {
+      display: flex;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .radios label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 5px;
+      background: #f8fafc;
+      border: 1px solid #d0d7de;
+      font-size: 11px;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .radios label:hover { background: #e9edf2; }
+    .radios input[type="radio"] { display: none; }
+    .radios input[type="radio"]:checked + label {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #fff;
+    }
+    .scenario-divider {
+      border-top: 2px dashed #d0d7de;
+      margin: 4px 0;
+      height: 1px;
+    }
+
+    .score-side {
+      display: flex;
+      flex-direction: column;
+      width: 38px;
+      flex-shrink: 0;
+      gap: 2px;
+    }
+    .sc-title-sp {
+      height: 18px;
+      font-weight: 700;
+      font-size: 10px;
+      color: #1e293b;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+    .sc-box {
+      width: 38px;
+      height: 28px;
+      border: 1px solid #d0d7de;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12px;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+    .sc-box.top { border-top: 1px solid #1e293b; }
+    .sc-box4 {
+      width: 38px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      background: #1e293b;
+      color: #fff;
+      border-radius: 0 0 5px 5px;
+    }
+    .sc-gap-div { height: 8px; }
+
+    .sub-side {
+      width: 42px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+      margin-left: 2px;
+    }
+    .s-box {
+      width: 42px;
+      height: 34px;
+      background: #1e293b;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .s-label {
+      font-weight: 700;
+      font-size: 10px;
+      color: #3d4e66;
+      letter-spacing: 0.5px;
+    }
+
+    .quad-wrap { display: flex; justify-content: center; margin: 16px 0 8px; }
+    .quad-outer { width: 200px; }
+    .quad-labels {
+      display: flex;
+      justify-content: space-around;
+      font-weight: 700;
+      font-size: 11px;
+      color: #1e293b;
+      margin: 4px 0;
+    }
+    .quad-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      border: 2px solid #1e293b;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 160px;
+    }
+    .qcell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .qcell .ph { font-size: 12px; font-weight: 600; opacity: 0.3; }
+
+    .learn-section {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      padding: 16px 16px 20px;
+      margin-top: 10px;
+    }
+    .learn-section h3 {
+      font-weight: 700;
+      font-size: 16px;
+      color: #0b1e33;
+      margin-bottom: 4px;
+    }
+    .step-label {
+      font-weight: 700;
+      font-size: 13px;
+      color: #1e293b;
+      display: block;
+      margin: 14px 0 4px;
+    }
+    .rt {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #d0d7de;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .rt th {
+      background: #f0f3f7;
+      padding: 8px 10px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 12px;
+      color: #1e293b;
+      border-bottom: 1px solid #d0d7de;
+    }
+    .rt td {
+      border-bottom: 1px solid #edf1f7;
+      padding: 0;
+    }
+    .rt td:first-child {
+      width: 36px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 12px;
+      color: #3d4e66;
+      background: #f8fafc;
+      vertical-align: middle;
+      border-right: 1px solid #e2e8f0;
+    }
+    .rt textarea {
+      width: 100%;
+      border: none;
+      padding: 10px 12px;
+      font-size: 12px;
+      resize: vertical;
+      min-height: 50px;
+      background: transparent;
+      outline: none;
+      display: block;
+      font-family: 'Inter', sans-serif;
+    }
+    .rt textarea:focus {
+      background: #fafcff;
+      outline: 2px solid #1e293b;
+      outline-offset: -1px;
+      border-radius: 4px;
+    }
+
+    .submit-status {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border: 1px solid #d0d7de;
+      border-radius: 10px;
+      background: #f8fafc;
+      line-height: 1.5;
+      font-size: 13px;
+    }
+    .submit-status.success { border-color: #334155; background: #f1f5f9; }
+
+    .hidden { display: none !important; }
+    .text-center { text-align: center; }
+    .mt-4 { margin-top: 16px; }
+
+    @media (max-width: 820px) {
+      .pair-row { overflow-x: auto; }
+      .grid-side { min-width: 500px; }
+    }
+    @media (max-width: 720px) {
+      body { padding: 10px 8px; }
+      .card { padding: 14px 12px 18px; border-radius: 14px; }
+      .card-header { align-items: flex-start; flex-direction: column; }
+      .card-header h2 { font-size: 17px; }
+      .form-grid { grid-template-columns: 1fr; gap: 10px; }
+      .form-group.full { grid-column: auto; }
+      .brand-nav { gap: 10px; font-size: 12px; }
+      .brand-bar { align-items: flex-start; }
+      .resume-card { flex-direction: column; align-items: flex-start; }
+      .resume-card .actions { width: 100%; }
+      .resume-card .btn { flex: 1; }
+      .learn-section { padding: 14px 10px 18px; }
+      .quad-outer { width: 180px; }
+      .quad-grid { height: 140px; }
+      .hdr-row { flex-wrap: wrap; }
+      .hdr-label { min-width: 50px; font-size: 9px; }
+      .hdr-cell, .hdr-score, .hdr-subtotal { font-size: 8px; min-height: 24px; padding: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="brand-bar">
+  <div class="brand-left">
+    <span class="logo-text" style="font-size: 18px; font-weight: 700; color: #080808;">Infopace</span>
+    <span class="logo-text" style="font-size: 10px; font-weight: 500; color: #6e8291; margin-left: 8px;">PSYCHOMETRIC TOOLS</span>
+  </div>
+  <div class="brand-nav">
+    <a href="#" class="active">Assessments</a>
+  </div>
+</div>
+
+<div id="progressBar" class="hidden" style="margin-bottom:12px;">
+  <div class="progress-label"><span>Progress</span><span id="progressPct">0%</span></div>
+  <div class="progress-container"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
+</div>
+
+<!-- SCREEN 1 -->
+<section id="screenUserForm">
+  <div class="card">
+    <div class="card-header">
+      <h2>Your Style & Style Adaptability</h2>
+      <span class="badge">Self Assessment</span>
+    </div>
+    <div id="resumeCard" class="resume-card hidden">
+      <p>↻ You have an unfinished session. Resume or start fresh.</p>
+      <div class="actions">
+        <button type="button" class="btn" id="resumeBtn" style="padding:6px 16px;font-size:12px;">Resume</button>
+        <button type="button" class="btn btn-secondary" id="discardBtn" style="padding:6px 16px;font-size:12px;">Start fresh</button>
+      </div>
+    </div>
+    <form id="userDetailsForm" novalidate>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for="u_name">Full Name <span class="req">*</span></label>
+          <input type="text" id="u_name" class="form-input" placeholder="John Doe" maxlength="100" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="u_phone">Phone Number <span class="req">*</span></label>
+          <div class="phone-wrap">
+            <span class="phone-prefix">+91</span>
+            <input type="tel" id="u_phone" class="form-input" placeholder="98765 43210" maxlength="10" inputmode="numeric">
+          </div>
+          <span id="phoneError" class="form-error">Valid 10-digit mobile required.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="u_email">Email Address <span class="req">*</span></label>
+          <input type="email" id="u_email" class="form-input" placeholder="john@company.com" maxlength="200" autocomplete="email">
+          <span id="emailError" class="form-error">Valid email required.</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="u_company">Company / Organization <span class="req">*</span></label>
+          <input type="text" id="u_company" class="form-input" placeholder="Acme Corp" maxlength="200">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="u_designation">Designation / Role <span class="req">*</span></label>
+          <input type="text" id="u_designation" class="form-input" placeholder="Manager" maxlength="200">
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="u_address">Address <span class="req">*</span></label>
+          <input type="text" id="u_address" class="form-input" placeholder="123 Street, City, Country" maxlength="300">
+        </div>
+        <div class="form-group full">
+          <div class="consent-row">
+            <input type="checkbox" id="u_consent">
+            <label for="u_consent" class="consent-label">
+              I consent to providing my details for this assessment. See our
+              <a href="#" id="privacyLink">privacy notice</a>.
+            </label>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-full" id="proceedBtn" style="margin-top:12px;">
+        Start Assessment
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- SCREEN 2 -->
+<section id="screenAssessment" hidden>
+  <div class="card" style="padding-bottom:12px;">
+    <div class="card-header">
+      <h2>Leadership Style &amp; Adaptability</h2>
+      <span class="badge">Self-Assessment</span>
+    </div>
+
+    <!-- header with numbered scale -->
+    <div class="hdr-strip">
+      <div class="hdr-instructions">
+        <strong>Instructions</strong>
+        <ol>
+          <li>Rate your natural behavior for each statement.</li>
+          <li>Select the number that best describes you.</li>
+          <li>Sub-totals &amp; quadrant update automatically.</li>
+        </ol>
+      </div>
+      <div class="hdr-scale">
+        <div class="hdr-row">
+          <span class="hdr-label">Scale</span>
+          <div class="hdr-cell"><span class="scale-number">1.</span><span class="scale-label">Never</span></div>
+          <div class="hdr-cell"><span class="scale-number">2.</span><span class="scale-label">Almost Never</span></div>
+          <div class="hdr-cell"><span class="scale-number">3.</span><span class="scale-label">Infreq.</span></div>
+          <div class="hdr-cell"><span class="scale-number">4.</span><span class="scale-label">Sometimes</span></div>
+          <div class="hdr-cell"><span class="scale-number">5.</span><span class="scale-label">Freq.</span></div>
+          <div class="hdr-cell"><span class="scale-number">6.</span><span class="scale-label">Almost Always</span></div>
+          <div class="hdr-cell"><span class="scale-number">7.</span><span class="scale-label">Always</span></div>
+          <div class="hdr-score">Score</div>
+          <div class="hdr-subtotal">Sub</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="pairsContainer"></div>
+
+    <div class="quad-wrap">
+      <div class="quad-outer">
+        <div class="quad-labels"><span>Style 3</span><span>Style 2</span></div>
+        <div class="quad-grid">
+          <div class="qcell" id="ls_S3"><span class="ph">S3</span></div>
+          <div class="qcell" id="ls_S2"><span class="ph">S2</span></div>
+          <div class="qcell" id="ls_S4"><span class="ph">S4</span></div>
+          <div class="qcell" id="ls_S1"><span class="ph">S1</span></div>
+        </div>
+        <div class="quad-labels"><span>Style 4</span><span>Style 1</span></div>
+      </div>
+    </div>
+
+    <div class="learn-section">
+      <h3>My Learning from the Module</h3>
+      <span class="step-label">Most Significant Learning Points</span>
+      <table class="rt">
+        <tr><th colspan="2">Learning Points</th></tr>
+        <tr><td>1.</td><td><textarea id="learn1" class="required-input" maxlength="2000" placeholder="Write here…"></textarea></td></tr>
+        <tr><td>2.</td><td><textarea id="learn2" class="required-input" maxlength="2000" placeholder="Write here…"></textarea></td></tr>
+        <tr><td>3.</td><td><textarea id="learn3" class="required-input" maxlength="2000" placeholder="Write here…"></textarea></td></tr>
+      </table>
+      <span class="step-label">"Keep Doing" Responses</span>
+      <table class="rt">
+        <tr><th colspan="2">Keep Doing</th></tr>
+        <tr><td>1.</td><td><textarea id="keep1" class="required-input" maxlength="2000" placeholder="Write here…"></textarea></td></tr>
+        <tr><td>2.</td><td><textarea id="keep2" class="required-input" maxlength="2000" placeholder="Write here…"></textarea></td></tr>
+        <tr><td>3.</td><td><textarea id="keep3" class="required-input" maxlength="2000" placeholder="Write here…"></textarea></td></tr>
+      </table>
+      <span class="step-label">"Stop Doing" Responses</span>
+      <table class="rt">
+        <tr><th colspan="2">Stop Doing</th></tr>
+        <tr><td>1.</td><td><textarea id="stop1" class="required-input" maxlength="2000" placeholder="Write here…"></textarea></td></tr>
+        <tr><td>2.</td><td><textarea id="stop2" class="required-input" maxlength="2000" placeholder="Write here…"></textarea></td></tr>
+        <tr><td>3.</td><td><textarea id="stop3" class="required-input" maxlength="2000" placeholder="Write here…"></textarea></td></tr>
+      </table>
+      <div class="text-center mt-4">
+        <button id="submitBtn" class="btn" disabled style="min-width:140px;">Submit</button>
+        <div id="submitStatus" class="submit-status hidden" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  'use strict';
+
+  const PAIR_QUESTIONS = [{
+    a: [
+      "I provide concrete steps for performing the task.",
+      "I provide frequent feedback on task performance.",
+      "I make most of the decisions about how to perform the task."
+    ],
+    b: [
+      "I provide specific task instructions.",
+      "I acknowledge the person's progress to date.",
+      "I take the lead in action planning regarding the task."
+    ]
+  }, {
+    a: [
+      "I provide frequent feedback on task performance.",
+      "I find ways to assure the person that progress is being made.",
+      "I offer an opportunity to discuss concerns and shares ideas."
+    ],
+    b: [
+      "I listen in an accepting manner.",
+      "I continue to praise the person for development on the task so far.",
+      "I provide feedback about task progress."
+    ]
+  }, {
+    a: [
+      "I serve as a sounding board, encouraging a discussion of concerns and ideas about the task.",
+      "I encourage self-reliant problem solving with regard to the task.",
+      "I provide praise for accomplishment on the task so far."
+    ],
+    b: [
+      "I reassure the person of success on the task.",
+      "I provide support while learning continues on the task.",
+      "I communicate a solid rationale for the importance of the task."
+    ]
+  }, {
+    a: [
+      "Challenge the person to even higher levels of performance on the task.",
+      "Express appreciation for contributions to the organization.",
+      "Let the person take the lead in decision making on the task."
+    ],
+    b: [
+      "Provide opportunities to share in successes on the task.",
+      "Let the person take the lead in goal setting regarding the task.",
+      "Reward their contributions to the organization through their performance on the task."
+    ]
+  }];
+
+  const TOTAL_QUESTIONS = 24;
+  const FORM_DRAFT_KEY = 'Your Style & Stlyle adaptability.formdraft.v2';
+  const ASSESSMENT_DRAFT_KEY = 'Your Style & Stlyle adaptability.assessmentdraft.v2';
+
+  const screenUser = document.getElementById('screenUserForm');
+  const screenAssessment = document.getElementById('screenAssessment');
+  const progressBar = document.getElementById('progressBar');
+  const progressFill = document.getElementById('progressFill');
+  const progressPct = document.getElementById('progressPct');
+  const pairsContainer = document.getElementById('pairsContainer');
+  const submitBtn = document.getElementById('submitBtn');
+  const submitStatus = document.getElementById('submitStatus');
+
+  const uName = document.getElementById('u_name');
+  const uPhone = document.getElementById('u_phone');
+  const uEmail = document.getElementById('u_email');
+  const uCompany = document.getElementById('u_company');
+  const uDesignation = document.getElementById('u_designation');
+  const uAddress = document.getElementById('u_address');
+  const uConsent = document.getElementById('u_consent');
+  const phoneError = document.getElementById('phoneError');
+  const emailError = document.getElementById('emailError');
+
+  const userData = { name: '', phone: '', email: '', company: '', designation: '', address: '' };
+
+  function storageSet(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { console.warn('Unable to save local data.', e); }
+  }
+  function storageGet(key) {
+    try { const raw = localStorage.getItem(key); if (!raw) return null; return JSON.parse(raw); } catch (e) { return null; }
+  }
+  function storageRemove(key) { try { localStorage.removeItem(key); } catch (e) {} }
+
+  function saveFormDraft() {
+    storageSet(FORM_DRAFT_KEY, {
+      version: 2, savedAt: Date.now(),
+      name: uName.value, phone: uPhone.value, email: uEmail.value,
+      company: uCompany.value, designation: uDesignation.value, address: uAddress.value
+    });
+  }
+
+  function restoreFormDraft() {
+    const draft = storageGet(FORM_DRAFT_KEY);
+    if (!draft) return false;
+    const maxAge = 2 * 60 * 60 * 1000;
+    if (!draft.savedAt || Date.now() - draft.savedAt > maxAge) { storageRemove(FORM_DRAFT_KEY); return false; }
+    uName.value = draft.name || '';
+    uPhone.value = draft.phone || '';
+    uEmail.value = draft.email || '';
+    uCompany.value = draft.company || '';
+    uDesignation.value = draft.designation || '';
+    uAddress.value = draft.address || '';
+    return true;
+  }
+
+  function collectAssessmentDraft() {
+    const answers = {};
+    document.querySelectorAll('input[type="radio"]:checked').forEach(input => { answers[input.name] = Number(input.value); });
+    const learning = {};
+    document.querySelectorAll('.required-input').forEach(textarea => { learning[textarea.id] = textarea.value; });
+    return { version: 2, savedAt: Date.now(), answers, learning };
+  }
+
+  function saveAssessmentDraft() { storageSet(ASSESSMENT_DRAFT_KEY, collectAssessmentDraft()); }
+
+  function restoreAssessmentDraft() {
+    const draft = storageGet(ASSESSMENT_DRAFT_KEY);
+    if (!draft) return;
+    if (draft.answers) {
+      Object.entries(draft.answers).forEach(([group, value]) => {
+        const radio = document.querySelector(`input[name="${group}"][value="${value}"]`);
+        if (radio) radio.checked = true;
+      });
+    }
+    if (draft.learning) {
+      Object.entries(draft.learning).forEach(([id, value]) => {
+        const textarea = document.getElementById(id);
+        if (textarea) textarea.value = value || '';
+      });
+    }
+  }
+
+  function createRadioRow(questionText, groupName) {
+    const row = document.createElement('div');
+    row.className = 'grid-item';
+    const text = document.createElement('span');
+    text.className = 'q-text';
+    text.textContent = questionText;
+    const radios = document.createElement('div');
+    radios.className = 'radios';
+    for (let score = 0; score <= 6; score++) {
+      const id = `${groupName}_${score}`;
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = groupName;
+      input.value = String(score);
+      input.id = id;
+      const label = document.createElement('label');
+      label.htmlFor = id;
+      label.textContent = String(score);
+      radios.appendChild(input);
+      radios.appendChild(label);
+    }
+    row.appendChild(text);
+    row.appendChild(radios);
+    return row;
+  }
+
+  function renderPairs() {
+    pairsContainer.innerHTML = '';
+    PAIR_QUESTIONS.forEach((pair, pairIndex) => {
+      const pairNumber = pairIndex + 1;
+      const styleA = pairNumber * 2 - 1;
+      const styleB = pairNumber * 2;
+      const pairRow = document.createElement('div');
+      pairRow.className = 'pair-row';
+      const gridSide = document.createElement('div');
+      gridSide.className = 'grid-side';
+      pair.a.forEach((question, questionIndex) => {
+        const group = `pair${pairNumber}_A_${questionIndex}`;
+        gridSide.appendChild(createRadioRow(question, group));
+      });
+      const divider = document.createElement('div');
+      divider.className = 'scenario-divider';
+      gridSide.appendChild(divider);
+      pair.b.forEach((question, questionIndex) => {
+        const group = `pair${pairNumber}_B_${questionIndex}`;
+        gridSide.appendChild(createRadioRow(question, group));
+      });
+      const scoreSide = document.createElement('div');
+      scoreSide.className = 'score-side';
+      const titleA = document.createElement('div');
+      titleA.className = 'sc-title-sp';
+      titleA.textContent = `S${styleA}`;
+      scoreSide.appendChild(titleA);
+      for (let i = 1; i <= 3; i++) {
+        const box = document.createElement('div');
+        box.className = 'sc-box' + (i === 1 ? ' top' : '');
+        box.id = `v_s${styleA}q${i}`;
+        box.textContent = '-';
+        scoreSide.appendChild(box);
+      }
+      const subtotalA = document.createElement('div');
+      subtotalA.className = 'sc-box4';
+      subtotalA.id = `t_s${styleA}`;
+      subtotalA.textContent = '-';
+      scoreSide.appendChild(subtotalA);
+      const gap = document.createElement('div');
+      gap.className = 'sc-gap-div';
+      scoreSide.appendChild(gap);
+      const titleB = document.createElement('div');
+      titleB.className = 'sc-title-sp';
+      titleB.textContent = `S${styleB}`;
+      scoreSide.appendChild(titleB);
+      for (let i = 1; i <= 3; i++) {
+        const box = document.createElement('div');
+        box.className = 'sc-box' + (i === 1 ? ' top' : '');
+        box.id = `v_s${styleB}q${i}`;
+        box.textContent = '-';
+        scoreSide.appendChild(box);
+      }
+      const subtotalB = document.createElement('div');
+      subtotalB.className = 'sc-box4';
+      subtotalB.id = `t_s${styleB}`;
+      subtotalB.textContent = '-';
+      scoreSide.appendChild(subtotalB);
+      const subSide = document.createElement('div');
+      subSide.className = 'sub-side';
+      const grandBox = document.createElement('div');
+      grandBox.className = 's-box';
+      grandBox.id = `grand_S${pairNumber}`;
+      grandBox.textContent = '-';
+      const grandLabel = document.createElement('div');
+      grandLabel.className = 's-label';
+      grandLabel.textContent = `S${pairNumber}`;
+      subSide.appendChild(grandBox);
+      subSide.appendChild(grandLabel);
+      pairRow.appendChild(gridSide);
+      pairRow.appendChild(scoreSide);
+      pairRow.appendChild(subSide);
+      pairsContainer.appendChild(pairRow);
+    });
+    attachAssessmentListeners();
+    restoreAssessmentDraft();
+    updateScores();
+  }
+
+  function getAnswer(groupName) {
+    const selected = document.querySelector(`input[name="${groupName}"]:checked`);
+    if (!selected) return null;
+    return Number(selected.value);
+  }
+
+  function updateScores() {
+    let answered = 0;
+    for (let pairNumber = 1; pairNumber <= 4; pairNumber++) {
+      let sumA = 0, sumB = 0;
+      let completeA = true, completeB = true;
+      for (let questionIndex = 0; questionIndex < 3; questionIndex++) {
+        const value = getAnswer(`pair${pairNumber}_A_${questionIndex}`);
+        const scoreBox = document.getElementById(`v_s${pairNumber * 2 - 1}q${questionIndex + 1}`);
+        if (value === null) { completeA = false; scoreBox.textContent = '-'; }
+        else { sumA += value; answered++; scoreBox.textContent = String(value); }
+      }
+      for (let questionIndex = 0; questionIndex < 3; questionIndex++) {
+        const value = getAnswer(`pair${pairNumber}_B_${questionIndex}`);
+        const scoreBox = document.getElementById(`v_s${pairNumber * 2}q${questionIndex + 1}`);
+        if (value === null) { completeB = false; scoreBox.textContent = '-'; }
+        else { sumB += value; answered++; scoreBox.textContent = String(value); }
+      }
+      const subtotalA = document.getElementById(`t_s${pairNumber * 2 - 1}`);
+      const subtotalB = document.getElementById(`t_s${pairNumber * 2}`);
+      subtotalA.textContent = completeA ? String(sumA) : '-';
+      subtotalB.textContent = completeB ? String(sumB) : '-';
+      const grand = document.getElementById(`grand_S${pairNumber}`);
+      if (completeA && completeB) grand.textContent = String(sumA + sumB);
+      else grand.textContent = '-';
+      const quadrantCell = document.getElementById(`ls_S${pairNumber}`);
+      if (completeA && completeB) quadrantCell.innerHTML = `<span style="font-weight:800;font-size:22px;">${sumA + sumB}</span>`;
+      else quadrantCell.innerHTML = `<span class="ph">S${pairNumber}</span>`;
+    }
+    const percentage = Math.round((answered / TOTAL_QUESTIONS) * 100);
+    progressFill.style.width = `${percentage}%`;
+    progressPct.textContent = `${percentage}%`;
+    let allQuestionsAnswered = true;
+    for (let pairNumber = 1; pairNumber <= 4; pairNumber++) {
+      for (let questionIndex = 0; questionIndex < 3; questionIndex++) {
+        const answerA = getAnswer(`pair${pairNumber}_A_${questionIndex}`);
+        const answerB = getAnswer(`pair${pairNumber}_B_${questionIndex}`);
+        if (answerA === null || answerB === null) allQuestionsAnswered = false;
+      }
+    }
+    let allLearningFieldsFilled = true;
+    document.querySelectorAll('.required-input').forEach(textarea => {
+      if (textarea.value.trim() === '') allLearningFieldsFilled = false;
+    });
+    submitBtn.disabled = !(allQuestionsAnswered && allLearningFieldsFilled);
+  }
+
+  function attachAssessmentListeners() {
+    document.querySelectorAll('#pairsContainer input[type="radio"]').forEach(radio => {
+      radio.addEventListener('change', () => { updateScores(); saveAssessmentDraft(); });
+    });
+    document.querySelectorAll('.required-input').forEach(textarea => {
+      textarea.addEventListener('input', () => { updateScores(); saveAssessmentDraft(); });
+    });
+  }
+
+  function validateUserForm() {
+    let valid = true;
+    if (uName.value.trim().length < 2) { uName.classList.add('input-invalid'); valid = false; } else uName.classList.remove('input-invalid');
+    const phone = uPhone.value.replace(/\D/g, '');
+    if (!/^[6-9][0-9]{9}$/.test(phone)) { phoneError.style.display = 'block'; uPhone.classList.add('input-invalid'); valid = false; }
+    else { phoneError.style.display = 'none'; uPhone.classList.remove('input-invalid'); }
+    const email = uEmail.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { emailError.style.display = 'block'; uEmail.classList.add('input-invalid'); valid = false; }
+    else { emailError.style.display = 'none'; uEmail.classList.remove('input-invalid'); }
+    if (uCompany.value.trim().length < 2) { uCompany.classList.add('input-invalid'); valid = false; } else uCompany.classList.remove('input-invalid');
+    if (uDesignation.value.trim().length < 2) { uDesignation.classList.add('input-invalid'); valid = false; } else uDesignation.classList.remove('input-invalid');
+    if (uAddress.value.trim().length < 5) { uAddress.classList.add('input-invalid'); valid = false; } else uAddress.classList.remove('input-invalid');
+    if (!uConsent.checked) { uConsent.classList.add('input-invalid'); valid = false; } else uConsent.classList.remove('input-invalid');
+    return valid;
+  }
+
+  function storeUserData() {
+    const phone = uPhone.value.replace(/\D/g, '');
+    userData.name = uName.value.trim();
+    userData.phone = `+91 ${phone}`;
+    userData.email = uEmail.value.trim();
+    userData.company = uCompany.value.trim();
+    userData.designation = uDesignation.value.trim();
+    userData.address = uAddress.value.trim();
+  }
+
+  function startAssessment() {
+    if (!validateUserForm()) return;
+    storeUserData();
+    saveFormDraft();
+    screenUser.hidden = true;
+    screenAssessment.hidden = false;
+    progressBar.classList.remove('hidden');
+    renderPairs();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function attachFormAutoSave() {
+    [uName, uPhone, uEmail, uCompany, uDesignation, uAddress].forEach(input => {
+      input.addEventListener('input', saveFormDraft);
+    });
+  }
+
+  function setupResume() {
+    const resumeCard = document.getElementById('resumeCard');
+    const resumeBtn = document.getElementById('resumeBtn');
+    const discardBtn = document.getElementById('discardBtn');
+    const formDraft = storageGet(FORM_DRAFT_KEY);
+    const assessmentDraft = storageGet(ASSESSMENT_DRAFT_KEY);
+    if (formDraft || assessmentDraft) resumeCard.classList.remove('hidden');
+    resumeBtn.addEventListener('click', () => {
+      if (formDraft) {
+        uName.value = formDraft.name || '';
+        uPhone.value = formDraft.phone || '';
+        uEmail.value = formDraft.email || '';
+        uCompany.value = formDraft.company || '';
+        uDesignation.value = formDraft.designation || '';
+        uAddress.value = formDraft.address || '';
+      }
+      if (assessmentDraft) {
+        screenUser.hidden = true;
+        screenAssessment.hidden = false;
+        progressBar.classList.remove('hidden');
+        renderPairs();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        resumeCard.classList.add('hidden');
+      }
+    });
+    discardBtn.addEventListener('click', () => {
+      storageRemove(FORM_DRAFT_KEY);
+      storageRemove(ASSESSMENT_DRAFT_KEY);
+      document.getElementById('userDetailsForm').reset();
+      document.querySelectorAll('.input-invalid').forEach(el => el.classList.remove('input-invalid'));
+      phoneError.style.display = 'none';
+      emailError.style.display = 'none';
+      resumeCard.classList.add('hidden');
+    });
+  }
+
+  function submitAssessment() {
+    updateScores();
+    if (submitBtn.disabled) {
+      submitStatus.classList.remove('hidden');
+      submitStatus.textContent = 'Please complete all 24 ratings and all learning responses before submitting.';
+      return;
+    }
+    const results = getResults();
+    storageSet('Your Style & Stlyle adaptability.completedAssessment.v1', {
+      submittedAt: new Date().toISOString(),
+      user: { ...userData },
+      results,
+      learning: {
+        learn1: document.getElementById('learn1').value.trim(),
+        learn2: document.getElementById('learn2').value.trim(),
+        learn3: document.getElementById('learn3').value.trim(),
+        keep1: document.getElementById('keep1').value.trim(),
+        keep2: document.getElementById('keep2').value.trim(),
+        keep3: document.getElementById('keep3').value.trim(),
+        stop1: document.getElementById('stop1').value.trim(),
+        stop2: document.getElementById('stop2').value.trim(),
+        stop3: document.getElementById('stop3').value.trim()
+      }
+    });
+    storageRemove(FORM_DRAFT_KEY);
+    storageRemove(ASSESSMENT_DRAFT_KEY);
+    submitStatus.classList.remove('hidden');
+    submitStatus.classList.add('success');
+    submitStatus.innerHTML = `
+      <strong>Assessment submitted successfully.</strong><br>
+      Your responses have been saved in this browser.
+      <br><br>
+      <strong>Style Scores:</strong>
+      S1 = ${results.S1}, S2 = ${results.S2}, S3 = ${results.S3}, S4 = ${results.S4}
+    `;
+    submitBtn.disabled = true;
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  }
+
+  function getResults() {
+    const results = {};
+    for (let pairNumber = 1; pairNumber <= 4; pairNumber++) {
+      const styleA = pairNumber * 2 - 1;
+      const styleB = pairNumber * 2;
+      let sumA = 0, sumB = 0;
+      for (let questionIndex = 0; questionIndex < 3; questionIndex++) {
+        const valueA = getAnswer(`pair${pairNumber}_A_${questionIndex}`);
+        const valueB = getAnswer(`pair${pairNumber}_B_${questionIndex}`);
+        sumA += valueA === null ? 0 : valueA;
+        sumB += valueB === null ? 0 : valueB;
+      }
+      results[`S${styleA}`] = sumA;
+      results[`S${styleB}`] = sumB;
+      results[`Pair${pairNumber}`] = sumA + sumB;
+    }
+    return results;
+  }
+
+  function setupPrivacyLink() {
+    document.getElementById('privacyLink').addEventListener('click', e => {
+      e.preventDefault();
+      saveFormDraft();
+      alert('Privacy notice: your assessment information is stored locally in this browser for this standalone version.');
+    });
+  }
+
+  function setupPhoneInput() {
+    uPhone.addEventListener('input', () => {
+      uPhone.value = uPhone.value.replace(/\D/g, '').slice(0, 10);
+    });
+  }
+
+  function init() {
+    restoreFormDraft();
+    document.getElementById('userDetailsForm').addEventListener('submit', e => { e.preventDefault(); startAssessment(); });
+    attachFormAutoSave();
+    setupResume();
+    setupPrivacyLink();
+    setupPhoneInput();
+    submitBtn.addEventListener('click', submitAssessment);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

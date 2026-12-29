@@ -1,0 +1,12 @@
+# PHP runtime error logs — these contain assessment-taker names and
+# server filesystem paths. Never commit them.
+php_errorlog
+*.log
+
+# Generated report PDFs (written at runtime into pdfs/)
+pdfs/*.pdf
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp

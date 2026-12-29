@@ -1,0 +1,2381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Psychometric Personality Assessment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           RESET & BASE — BLACK & WHITE THEME
+           ============================================================ */
+        :root {
+            --bg: #ffffff;
+            --surface: #f8f9fa;
+            --surface2: #e9ecef;
+            --surface3: #dee2e6;
+            --text: #1a1a1a;
+            --text2: #495057;
+            --text3: #6c757d;
+            --border: #ced4da;
+            --border2: #adb5bd;
+            --shadow: 0 4px 24px rgba(0,0,0,0.08);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.25s ease;
+            --danger: #b91c1c;
+            --success: #1a7a3a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-shell {
+            max-width: 920px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .app-header {
+            text-align: center;
+            padding: 28px 20px 20px;
+            border-bottom: 3px solid var(--text);
+            margin-bottom: 24px;
+        }
+        .app-header .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text3);
+            background: var(--surface2);
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+        .app-header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .app-header .subtitle {
+            font-size: 1rem;
+            color: var(--text2);
+            font-weight: 400;
+        }
+        .app-header .pill-header {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.85rem;
+            color: var(--text3);
+            background: var(--surface2);
+            padding: 4px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* ============================================================
+           CARDS
+           ============================================================ */
+        .card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            animation: fadeUp 0.5s ease forwards;
+            opacity: 0;
+            transform: translateY(16px);
+        }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .card > p {
+            color: var(--text2);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        /* ============================================================
+           FORM
+           ============================================================ */
+        .user-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 22px;
+        }
+        .full-width { grid-column: span 2; }
+
+        .form-group {
+            position: relative;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text2);
+            margin-bottom: 6px;
+        }
+        .form-group label .req {
+            color: var(--danger);
+            font-weight: 800;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            outline: none;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--text);
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.08);
+        }
+        .form-group input::placeholder {
+            color: var(--text3);
+            opacity: 0.6;
+        }
+        .form-group input.input-invalid {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px rgba(185,28,28,0.12);
+        }
+
+        .phone-input-wrapper {
+            display: flex;
+            align-items: stretch;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            transition: var(--transition);
+            background: var(--bg);
+        }
+        .phone-input-wrapper:focus-within {
+            border-color: var(--text);
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.08);
+        }
+        .phone-input-wrapper.input-invalid {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px rgba(185,28,28,0.12);
+        }
+        .phone-prefix {
+            padding: 12px 14px;
+            background: var(--surface2);
+            color: var(--text2);
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-right: 2px solid var(--border);
+            flex-shrink: 0;
+        }
+        .phone-input-wrapper input {
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            flex: 1;
+        }
+        .phone-input-wrapper input:focus {
+            box-shadow: none !important;
+        }
+
+        .form-summary {
+            display: none;
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            background: #fef2f2;
+            border: 2px solid var(--danger);
+            color: #991b1b;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+        .form-summary strong {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+        .error-message {
+            color: var(--danger);
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .consent-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding-top: 4px;
+        }
+        .consent-row input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            accent-color: var(--text);
+            margin-top: 2px;
+            cursor: pointer;
+        }
+        .consent-row label {
+            font-size: 0.9rem;
+            color: var(--text2);
+            line-height: 1.5;
+            cursor: pointer;
+        }
+        .consent-row label a {
+            color: var(--text);
+            font-weight: 600;
+            text-underline-offset: 2px;
+        }
+
+        /* ============================================================
+           BUTTONS — B&W
+           ============================================================ */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px 32px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--bg);
+            background: var(--text);
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        .btn-primary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: 0.5s;
+        }
+        .btn-primary:hover::after { left: 100%; }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--border);
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-secondary:hover:not(:disabled) {
+            background: var(--surface2);
+        }
+        .btn-secondary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px dashed var(--border);
+            color: var(--text2);
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-outline:hover:not(:disabled) {
+            border-style: solid;
+            border-color: var(--text);
+            background: var(--surface);
+        }
+
+        /* ============================================================
+           RESUME CARD
+           ============================================================ */
+        .resume-card {
+            display: none;
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            border: 2px solid var(--border);
+            margin-bottom: 18px;
+        }
+        .resume-card strong {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+        .resume-card p {
+            font-size: 0.88rem;
+            color: var(--text2);
+            margin-bottom: 12px;
+        }
+        .resume-card .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .resume-card .row button {
+            padding: 8px 20px;
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            border: 2px solid var(--text);
+            background: var(--text);
+            color: var(--bg);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .resume-card .row button.secondary {
+            background: transparent;
+            color: var(--text);
+        }
+        .resume-card .row button:hover {
+            transform: scale(0.97);
+        }
+
+        /* ============================================================
+           PERSONALITY CARDS (Intro)
+           ============================================================ */
+        .personality-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .personality-card:hover {
+            border-color: var(--text);
+            background: var(--surface);
+            transform: translateX(4px);
+        }
+        .personality-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--bg);
+            flex-shrink: 0;
+        }
+        .icon-dominant { background: var(--text); }
+        .icon-reserved { background: var(--text2); }
+        .icon-social { background: var(--text3); }
+        .personality-details h6 {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+        .personality-details p {
+            font-size: 0.85rem;
+            color: var(--text2);
+            margin: 0;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text2);
+            margin-bottom: 4px;
+            display: block;
+        }
+        .form-select {
+            padding: 10px 14px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            background: var(--bg);
+            color: var(--text);
+            width: 100%;
+            max-width: 320px;
+            outline: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .form-select:focus {
+            border-color: var(--text);
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.08);
+        }
+        .text-muted {
+            color: var(--text3);
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        /* ============================================================
+           ASSESSMENT LAYOUT
+           ============================================================ */
+        .test-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .timer-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: var(--surface2);
+            border: 2px solid var(--border);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .timer-pill .time {
+            font-variant-numeric: tabular-nums;
+            font-weight: 700;
+            min-width: 48px;
+        }
+        .timer-pill.warning .time {
+            color: var(--danger);
+        }
+
+        .progress-wrapper {
+            margin-bottom: 18px;
+        }
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text3);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .timeline-bar {
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: var(--surface2);
+            overflow: hidden;
+        }
+        .timeline-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--text);
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+        .question-card {
+            padding: 20px 24px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            margin-bottom: 18px;
+            transition: var(--transition);
+            min-height: 80px;
+        }
+        .question-card:hover {
+            border-color: var(--border2);
+        }
+        .question-card .category-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 2px 12px;
+            border-radius: 999px;
+            background: var(--text);
+            color: var(--bg);
+            margin-bottom: 8px;
+        }
+        .question-card .question-text {
+            font-size: 1.05rem;
+            color: var(--text);
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .answer-buttons {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .answer-btn {
+            padding: 12px 28px;
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid var(--border);
+            background: var(--bg);
+            color: var(--text2);
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 120px;
+        }
+        .answer-btn:hover {
+            border-color: var(--border2);
+            background: var(--surface);
+        }
+        .answer-btn.agree.selected {
+            border-color: var(--success);
+            background: var(--surface);
+            color: var(--success);
+        }
+        .answer-btn.disagree.selected {
+            border-color: var(--danger);
+            background: var(--surface);
+            color: var(--danger);
+        }
+
+        .nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* ============================================================
+           RESULTS
+           ============================================================ */
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .results-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+        .results-subtitle {
+            font-size: 0.95rem;
+            color: var(--text2);
+        }
+
+        .results-card {
+            padding: 20px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .results-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .results-card.hidden {
+            display: none;
+        }
+
+        .enhanced-user-details {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            margin-bottom: 18px;
+        }
+        .enhanced-user-details .detail-item {
+            display: flex;
+            padding: 4px 0;
+            font-size: 0.9rem;
+        }
+        .enhanced-user-details .detail-label {
+            font-weight: 700;
+            color: var(--text2);
+            width: 100px;
+            flex-shrink: 0;
+        }
+        .enhanced-user-details .detail-value {
+            color: var(--text);
+        }
+
+        .result-section {
+            margin-bottom: 20px;
+            padding: 16px 20px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+        }
+        .result-section h5 {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text2);
+            margin-bottom: 8px;
+        }
+        .result-section p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text);
+        }
+        .result-section ul {
+            margin: 6px 0 0 20px;
+            padding: 0;
+        }
+        .result-section li {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .result-page {
+            padding: 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            margin-bottom: 18px;
+            overflow-x: auto;
+        }
+        .result-page h4 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .result-page h6 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text2);
+            margin-bottom: 8px;
+        }
+
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        .result-table th {
+            background: var(--text);
+            color: var(--bg);
+            padding: 8px 10px;
+            border: 1px solid var(--text);
+            font-weight: 700;
+            text-align: center;
+        }
+        .result-table td {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            text-align: center;
+            color: var(--text2);
+        }
+        .result-table tbody tr:nth-child(even) td {
+            background: var(--surface);
+        }
+        .result-table tbody tr:hover td {
+            background: var(--surface2);
+        }
+        .result-table .total-row td {
+            background: var(--surface2) !important;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .result-table .scale-col {
+            background: var(--surface2);
+            font-weight: 600;
+            color: var(--text3);
+            width: 40px;
+        }
+        .result-table .user-score-cell {
+            font-weight: 700;
+            color: var(--text);
+        }
+        .result-table .separator-row td {
+            border-top: 2px solid var(--text);
+            padding: 0;
+            height: 2px;
+        }
+
+        .explanation-box {
+            background: var(--surface);
+            border-left: 4px solid var(--text);
+            padding: 12px 16px;
+            margin-top: 12px;
+            border-radius: var(--radius-sm);
+        }
+        .explanation-box strong {
+            display: block;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .explanation-box p {
+            font-size: 0.9rem;
+            color: var(--text2);
+            line-height: 1.6;
+            margin-bottom: 4px;
+        }
+
+        .solution-card {
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            margin-bottom: 10px;
+        }
+        .solution-card h6 {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        .solution-card .tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--text3);
+            background: var(--surface2);
+            padding: 0 10px;
+            border-radius: 999px;
+            margin-bottom: 4px;
+        }
+        .solution-card ul {
+            margin: 6px 0 0 18px;
+            padding: 0;
+        }
+        .solution-card li {
+            font-size: 0.88rem;
+            color: var(--text2);
+            line-height: 1.5;
+            margin-bottom: 2px;
+        }
+
+        .submit-status {
+            display: none;
+            margin-top: 14px;
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            border: 2px solid var(--border);
+            background: var(--surface);
+            color: var(--text2);
+        }
+        .submit-status.success {
+            border-color: var(--text);
+            color: var(--text);
+        }
+        .submit-status .btn-inline {
+            margin-top: 10px;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            border: 2px solid var(--text);
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            background: var(--text);
+            color: var(--bg);
+            font-size: 0.82rem;
+            transition: var(--transition);
+        }
+        .submit-status .btn-inline:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .submit-status .btn-inline:hover:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        /* ============================================================
+           LOADING OVERLAY
+           ============================================================ */
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(255,255,255,0.92);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+        .loading-screen.hidden { display: none; }
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--border);
+            border-top-color: var(--text);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 16px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loading-text {
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        #pdf-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(255,255,255,0.92);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+        #pdf-overlay.active { display: flex; }
+        .pdf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--border);
+            border-top-color: var(--text);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        .pdf-overlay-text { color: var(--text); font-size: 1rem; font-weight: 600; }
+        .pdf-overlay-sub { color: var(--text3); font-size: 0.85rem; }
+
+        /* ============================================================
+           TIMEOUT
+           ============================================================ */
+        .timeout-box {
+            max-width: 480px;
+            margin: 40px auto;
+            text-align: center;
+            padding: 32px 24px;
+            border: 2px solid var(--danger);
+            border-radius: var(--radius);
+            background: var(--bg);
+        }
+        .timeout-box .icon { font-size: 3rem; margin-bottom: 12px; }
+        .timeout-box h2 { color: var(--danger); font-weight: 800; margin-bottom: 8px; }
+        .timeout-box p { color: var(--text2); font-size: 0.95rem; line-height: 1.6; }
+        .timeout-box .btn-restart {
+            margin-top: 20px;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--bg);
+            background: var(--danger);
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        .timeout-box .btn-restart:hover { background: #991b1b; transform: scale(0.97); }
+
+        /* ============================================================
+           TOAST
+           ============================================================ */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+        .toast {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 12px 24px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text);
+            animation: slideUp 0.3s ease;
+        }
+        .toast.success { border-color: var(--success); }
+        .toast.error { border-color: var(--danger); }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ============================================================
+           UTILITY
+           ============================================================ */
+        .hidden { display: none !important; }
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .mt-8 { margin-top: 8px; }
+        .mt-16 { margin-top: 16px; }
+        .gap-8 { gap: 8px; }
+        .flex { display: flex; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-center { align-items: center; }
+        .justify-between { justify-content: space-between; }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .card { padding: 20px 18px; }
+            .app-header h1 { font-size: 1.6rem; }
+            .user-form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .question-card { padding: 16px; }
+            .answer-btn { min-width: 100px; padding: 10px 20px; }
+        }
+
+        @media (max-width: 480px) {
+            .app-header h1 { font-size: 1.3rem; }
+            .card { padding: 16px 12px; }
+            .answer-btn { min-width: 80px; padding: 8px 16px; font-size: 0.9rem; }
+            .nav-row { flex-direction: column; align-items: stretch; }
+            .nav-buttons { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="badge">Psychometric Tool • Personality Assessment</div>
+        <h1>How Do Others <br>Perceive You?</h1>
+        <div class="subtitle">Dominant · Reserved · Social – Interactive Personality Assessment</div>
+        <div class="pill-header">⏱ Approx. 10–12 minutes · 73 questions</div>
+    </header>
+
+    <!-- LOADING SCREEN -->
+    <div id="loadingScreen" class="loading-screen hidden">
+        <div class="loader"></div>
+        <div class="loading-text">Analyzing your responses...</div>
+    </div>
+
+    <!-- PDF OVERLAY -->
+    <div id="pdf-overlay">
+        <div class="pdf-spinner"></div>
+        <div class="pdf-overlay-text">Generating your report…</div>
+        <div class="pdf-overlay-sub">Please wait</div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- SCREEN 1: USER DETAILS -->
+    <div id="screenUserForm" class="fade-in">
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+                <h2>Assessment Details</h2>
+                <span class="pill-header" style="background:var(--surface2);padding:4px 14px;border-radius:20px;font-size:0.8rem;color:var(--text3);">Step 1 of 3</span>
+            </div>
+            <p>Please enter your details before starting the assessment.</p>
+
+            <div class="resume-card" id="resumeCard">
+                <strong>Resume your assessment?</strong>
+                <p>We found an assessment in progress on this device. You can continue where you left off, or start fresh.</p>
+                <div class="row">
+                    <button type="button" id="resumeBtn">Resume →</button>
+                    <button type="button" id="discardBtn" class="secondary">Start fresh</button>
+                </div>
+            </div>
+
+            <form id="userDetailsForm" action="javascript:void(0)" autocomplete="off" novalidate>
+                <div class="form-summary" id="formSummary"></div>
+                <div class="user-form-grid">
+                    <div class="form-group full-width">
+                        <label for="u_name">Full Name <span class="req">*</span></label>
+                        <input type="text" id="u_name" maxlength="100" autocomplete="name" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="u_phone">Phone Number <span class="req">*</span></label>
+                        <div class="phone-input-wrapper" id="phone-wrap">
+                            <span class="phone-prefix">+91</span>
+                            <input type="tel" id="u_phone" placeholder="98765 43210" maxlength="10" inputmode="numeric" autocomplete="tel-national">
+                        </div>
+                        <span class="error-message" id="phoneError">Please enter a valid 10-digit mobile number.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="u_email">Email Address <span class="req">*</span></label>
+                        <input type="email" id="u_email" maxlength="200" autocomplete="email" placeholder="john@company.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="u_company">Company / Organization <span class="req">*</span></label>
+                        <input type="text" id="u_company" maxlength="200" autocomplete="organization" placeholder="Acme Corp">
+                    </div>
+                    <div class="form-group">
+                        <label for="u_designation">Designation / Role <span class="req">*</span></label>
+                        <input type="text" id="u_designation" maxlength="200" autocomplete="organization-title" placeholder="Manager">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="u_address">Address <span class="req">*</span></label>
+                        <input type="text" id="u_address" maxlength="300" autocomplete="street-address" placeholder="123 Street, City, Country">
+                    </div>
+                    <div class="form-group full-width" style="flex-direction:row;align-items:center;gap:10px;">
+                        <input type="checkbox" id="u_consent" style="width:20px;height:20px;accent-color:var(--text);cursor:pointer;">
+                        <label for="u_consent" style="margin:0;cursor:pointer;font-weight:500;color:var(--text2);">I consent to providing my details for this assessment. See our <a id="privacyLink" href="#" style="color:var(--text);font-weight:600;text-underline-offset:2px;">privacy notice</a>.</label>
+                    </div>
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label class="form-label" for="companySelect">Select company / criteria profile (optional):</label>
+                    <select id="companySelect" class="form-select">
+                        <option value="default">Default Profile</option>
+                        <option value="salesCorp">Sales Corp – Sales Role</option>
+                        <option value="researchInc">Research Inc – Analyst Role</option>
+                    </select>
+                    <div class="text-muted" id="companyDescription"></div>
+                </div>
+
+                <div style="margin-bottom:18px;">
+                    <label class="form-label" for="roleSelect">Select role / job profile (optional):</label>
+                    <select id="roleSelect" class="form-select">
+                        <option value="none">Not specified</option>
+                        <option value="tech">Tech / Developer</option>
+                        <option value="ba">Business Analyst</option>
+                        <option value="digital">Digital / Marketing / Social Media</option>
+                    </select>
+                    <div class="text-muted" id="roleDescription"></div>
+                </div>
+                <button type="submit" class="btn-primary">Start Assessment →</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: QUESTION FLOW -->
+    <div id="screenTest" class="hidden">
+        <div class="card">
+            <div class="test-header">
+                <div class="timer-pill">
+                    ⏱ Time: <span class="time" id="timerText">00:00</span>
+                </div>
+                <div class="text-muted" style="font-size:0.85rem;font-weight:600;">
+                    Question <span id="currentIndexText">1</span> of <span id="totalQuestionsText">73</span>
+                </div>
+            </div>
+
+            <div class="progress-wrapper">
+                <div class="progress-labels">
+                    <span>Start</span>
+                    <span>Progress</span>
+                    <span>End</span>
+                </div>
+                <div class="timeline-bar">
+                    <div id="timelineFill" class="timeline-fill"></div>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="category-badge" id="categoryBadge">Dominant</div>
+                <div class="question-text" id="questionText"></div>
+            </div>
+
+            <div class="answer-buttons">
+                <button id="btnAgree" class="answer-btn agree">✓ Agree</button>
+                <button id="btnDisagree" class="answer-btn disagree">✗ Disagree</button>
+            </div>
+
+            <div class="nav-row">
+                <button id="prevBtn" class="btn-secondary" disabled>← Previous</button>
+                <div class="nav-buttons">
+                    <button id="nextBtn" class="btn-primary" style="width:auto;padding:10px 24px;margin:0;">Next →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 3: RESULTS PART II -->
+    <div id="screenResultPartII" class="hidden">
+        <div class="card">
+            <div class="results-header">
+                <div>
+                    <h2 class="results-title">Your Personality Results</h2>
+                    <p class="results-subtitle">Explore your unique personality profile with interactive insights.</p>
+                </div>
+                <div class="timer-pill">
+                    ⏱ Time taken: <span id="finalTimeTextPartII">00:00</span>
+                </div>
+            </div>
+
+            <div class="result-page">
+                <h4>HOW DO OTHERS PERCEIVE YOU?</h4>
+                <h6>Part II</h6>
+                <p class="text-muted" style="margin-bottom:8px;">Transpose crosses from agree column into corresponding box and add them up.</p>
+                <div style="overflow-x:auto;">
+                    <table class="result-table" id="tablePartII">
+                        <thead>
+                            <tr>
+                                <th>A (Dominant)</th>
+                                <th>B (Reserved)</th>
+                                <th>C (Social)</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="display:flex;justify-content:flex-end;">
+                <button id="nextToPartIIIBtn" class="btn-primary" style="width:auto;padding:12px 28px;margin:0;">Next to Part III →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 4: RESULTS PART III -->
+    <div id="screenResultPartIII" class="hidden">
+        <div class="card">
+            <div class="results-header">
+                <div>
+                    <h2 class="results-title">Your Personality Results</h2>
+                    <p class="results-subtitle">Explore your unique personality profile with interactive insights.</p>
+                </div>
+                <button id="backToPartIIBtn" class="btn-secondary" style="margin:0;">← Back to Part II</button>
+            </div>
+
+            <div id="contentToPrint">
+                <div class="enhanced-user-details" id="reportUserDetails"></div>
+
+                <div class="result-page">
+                    <h4>HOW DO OTHERS PERCEIVE YOU?</h4>
+                    <h6>Part III</h6>
+                    <p class="text-muted" style="margin-bottom:8px;">Place totals in typology graph and connect points with each other.</p>
+                    <div style="overflow-x:auto;">
+                        <table class="result-table" id="tablePartIII">
+                            <thead>
+                                <tr>
+                                    <th class="scale-col">%</th>
+                                    <th>A<br>Dominant</th>
+                                    <th>B<br>Reserved</th>
+                                    <th>C<br>Social</th>
+                                    <th class="scale-col">%</th>
+                                </tr>
+                            </thead>
+                            <tbody id="typologyBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="explanation-box">
+                        <strong>Explanation of your graph</strong>
+                        <p>The highest point within 100% frame can mean that you often express this behavior in your relations with others.</p>
+                        <p id="dynamicExplanation"></p>
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <h5>Personality Interpretation</h5>
+                    <p id="interpretationText"></p>
+                </div>
+
+                <div class="result-section">
+                    <h5>Company Criteria Match</h5>
+                    <p id="companyEvalText"></p>
+                    <ul id="companyImprovementList"></ul>
+                </div>
+
+                <div class="result-section">
+                    <h5>Role Fit Prediction</h5>
+                    <p id="roleFitSummary"></p>
+                    <ul id="roleFitSuggestions"></ul>
+                </div>
+
+                <div class="result-section">
+                    <h5>Personal Growth Recommendations</h5>
+                    <div id="solutionsContainer"></div>
+                </div>
+            </div>
+
+            <div id="submitStatus" class="submit-status"></div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;">
+                <button id="retakeBtn" class="btn-secondary">🔄 Retake Assessment</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+(function() {
+    'use strict';
+
+    // ================================================================
+    // THE 73 QUESTIONS — embedded directly in the JS
+    // ================================================================
+    var QUESTIONS = [
+        { id: 1,  text: "My approach is combative and straightforward. I want to convince others of my stand.", category: "D" },
+        { id: 2,  text: "When starting a meeting I immediately try to guide meeting.", category: "S" },
+        { id: 3,  text: "As soon as possible I take over conversation and keep concentrating on facts.", category: "R" },
+        { id: 4,  text: "My patience is limited concerning overcoming of objections, especially emotional objections.", category: "R" },
+        { id: 5,  text: "My approach is aggressive, but I try to please my partner in conversation.", category: "D" },
+        { id: 6,  text: "The youth should use some of experience of older people or try to understand it.", category: "S" },
+        { id: 7,  text: "I find it important that other people speak positively about me.", category: "R" },
+        { id: 8,  text: "I like to challenge people, ask sharp questions and have an investigative approach.", category: "S" },
+        { id: 9,  text: "I do not like to hesitate.", category: "D" },
+        { id: 10, text: "For their own good it is sometimes necessary to be strict to children.", category: "D" },
+        { id: 11, text: "Marriages of 2 people from different cultures do not last long.", category: "R" },
+        { id: 12, text: "I get extremely annoyed if somebody acts excessively submissive and gives in without a fight.", category: "D" },
+        { id: 13, text: "Nowadays having a powerful presence (body and face), seems to compensate for a lack of intelligence.", category: "D" },
+        { id: 14, text: "Obligatory military service is good for very many boys.", category: "S" },
+        { id: 15, text: "For a lot of people it would be a good thing if they went to church/mosque/temple more often.", category: "D" },
+        { id: 16, text: "Even when someone finds life not worth living anymore he or she has no right to commit suicide.", category: "S" },
+        { id: 17, text: "There should be more rather than less censorship over movies, television, magazines etc.", category: "D" },
+        { id: 18, text: "You should never trust word of commercial people.", category: "D" },
+        { id: 19, text: "It would be better for society if more severe actions were undertaken.", category: "S" },
+        { id: 20, text: "Nowadays in several families children are boss.", category: "R" },
+        { id: 21, text: "Bossy types often lack self-confidence, even though they do not realize this themselves.", category: "D" },
+        { id: 22, text: "I like to tell people truth straight in to their face.", category: "D" },
+        { id: 23, text: "Nowadays people listen too much to opinion of others.", category: "R" },
+        { id: 24, text: "Marriage can be taken seriously and last longer by making divorce proceeding more difficult.", category: "D" },
+        { id: 25, text: "Today's prison sentences are much too light.", category: "S" },
+        { id: 26, text: "Very few people dare to say what they think.", category: "R" },
+        { id: 27, text: "There is too much sex and violence on television.", category: "S" },
+        { id: 28, text: "It is better that police act more severely against speed limit's violators.", category: "D" },
+        { id: 29, text: "The human behavior cannot be altered.", category: "R" },
+        { id: 30, text: "It is important that others agree with me.", category: "R" },
+        { id: 31, text: "I like to plan all of my activities and land up spending too much time on it.", category: "S" },
+        { id: 32, text: "I often give extensive presentations, because I want to give a complete description of all possibilities.", category: "D" },
+        { id: 33, text: "After my thorough proposition on a subject, closing is not necessary. I do not like to ask for order/commitment.", category: "R" },
+        { id: 34, text: "At end of a conversation I do not hesitate to repeat certain matters if necessary.", category: "R" },
+        { id: 35, text: "I often find myself discussing business or browsing through books and magazines at informal meetings.", category: "R" },
+        { id: 36, text: "I try to keep my knowledge at right level by attending courses, conferences and seminars.", category: "D" },
+        { id: 37, text: "I think it is healthy to speak freely about sex, physical foundations and intimacy.", category: "S" },
+        { id: 38, text: "My approach in conversation is logical, I keep to facts. I am pragmatic and feel confident.", category: "R" },
+        { id: 39, text: "I hardly ever blush.", category: "D" },
+        { id: 40, text: "To reach a solution I like to search for alternatives besides standard method.", category: "R" },
+        { id: 41, text: "If I feel very sad, I will never show this in public.", category: "R" },
+        { id: 42, text: "Employees in organizations are generally able to reach their goals and supervise themselves.", category: "D" },
+        { id: 43, text: "My parents have always stimulated me to get to know and experience things myself.", category: "R" },
+        { id: 44, text: "As an effective leader I want my people to give their best, rather than to want best for themselves.", category: "S" },
+        { id: 45, text: "Complete openness and sincerity with people is very well possible.", category: "S" },
+        { id: 46, text: "When others speak I feel at ease by keeping quiet.", category: "D" },
+        { id: 47, text: "When meeting unknown people I seldom feel bored, impatient or lonely.", category: "D" },
+        { id: 48, text: "Despite fact that I am really angry, I am able to appear calm.", category: "R" },
+        { id: 49, text: "Because every decision has its consequences, I choose to thoroughly sort things out before making a decision.", category: "D" },
+        { id: 50, text: "I really do not want to live only to work and no fun.", category: "S" },
+        { id: 51, text: "The cause of mistakes is more often found in misunderstanding than in carelessness.", category: "S" },
+        { id: 52, text: "It is better that people's experience is regularly checked with new facts and information.", category: "S" },
+        { id: 53, text: "After hearing other person's opinion I have often changed my point of view.", category: "D" },
+        { id: 54, text: "My follow-up is very good. I take time to assure myself that after fulfilling my obligations other person is satisfied.", category: "S" },
+        { id: 55, text: "Sometimes I find it hard to get to point while explaining things. In fact I think I am a little vague.", category: "S" },
+        { id: 56, text: "My meetings often begin in a warm and friendly manner. I find this necessary for creating a solid base.", category: "D" },
+        { id: 57, text: "Sometimes I would like to escape from a situation in which I feel discouraged or very disappointed.", category: "R" },
+        { id: 58, text: "Important decisions in life are usually based upon an instinctive decision-making process.", category: "D" },
+        { id: 59, text: "In case people do not understand immediately what I mean, I find it no problem to repeat my story.", category: "R" },
+        { id: 60, text: "I like driving at a high speed.", category: "D" },
+        { id: 61, text: "After doing something for someone else I make sure he or she is satisfied.", category: "S" },
+        { id: 62, text: "Being an entrepreneur is not really ideal. I'd rather be on payroll.", category: "S" },
+        { id: 63, text: "When situations get tense I feel obligated to do something about it.", category: "D" },
+        { id: 64, text: "I feel good when I am active in, for instance, gardening, swimming and other physical activities.", category: "R" },
+        { id: 65, text: "I envy people who give up their careers to start a new life.", category: "D" },
+        { id: 66, text: "When something happens unexpectedly, I feel uneasy.", category: "D" },
+        { id: 67, text: "I realize that I should eat and drink less than I do.", category: "D" },
+        { id: 68, text: "As a child I disliked not being taken seriously by other people.", category: "S" },
+        { id: 69, text: "I find it difficult to stop smoking, drinking or go on a diet.", category: "D" },
+        { id: 70, text: "To take an important decision at short notice is very hard.", category: "R" },
+        { id: 71, text: "When my boss tells me to do something, I do that, even when I disagree.", category: "D" },
+        { id: 72, text: "One of greatest virtues, if not greatest, is humbleness.", category: "R" },
+        { id: 73, text: "During a conversation I sometimes think to myself: 'Shut up, you are talking too much'.", category: "R" }
+    ];
+
+    // ================================================================
+    // CONFIGURATION
+    // ================================================================
+    var PART_II_MAP = {
+        A: [1, 5, 9, 10, 12, 13, 15, 17, 18, 21, 22, 24, 28, 32, 36, 39, 42, 46, 47, 49, 53, 56, 58, 60, 63, 65, 66, 67, 69, 71],
+        B: [3, 4, 7, 11, 20, 23, 26, 29, 30, 33, 34, 35, 38, 40, 41, 43, 48, 57, 59, 64, 70, 72, 73],
+        C: [2, 6, 8, 14, 16, 19, 25, 27, 31, 37, 44, 45, 50, 51, 52, 54, 55, 61, 62, 68]
+    };
+
+    var BANDS = {
+        A: [{score:19,value:100},{score:17,value:80},{score:16,value:70},{score:15,value:60},{score:12,value:40},{score:10,value:20},{score:7,value:10},{score:5,value:5},{score:3,value:0}],
+        B: [{score:19,value:100},{score:17,value:70},{score:15,value:50},{score:13,value:30},{score:10,value:10},{score:5,value:0}],
+        C: [{score:14,value:100},{score:12,value:70},{score:11,value:60},{score:10,value:50},{score:8,value:30},{score:6,value:10},{score:3,value:0}]
+    };
+
+    var CAT_NAMES = { A: 'Dominant', B: 'Reserved', C: 'Social' };
+    var CAT_COLORS = { A: '#1a1a1a', B: '#495057', C: '#6c757d' };
+
+    var COMPANY_CONFIGS = {
+        default: { name: 'Default Profile', description: 'Generic interpretation without strict cutoffs.', preferred: null },
+        salesCorp: { name: 'Sales Corp – Sales Role', description: 'Customer-facing sales role; prefers high Dominant and Social, moderate Reserved.',
+            preferred: { A: {min:70}, C: {min:65}, B: {max:60} } },
+        researchInc: { name: 'Research Inc – Analyst Role', description: 'Analytical role; prefers higher Reserved, balanced Dominant and Social.',
+            preferred: { B: {min:70}, A: {max:75}, C: {max:75} } }
+    };
+
+    var ROLE_PROFILES = {
+        none: { name: 'No specific role selected', preferred: null },
+        tech: { name: 'Tech / Developer', preferred: { B: {min:65}, A: {min:40,max:75}, C: {min:35,max:70} } },
+        ba: { name: 'Business Analyst', preferred: { A: {min:70}, C: {min:50}, B: {max:75} } },
+        digital: { name: 'Digital / Marketing / Social Media', preferred: { C: {min:70}, A: {min:50}, B: {min:35,max:75} } }
+    };
+
+    var TOTAL_SECONDS = 12 * 60;
+
+    // ================================================================
+    // STATE
+    // ================================================================
+    var currentIndex = 0;
+    var answers = [];
+    var startTime = null;
+    var timerInterval = null;
+    var isFinishing = false;
+    var isPDFGenerating = false;
+    var perTimeExpired = false;
+    var perSuppress = false;
+
+    var globalUserName = '', globalUserPhone = '', globalUserEmail = '';
+    var globalUserCompany = '', globalUserDesignation = '', globalUserAddress = '';
+
+    var STORAGE_KEY = 'personality.session.v1';
+    var FORM_DRAFT_KEY = 'personality.formdraft.v1';
+    var lastScoreData = null;
+
+    // ================================================================
+    // DOM REFS
+    // ================================================================
+    var screenUserForm = document.getElementById('screenUserForm');
+    var screenTest = document.getElementById('screenTest');
+    var screenResultPartII = document.getElementById('screenResultPartII');
+    var screenResultPartIII = document.getElementById('screenResultPartIII');
+    var loadingScreen = document.getElementById('loadingScreen');
+
+    var userDetailsForm = document.getElementById('userDetailsForm');
+    var phoneError = document.getElementById('phoneError');
+    var companySelect = document.getElementById('companySelect');
+    var companyDescription = document.getElementById('companyDescription');
+    var roleSelect = document.getElementById('roleSelect');
+    var roleDescription = document.getElementById('roleDescription');
+
+    var timerText = document.getElementById('timerText');
+    var currentIndexText = document.getElementById('currentIndexText');
+    var totalQuestionsText = document.getElementById('totalQuestionsText');
+    var timelineFill = document.getElementById('timelineFill');
+    var categoryBadge = document.getElementById('categoryBadge');
+    var questionText = document.getElementById('questionText');
+    var btnAgree = document.getElementById('btnAgree');
+    var btnDisagree = document.getElementById('btnDisagree');
+    var prevBtn = document.getElementById('prevBtn');
+    var nextBtn = document.getElementById('nextBtn');
+
+    var interpretationText = document.getElementById('interpretationText');
+    var companyEvalText = document.getElementById('companyEvalText');
+    var companyImprovementList = document.getElementById('companyImprovementList');
+    var solutionsContainer = document.getElementById('solutionsContainer');
+    var finalTimeTextPartII = document.getElementById('finalTimeTextPartII');
+    var retakeBtn = document.getElementById('retakeBtn');
+    var roleFitSummary = document.getElementById('roleFitSummary');
+    var roleFitSuggestions = document.getElementById('roleFitSuggestions');
+    var tablePartII = document.getElementById('tablePartII');
+    var typologyBody = document.getElementById('typologyBody');
+    var dynamicExplanation = document.getElementById('dynamicExplanation');
+
+    // ================================================================
+    // UTILITY FUNCTIONS
+    // ================================================================
+    function esc(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function markInvalid(id) { var el = document.getElementById(id); if (el) el.classList.add('input-invalid'); }
+    function clearInvalid(id) { var el = document.getElementById(id); if (el) el.classList.remove('input-invalid'); }
+
+    function checkIndianMobile(v) {
+        if (!v) return { ok: false, msg: 'Please enter your phone number.' };
+        if (!/^[6-9][0-9]{9}$/.test(v)) return { ok: false, msg: 'Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.' };
+        if (/^(\d)\1{9}$/.test(v)) return { ok: false, msg: 'Please enter a real mobile number — this does not look genuine.' };
+        if ('0123456789'.indexOf(v) !== -1 || '9876543210'.indexOf(v) !== -1) {
+            return { ok: false, msg: 'Please enter a real mobile number — this does not look genuine.' };
+        }
+        return { ok: true };
+    }
+
+    function isReasonableEmail(s) {
+        if (!s || s.length > 254) return false;
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+    }
+
+    function formatTime(sec) {
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function showFormSummary(msgs) {
+        var box = document.getElementById('formSummary');
+        if (!box) return;
+        box.innerHTML = '';
+        var h = document.createElement('strong');
+        h.textContent = 'Please correct the following:';
+        box.appendChild(h);
+        msgs.forEach(function(m) {
+            box.appendChild(document.createElement('br'));
+            box.appendChild(document.createTextNode('• ' + m));
+        });
+        box.style.display = 'block';
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function clearFormSummary() { var b = document.getElementById('formSummary'); if (b) b.style.display = 'none'; }
+
+    function showToast(message, type) {
+        type = type || 'success';
+        var container = document.getElementById('toast-container');
+        var toast = document.createElement('div');
+        toast.className = 'toast ' + type;
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(function() {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(20px)';
+            setTimeout(function() { toast.remove(); }, 300);
+        }, 3500);
+    }
+
+    function showSubmitStatus(msg, kind) {
+        var el = document.getElementById('submitStatus');
+        if (!el) { showToast(msg, kind === 'success' ? 'success' : 'error'); return; }
+        el.className = 'submit-status' + (kind === 'success' ? ' success' : '');
+        el.textContent = msg;
+        el.style.display = 'block';
+    }
+
+    // ================================================================
+    // FORM DRAFT
+    // ================================================================
+    function gv(id) { var el = document.getElementById(id); return el ? el.value : ''; }
+
+    function saveFormDraft() {
+        try {
+            localStorage.setItem(FORM_DRAFT_KEY, JSON.stringify({
+                v: 1,
+                u_name: gv('u_name'), u_phone: gv('u_phone'), u_email: gv('u_email'),
+                u_company: gv('u_company'), u_designation: gv('u_designation'), u_address: gv('u_address'),
+                savedAt: Date.now()
+            }));
+        } catch (e) {}
+    }
+
+    function restoreFormDraft() {
+        try {
+            var raw = localStorage.getItem(FORM_DRAFT_KEY);
+            if (!raw) return false;
+            var d = JSON.parse(raw);
+            if (!d || d.v !== 1) return false;
+            if (Date.now() - (d.savedAt || 0) > 2 * 60 * 60 * 1000) { localStorage.removeItem(FORM_DRAFT_KEY); return false; }
+            ['u_name','u_phone','u_email','u_company','u_designation','u_address'].forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el && typeof d[id] === 'string' && d[id] !== '') el.value = d[id];
+            });
+            return true;
+        } catch (e) { return false; }
+    }
+
+    function clearFormDraft() { try { localStorage.removeItem(FORM_DRAFT_KEY); } catch (e) {} }
+
+    // ================================================================
+    // RENDER COMPANY / ROLE DESCRIPTIONS
+    // ================================================================
+    function renderCompanyDescription() {
+        var cfg = COMPANY_CONFIGS[companySelect.value];
+        companyDescription.textContent = cfg ? cfg.description : '';
+    }
+    companySelect.addEventListener('change', renderCompanyDescription);
+    renderCompanyDescription();
+
+    function renderRoleDescription() {
+        var cfg = ROLE_PROFILES[roleSelect.value];
+        roleDescription.textContent = cfg ? cfg.description : '';
+    }
+    roleSelect.addEventListener('change', renderRoleDescription);
+    renderRoleDescription();
+
+    // ================================================================
+    // USER FORM
+    // ================================================================
+    (function wireForm() {
+        restoreFormDraft();
+
+        var pl = document.getElementById('privacyLink');
+        if (pl) pl.addEventListener('click', function() { try { saveFormDraft(); } catch(e) {} });
+
+        var phone = document.getElementById('u_phone');
+        if (phone) {
+            phone.addEventListener('input', function() {
+                var cleaned = phone.value.replace(/[^0-9]/g, '').slice(0, 10);
+                if (cleaned !== phone.value) phone.value = cleaned;
+                if (phoneError) phoneError.style.display = 'none';
+                clearInvalid('u_phone');
+                var pw = document.getElementById('phone-wrap');
+                if (pw) pw.classList.remove('input-invalid');
+                saveFormDraft();
+            });
+        }
+
+        ['u_name','u_email','u_company','u_designation','u_address'].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', function() { clearInvalid(id); saveFormDraft(); });
+            el.addEventListener('blur', function() {
+                var t = el.value.replace(/^\s+/, '').replace(/\s+$/, '');
+                if (t !== el.value) { el.value = t; saveFormDraft(); }
+            });
+        });
+
+        var consent = document.getElementById('u_consent');
+        if (consent) consent.addEventListener('change', function() { clearInvalid('u_consent'); });
+
+        userDetailsForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            var failures = [];
+            var name = document.getElementById('u_name').value.trim();
+            if (name.length < 2) { markInvalid('u_name'); failures.push('Please enter your full name.'); }
+            else if (!/^[A-Za-z][A-Za-z\s.'-]{1,}$/.test(name)) {
+                markInvalid('u_name');
+                failures.push('Name should contain only letters, spaces, hyphens and apostrophes.');
+            }
+
+            var phoneValue = phone.value.trim();
+            var phoneChk = checkIndianMobile(phoneValue);
+            if (!phoneChk.ok) {
+                if (phoneError) { phoneError.textContent = phoneChk.msg; phoneError.style.display = 'block'; }
+                markInvalid('u_phone');
+                var pw = document.getElementById('phone-wrap');
+                if (pw) pw.classList.add('input-invalid');
+                failures.push(phoneChk.msg);
+            }
+
+            var email = document.getElementById('u_email').value.trim();
+            if (!isReasonableEmail(email)) { markInvalid('u_email'); failures.push('Please enter a valid email address.'); }
+
+            var company = document.getElementById('u_company').value.trim();
+            if (company.length < 2) { markInvalid('u_company'); failures.push('Please enter your company or organization.'); }
+            else if (/[<>{}\\|/*]/.test(company)) { markInvalid('u_company'); failures.push('Company name contains invalid characters.'); }
+            else if (!/[A-Za-z]/.test(company)) { markInvalid('u_company'); failures.push('Company / organisation must include letters, not only numbers.'); }
+
+            var desig = document.getElementById('u_designation').value.trim();
+            if (desig.length < 2) { markInvalid('u_designation'); failures.push('Please enter your designation or role.'); }
+            else if (/[<>{}\\|/*]/.test(desig)) { markInvalid('u_designation'); failures.push('Designation contains invalid characters.'); }
+            else if (!/[A-Za-z]/.test(desig)) { markInvalid('u_designation'); failures.push('Designation must include letters, not only numbers.'); }
+
+            var address = document.getElementById('u_address').value.trim();
+            if (address.length < 5) { markInvalid('u_address'); failures.push('Please enter your full address (at least 5 characters).'); }
+            else if (/[<>{}\\|*]/.test(address)) { markInvalid('u_address'); failures.push('Address contains invalid characters.'); }
+
+            if (!consent.checked) { markInvalid('u_consent'); failures.push('Please consent to proceed.'); }
+
+            if (failures.length) { showFormSummary(failures); return; }
+            clearFormSummary();
+
+            globalUserName = name;
+            globalUserPhone = '+91 ' + phoneValue;
+            globalUserEmail = email;
+            globalUserCompany = company;
+            globalUserDesignation = desig;
+            globalUserAddress = address;
+
+            clearFormDraft();
+            screenUserForm.classList.add('hidden');
+            screenTest.classList.remove('hidden');
+            screenTest.classList.add('fade-in');
+
+            currentIndex = 0;
+            answers = new Array(QUESTIONS.length).fill(null);
+            timerText.textContent = '00:00';
+            isFinishing = false;
+            perTimeExpired = false;
+
+            totalQuestionsText.textContent = QUESTIONS.length.toString();
+            startTimer();
+            renderQuestion();
+            persistSnapshot();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    })();
+
+    // ================================================================
+    // TIMER
+    // ================================================================
+    function startTimer(resume) {
+        if (!resume || !startTime) startTime = Date.now();
+        if (timerInterval) clearInterval(timerInterval);
+        var paint = function() {
+            var elapsed = Math.max(0, Math.floor((Date.now() - startTime) / 1000));
+            if (elapsed >= TOTAL_SECONDS) {
+                timerText.textContent = formatTime(TOTAL_SECONDS);
+                handleTimeUp();
+                return;
+            }
+            timerText.textContent = formatTime(elapsed);
+            if (elapsed >= TOTAL_SECONDS - 60) {
+                timerText.style.color = '#b91c1c';
+                timerText.parentElement.classList.add('warning');
+            }
+        };
+        paint();
+        timerInterval = setInterval(paint, 1000);
+    }
+
+    function handleTimeUp() {
+        if (perTimeExpired) return;
+        perTimeExpired = true;
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        perSuppress = true;
+        clearStoredSession();
+        var host = screenTest;
+        if (host) {
+            host.innerHTML =
+                '<div class="timeout-box">' +
+                '<div class="icon">⏱</div>' +
+                '<h2>Time\'s up</h2>' +
+                '<p>The 12-minute time limit for this assessment has been reached, so it has been closed.</p>' +
+                '<p style="margin-top:6px;font-size:0.9rem;">Your responses were not scored. Tap "Start over" below to take the assessment again.</p>' +
+                '<button type="button" id="timeUpRestartBtn" class="btn-restart">Start over</button>' +
+                '</div>';
+            var rb = document.getElementById('timeUpRestartBtn');
+            if (rb) rb.addEventListener('click', function() { location.reload(); });
+            host.classList.remove('hidden');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stopTimer() {
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    }
+
+    // ================================================================
+    // QUESTION RENDERING
+    // ================================================================
+    function renderQuestion() {
+        var q = QUESTIONS[currentIndex];
+        var catMap = { D: 'Dominant', R: 'Reserved', S: 'Social' };
+        categoryBadge.textContent = catMap[q.category] || q.category;
+        questionText.textContent = q.text;
+        currentIndexText.textContent = (currentIndex + 1).toString();
+
+        var ans = answers[currentIndex];
+        btnAgree.classList.remove('selected');
+        btnDisagree.classList.remove('selected');
+        if (ans === 1) btnAgree.classList.add('selected');
+        if (ans === 0) btnDisagree.classList.add('selected');
+
+        var progress = ((currentIndex) / QUESTIONS.length) * 100;
+        timelineFill.style.width = progress + '%';
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? 'Finish ✓' : 'Next →';
+    }
+
+    // ================================================================
+    // ANSWER HANDLERS
+    // ================================================================
+    btnAgree.addEventListener('click', function() {
+        answers[currentIndex] = 1;
+        btnAgree.classList.add('selected');
+        btnDisagree.classList.remove('selected');
+        persistSnapshotDebounced();
+        setTimeout(goNext, 400);
+    });
+
+    btnDisagree.addEventListener('click', function() {
+        answers[currentIndex] = 0;
+        btnDisagree.classList.add('selected');
+        btnAgree.classList.remove('selected');
+        persistSnapshotDebounced();
+        setTimeout(goNext, 400);
+    });
+
+    prevBtn.addEventListener('click', function() {
+        if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    });
+
+    nextBtn.addEventListener('click', goNext);
+
+    function goNext() {
+        if (answers[currentIndex] === null) {
+            showToast('Please choose Agree or Disagree before continuing.', 'error');
+            return;
+        }
+        if (currentIndex < QUESTIONS.length - 1) {
+            currentIndex++;
+            renderQuestion();
+        } else {
+            finishAssessment();
+        }
+    }
+
+    // ================================================================
+    // FINISH & SCORE (Client-side)
+    // ================================================================
+    function finishAssessment() {
+        if (isFinishing) return;
+        isFinishing = true;
+        perSuppress = true;
+
+        if (answers.some(function(a) { return a === null; })) {
+            if (!confirm('You have unanswered questions. Do you still want to finish?')) {
+                isFinishing = false;
+                perSuppress = false;
+                return;
+            }
+        }
+
+        stopTimer();
+        var elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+        finalTimeTextPartII.textContent = formatTime(elapsedSec);
+
+        loadingScreen.classList.remove('hidden');
+
+        // Calculate scores
+        var totals = { A: 0, B: 0, C: 0 };
+        ['A','B','C'].forEach(function(cat) {
+            PART_II_MAP[cat].forEach(function(id) {
+                totals[cat] += answers[id - 1] || 0;
+            });
+        });
+
+        var percentages = {
+            A: calculateBandScore(totals.A, BANDS.A),
+            B: calculateBandScore(totals.B, BANDS.B),
+            C: calculateBandScore(totals.C, BANDS.C)
+        };
+
+        // Interpretation
+        var ordered = { A: percentages.A, B: percentages.B, C: percentages.C };
+        var sorted = ['A','B','C'].sort(function(a, b) { return ordered[b] - ordered[a]; });
+        var topCat = sorted[0];
+        var topVal = ordered[topCat];
+        var minVal = ordered[sorted[sorted.length - 1]];
+        var diff = topVal - minVal;
+
+        var descs = {
+            A: 'Direct, decisive, likes control and quick results. Often takes charge and drives action.',
+            B: 'Reflective, calm and cautious. Prefers structure, preparation and working at their own pace.',
+            C: 'Warm, expressive and people-oriented. Enjoys interaction, collaboration and building relationships.'
+        };
+
+        var interpText = 'Your highest score is in <strong>' + CAT_NAMES[topCat] + '</strong> (' + Math.round(topVal) + '%). ' + descs[topCat];
+
+        var dynExp = '';
+        var inNeutral = false;
+        for (var k in percentages) { if (percentages[k] >= 60 && percentages[k] <= 70) { inNeutral = true; break; } }
+        if (diff < 20) {
+            dynExp = 'Because of difference between highest and lowest point is less than 20%, this implies that, depending on situation, you can be <u>Dominant</u>, <u>Reserved</u> or <u>Social</u> (Situational/Adaptive).';
+        } else {
+            dynExp = 'The difference between your highest and lowest point is ' + Math.round(diff) + '%, implying a distinct preference for your dominant style over others.';
+        }
+        if (inNeutral) dynExp += ' <strong>The band between 60% and 70% is treated as a NEUTRAL ZONE.</strong>';
+
+        // Company eval
+        var companyKey = companySelect.value;
+        var cfg = COMPANY_CONFIGS[companyKey] || COMPANY_CONFIGS.default;
+        var compImprovements = [];
+        var allMatched = true;
+        if (cfg.preferred) {
+            for (var cat in cfg.preferred) {
+                var rules = cfg.preferred[cat];
+                var pct = percentages[cat] || 0;
+                var catName = CAT_NAMES[cat];
+                if (rules.min && pct < rules.min) {
+                    allMatched = false;
+                    compImprovements.push('Increase your <strong>' + catName + '</strong> behavior (current: ' + Math.round(pct) + '%, required: at least ' + rules.min + '%).');
+                }
+                if (rules.max && pct > rules.max) {
+                    allMatched = false;
+                    compImprovements.push('Reduce very strong <strong>' + catName + '</strong> behavior (current: ' + Math.round(pct) + '%, preferred: below ' + rules.max + '%).');
+                }
+            }
+        }
+        var compSummary = allMatched
+            ? 'Based on selected company profile (<strong>' + cfg.name + '</strong>), your scores align well with desired pattern.'
+            : 'For selected company profile (<strong>' + cfg.name + '</strong>), some scores differ from ideal pattern. See suggestions below.';
+
+        // Role eval
+        var roleKey = roleSelect.value;
+        var roleCfg = ROLE_PROFILES[roleKey] || ROLE_PROFILES.none;
+        var roleSuggestions = [];
+        var mismatches = 0;
+        if (roleCfg.preferred) {
+            for (var rcat in roleCfg.preferred) {
+                var rrules = roleCfg.preferred[rcat];
+                var rpct = percentages[rcat] || 0;
+                var rcatName = CAT_NAMES[rcat];
+                if (rrules.min && rpct < rrules.min) {
+                    mismatches++;
+                    roleSuggestions.push('For role <strong>' + roleCfg.name + '</strong>, a stronger <strong>' + rcatName + '</strong> style is helpful (current: ' + Math.round(rpct) + '%, target: ≥ ' + rrules.min + '%).');
+                }
+                if (rrules.max && rpct > rrules.max) {
+                    mismatches++;
+                    roleSuggestions.push('For role <strong>' + roleCfg.name + '</strong>, a slightly lower level of <strong>' + rcatName + '</strong> is preferred (current: ' + Math.round(rpct) + '%, target: ≤ ' + rrules.max + '%).');
+                }
+            }
+        }
+        var roleSummary = mismatches === 0
+            ? 'Your profile is a <strong>good fit</strong> for <strong>' + (roleCfg.name || 'role') + '</strong> role.'
+            : mismatches === 1
+            ? 'You are a <strong>partial fit</strong> for <strong>' + (roleCfg.name || 'role') + '</strong> role, with one main area to adjust.'
+            : 'Your current profile has <strong>multiple gaps</strong> compared to ideal pattern for <strong>' + (roleCfg.name || 'role') + '</strong>.';
+
+        // Solutions
+        var solutions = [];
+        var A = percentages.A, B = percentages.B, C = percentages.C;
+        if (A >= 70) {
+            solutions.push({ title: 'Balancing strong Dominant behavior', tag: 'Dominant high',
+                body: ['Pause before deciding and ask at least one person for input.', 'Use phrases like "What do you think?" to signal openness.', 'Schedule short check-ins rather than pushing constantly for immediate results.'] });
+        } else if (A <= 40) {
+            solutions.push({ title: 'Building healthy assertiveness', tag: 'Dominant low',
+                body: ['Volunteer to lead small tasks (summarizing a meeting, coordinating a simple activity).', 'Practice stating your opinion clearly once in each group discussion.', 'Prepare 2–3 key points before important meetings to boost confidence.'] });
+        }
+        if (B >= 70) {
+            solutions.push({ title: 'Turning reflection into visible value', tag: 'Reserved high',
+                body: ['Share your analysis in writing before or after meetings.', 'Set a personal rule to speak at least once per meeting.', 'Let others know when you need time to think, and agree on a time to respond.'] });
+        } else if (B <= 40) {
+            solutions.push({ title: 'Adding more thoughtful pauses', tag: 'Reserved low',
+                body: ['Count to three silently before answering complex questions.', 'Write down decisions and double-check them later to refine your process.', 'Schedule short reflection blocks in your day to review what went well and what didn\'t.'] });
+        }
+        if (C >= 70) {
+            solutions.push({ title: 'Using strong Social skills wisely', tag: 'Social high',
+                body: ['Protect your focus by blocking out time without interruptions.', 'Notice when conversations drift and gently bring them back to goal.', 'Say "no" to non-essential requests so your energy is used where it matters most.'] });
+        } else if (C <= 40) {
+            solutions.push({ title: 'Building comfortable connection', tag: 'Social low',
+                body: ['Start with simple interactions (greet colleagues, ask one friendly question).', 'Prepare a few neutral topics (projects, learning, hobbies) for conversations.', 'Join small-group discussions before bigger social events.'] });
+        }
+        if (solutions.length === 0) {
+            solutions.push({ title: 'Balanced profile – fine-tuning', tag: 'Balanced profile',
+                body: ['Identify which style is needed most in your current role and intentionally lean into it when required.', 'Ask trusted colleagues how they experience you in each dimension (Dominant, Reserved, Social).', 'Set one small behavior goal per week (e.g., "this week I will ask more clarifying questions").'] });
+        }
+
+        var scoreData = {
+            totals: totals,
+            percentages: percentages,
+            interpText: interpText,
+            dynExp: dynExp,
+            compSummary: compSummary,
+            compImprovements: compImprovements,
+            roleSummary: roleSummary,
+            roleSuggestions: roleSuggestions,
+            solutions: solutions
+        };
+
+        lastScoreData = scoreData;
+
+        // Render results
+        renderResults(scoreData);
+
+        loadingScreen.classList.add('hidden');
+        screenTest.classList.add('hidden');
+        screenResultPartII.classList.remove('hidden');
+        screenResultPartII.classList.add('fade-in');
+
+        // Auto-generate PDF
+        setTimeout(function() { generatePDFReport(); }, 1000);
+    }
+
+    function calculateBandScore(rawScore, bands) {
+        if (rawScore >= bands[0].score) return bands[0].value;
+        if (rawScore <= bands[bands.length - 1].score) return bands[bands.length - 1].value;
+        for (var i = 0; i < bands.length - 1; i++) {
+            var high = bands[i], low = bands[i + 1];
+            if (rawScore <= high.score && rawScore >= low.score) {
+                var rangeScore = high.score - low.score;
+                var rangeVal = high.value - low.value;
+                var position = high.score - rawScore;
+                return high.value - (position * (rangeVal / rangeScore));
+            }
+        }
+        return 0;
+    }
+
+    // ================================================================
+    // RENDER RESULTS
+    // ================================================================
+    function renderResults(data) {
+        // Part II Table
+        var tbody = tablePartII.querySelector('tbody');
+        tbody.innerHTML = '';
+        var maxRows = 30;
+        for (var i = 0; i < maxRows; i++) {
+            var tr = document.createElement('tr');
+            ['A','B','C'].forEach(function(cat) {
+                var td = document.createElement('td');
+                var qId = PART_II_MAP[cat][i];
+                if (qId) {
+                    var ans = answers[qId - 1];
+                    td.innerHTML = '<span style="font-weight:600;">Q' + qId + '</span><br>' +
+                        (ans === 1 ? '<span style="color:#1a7a3a;font-weight:700;">Agree</span>' :
+                         ans === 0 ? '<span style="color:#b91c1c;font-weight:700;">Disagree</span>' :
+                         '<span style="color:#6c757d;">-</span>');
+                }
+                tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+        }
+        var totalRow = document.createElement('tr');
+        totalRow.className = 'total-row';
+        totalRow.innerHTML = '<td>Total A: ' + data.totals.A + '</td><td>Total B: ' + data.totals.B + '</td><td>Total C: ' + data.totals.C + '</td>';
+        tbody.appendChild(totalRow);
+
+        // Part III Table
+        typologyBody.innerHTML = '';
+        var pctSteps = [100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 5, 0];
+        var pct = data.percentages;
+        var closestA = pctSteps.reduce(function(prev, curr) { return Math.abs(curr - pct.A) < Math.abs(prev - pct.A) ? curr : prev; });
+        var closestB = pctSteps.reduce(function(prev, curr) { return Math.abs(curr - pct.B) < Math.abs(prev - pct.B) ? curr : prev; });
+        var closestC = pctSteps.reduce(function(prev, curr) { return Math.abs(curr - pct.C) < Math.abs(prev - pct.C) ? curr : prev; });
+
+        pctSteps.forEach(function(step) {
+            if (step === 70) {
+                var sepRow = document.createElement('tr');
+                sepRow.className = 'separator-row';
+                sepRow.innerHTML = '<td colspan="5">&nbsp;</td>';
+                typologyBody.appendChild(sepRow);
+            }
+            var tr = document.createElement('tr');
+            var tdLeft = document.createElement('td');
+            tdLeft.className = 'scale-col';
+            tdLeft.textContent = step;
+            tr.appendChild(tdLeft);
+
+            var vals = [data.totals.A, data.totals.B, data.totals.C];
+            var closests = [closestA, closestB, closestC];
+            ['A','B','C'].forEach(function(cat, idx) {
+                var td = document.createElement('td');
+                if (step === closests[idx]) {
+                    td.textContent = vals[idx];
+                    td.className = 'user-score-cell';
+                }
+                tr.appendChild(td);
+            });
+
+            var tdRight = document.createElement('td');
+            tdRight.className = 'scale-col';
+            tdRight.textContent = step;
+            tr.appendChild(tdRight);
+            typologyBody.appendChild(tr);
+        });
+
+        // Text sections
+        dynamicExplanation.innerHTML = data.dynExp;
+        interpretationText.innerHTML = data.interpText;
+
+        companyEvalText.innerHTML = data.compSummary;
+        companyImprovementList.innerHTML = '';
+        (data.compImprovements.length ? data.compImprovements : ['No specific improvement areas flagged by this company profile.'])
+            .forEach(function(item) {
+                var li = document.createElement('li');
+                li.innerHTML = item;
+                companyImprovementList.appendChild(li);
+            });
+
+        roleFitSummary.innerHTML = data.roleSummary;
+        roleFitSuggestions.innerHTML = '';
+        (data.roleSuggestions.length ? data.roleSuggestions : ['No specific changes suggested for this role profile.'])
+            .forEach(function(item) {
+                var li = document.createElement('li');
+                li.innerHTML = item;
+                roleFitSuggestions.appendChild(li);
+            });
+
+        solutionsContainer.innerHTML = '';
+        data.solutions.forEach(function(sol, idx) {
+            var div = document.createElement('div');
+            div.className = 'solution-card';
+            div.innerHTML = '<h6>' + sol.title + '</h6>' +
+                '<span class="tag">' + sol.tag + '</span>' +
+                '<ul>' + sol.body.map(function(b) { return '<li>' + b + '</li>'; }).join('') + '</ul>';
+            solutionsContainer.appendChild(div);
+        });
+
+        // User details
+        var nowStr = new Date().toLocaleString('en-IN', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+        var reportDetails = document.getElementById('reportUserDetails');
+        if (reportDetails) {
+            reportDetails.innerHTML =
+                '<div class="detail-item"><div class="detail-label">Name:</div><div class="detail-value">' + esc(globalUserName) + '</div></div>' +
+                '<div class="detail-item"><div class="detail-label">Email:</div><div class="detail-value">' + esc(globalUserEmail) + '</div></div>' +
+                '<div class="detail-item"><div class="detail-label">Phone:</div><div class="detail-value">' + esc(globalUserPhone) + '</div></div>' +
+                '<div class="detail-item"><div class="detail-label">Company:</div><div class="detail-value">' + esc(globalUserCompany) + '</div></div>' +
+                '<div class="detail-item"><div class="detail-label">Designation:</div><div class="detail-value">' + esc(globalUserDesignation) + '</div></div>' +
+                '<div class="detail-item"><div class="detail-label">Address:</div><div class="detail-value">' + esc(globalUserAddress) + '</div></div>' +
+                '<div class="detail-item"><div class="detail-label">Generated:</div><div class="detail-value">' + esc(nowStr) + '</div></div>';
+        }
+    }
+
+    // ================================================================
+    // PDF GENERATION
+    // ================================================================
+    function generatePDFReport() {
+        if (isPDFGenerating) return;
+        isPDFGenerating = true;
+
+        var overlay = document.getElementById('pdf-overlay');
+        if (overlay) overlay.classList.add('active');
+
+        var cleanName = globalUserName.replace(/[^a-zA-Z0-9]/g, '_') || 'participant';
+        var today = new Date().toISOString().split('T')[0];
+        var filename = 'Personality_Assessment_' + cleanName + '_' + today + '.pdf';
+
+        var element = document.getElementById('contentToPrint');
+        var opt = { scale: 2, useCORS: true, backgroundColor: null, windowWidth: 1280, logging: false };
+
+        var pageWidth = 210, pageHeight = 297, margin = 10;
+        var contentWidth = pageWidth - (margin * 2);
+
+        var ensureLibs = function() {
+            var ready = function() { return window.jspdf && window.jspdf.jsPDF && typeof window.html2canvas === 'function'; };
+            if (ready()) return Promise.resolve();
+            return new Promise(function(resolve, reject) {
+                var start = Date.now();
+                var iv = setInterval(function() {
+                    if (ready()) { clearInterval(iv); resolve(); }
+                    else if (Date.now() - start > 5000) { clearInterval(iv); reject(new Error('PDF libraries failed to load.')); }
+                }, 100);
+            });
+        };
+
+        ensureLibs().then(function() {
+            return html2canvas(element, opt);
+        }).then(function(canvas) {
+            var jsPDFCtor = window.jspdf.jsPDF;
+            var doc = new jsPDFCtor('p', 'mm', 'a4');
+            var imgData = canvas.toDataURL('image/jpeg', 1.0);
+            var imgProps = doc.getImageProperties(imgData);
+            var imgHeight = (imgProps.height * contentWidth) / imgProps.width;
+
+            var totalHeight = imgHeight;
+            var pageHeightMM = pageHeight - (margin * 2);
+            var yOffset = 0;
+            var isFirst = true;
+
+            while (yOffset < totalHeight) {
+                if (!isFirst) doc.addPage();
+                var sliceHeight = Math.min(pageHeightMM, totalHeight - yOffset);
+                var sy = (yOffset / totalHeight) * canvas.height;
+                var sh = (sliceHeight / totalHeight) * canvas.height;
+
+                var sliceCanvas = document.createElement('canvas');
+                sliceCanvas.width = canvas.width;
+                sliceCanvas.height = Math.ceil(sh);
+                var ctx = sliceCanvas.getContext('2d');
+                ctx.drawImage(canvas, 0, sy, canvas.width, sh, 0, 0, canvas.width, sh);
+
+                var sliceData = sliceCanvas.toDataURL('image/jpeg', 1.0);
+                doc.addImage(sliceData, 'JPEG', margin, margin, contentWidth, sliceHeight);
+                yOffset += sliceHeight;
+                isFirst = false;
+            }
+
+            doc.save(filename);
+
+            // Show success
+            showSubmitStatus('✓ Your report has been downloaded successfully!', 'success');
+
+            if (overlay) overlay.classList.remove('active');
+            isPDFGenerating = false;
+        }).catch(function(err) {
+            if (overlay) overlay.classList.remove('active');
+            showSubmitStatus('PDF generation failed: ' + (err.message || 'unknown') + '. Please try again.', 'error');
+            isPDFGenerating = false;
+        });
+    }
+
+    // ================================================================
+    // NAVIGATION — Part II ↔ Part III
+    // ================================================================
+    document.getElementById('nextToPartIIIBtn').addEventListener('click', function() {
+        clearStoredSession();
+        screenResultPartII.classList.add('hidden');
+        screenResultPartIII.classList.remove('hidden');
+        screenResultPartIII.classList.add('fade-in');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('backToPartIIBtn').addEventListener('click', function() {
+        // Re-save snapshot so refresh goes back to results
+        if (lastScoreData) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    v: 1, screen: 'results', scoreData: lastScoreData,
+                    answers: answers,
+                    user: { name: globalUserName, phone: globalUserPhone, email: globalUserEmail,
+                            company: globalUserCompany, designation: globalUserDesignation, address: globalUserAddress },
+                    savedAt: Date.now()
+                }));
+            } catch (e) {}
+        }
+        screenResultPartIII.classList.add('hidden');
+        screenResultPartII.classList.remove('hidden');
+        screenResultPartII.classList.add('fade-in');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // ================================================================
+    // RETAKE
+    // ================================================================
+    function retakeAll() {
+        clearStoredSession();
+        clearFormDraft();
+
+        ['u_name','u_phone','u_email','u_company','u_designation','u_address'].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) el.value = '';
+        });
+        var consent = document.getElementById('u_consent');
+        if (consent) consent.checked = false;
+
+        globalUserName = ''; globalUserPhone = ''; globalUserEmail = '';
+        globalUserCompany = ''; globalUserDesignation = ''; globalUserAddress = '';
+
+        screenResultPartIII.classList.add('hidden');
+        screenResultPartII.classList.add('hidden');
+        screenTest.classList.add('hidden');
+        screenUserForm.classList.remove('hidden');
+        screenUserForm.classList.add('fade-in');
+        clearFormSummary();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    retakeBtn.addEventListener('click', retakeAll);
+
+    // ================================================================
+    // PERSISTENCE
+    // ================================================================
+    function persistSnapshotDebounced() {
+        if (persistDebounceIv) clearTimeout(persistDebounceIv);
+        persistDebounceIv = setTimeout(persistSnapshot, 400);
+    }
+    var persistDebounceIv = null;
+
+    function persistSnapshot() {
+        if (perSuppress) return;
+        if (screenTest.classList.contains('hidden')) return;
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                v: 1,
+                currentIndex: currentIndex,
+                answers: answers,
+                startTime: startTime,
+                company: companySelect.value,
+                role: roleSelect.value,
+                user: { name: globalUserName, phone: globalUserPhone, email: globalUserEmail,
+                        company: globalUserCompany, designation: globalUserDesignation, address: globalUserAddress },
+                fields: {
+                    u_name: gv('u_name'), u_phone: gv('u_phone'), u_email: gv('u_email'),
+                    u_company: gv('u_company'), u_designation: gv('u_designation'), u_address: gv('u_address')
+                },
+                savedAt: Date.now()
+            }));
+        } catch (e) {}
+    }
+
+    function clearStoredSession() {
+        if (persistDebounceIv) clearTimeout(persistDebounceIv);
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+
+    function getNavType() {
+        try {
+            var en = performance.getEntriesByType('navigation');
+            if (en && en.length) return en[0].type;
+        } catch (e) {}
+        try {
+            var t = (performance.navigation || {}).type;
+            if (t === 1) return 'reload';
+            if (t === 2) return 'back_forward';
+        } catch (e) {}
+        return 'navigate';
+    }
+
+    function loadStoredSnapshot() {
+        try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return null;
+            var snap = JSON.parse(raw);
+            if (!snap || snap.v !== 1) return null;
+            var nav = getNavType();
+            if (nav !== 'reload' && nav !== 'back_forward') { localStorage.removeItem(STORAGE_KEY); return null; }
+            if (Date.now() - (snap.savedAt || 0) > 30 * 60 * 1000) { localStorage.removeItem(STORAGE_KEY); return null; }
+            if (!snap.user || !snap.user.name) { localStorage.removeItem(STORAGE_KEY); return null; }
+            return snap;
+        } catch (e) { try { localStorage.removeItem(STORAGE_KEY); } catch (e2) {} return null; }
+    }
+
+    function restoreFromSnapshot(snap) {
+        var u = snap.user || {}, f = snap.fields || {};
+        globalUserName = u.name || ''; globalUserPhone = u.phone || ''; globalUserEmail = u.email || '';
+        globalUserCompany = u.company || ''; globalUserDesignation = u.designation || ''; globalUserAddress = u.address || '';
+
+        var setV = function(id, v) {
+            var el = document.getElementById(id);
+            if (el && typeof v === 'string') el.value = v;
+        };
+        setV('u_name', f.u_name); setV('u_phone', f.u_phone); setV('u_email', f.u_email);
+        setV('u_company', f.u_company); setV('u_designation', f.u_designation); setV('u_address', f.u_address);
+        var cc = document.getElementById('u_consent');
+        if (cc) cc.checked = true;
+
+        if (companySelect && snap.company) companySelect.value = snap.company;
+        if (roleSelect && snap.role) roleSelect.value = snap.role;
+
+        if (Array.isArray(snap.answers)) answers = snap.answers.slice(0, QUESTIONS.length);
+        while (answers.length < QUESTIONS.length) answers.push(null);
+
+        // Completed session → restore results
+        if (snap.screen === 'results' && snap.scoreData) {
+            renderResults(snap.scoreData);
+            screenTest.classList.add('hidden');
+            screenResultPartII.classList.remove('hidden');
+            screenResultPartII.classList.add('fade-in');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+        }
+
+        currentIndex = (typeof snap.currentIndex === 'number' && snap.currentIndex >= 0 && snap.currentIndex < QUESTIONS.length) ? snap.currentIndex : 0;
+        if (typeof snap.startTime === 'number') startTime = snap.startTime;
+        else startTime = Date.now();
+
+        screenUserForm.classList.add('hidden');
+        screenTest.classList.remove('hidden');
+        screenTest.classList.add('fade-in');
+
+        totalQuestionsText.textContent = QUESTIONS.length.toString();
+
+        if (Math.floor((Date.now() - startTime) / 1000) >= TOTAL_SECONDS) {
+            renderQuestion();
+            handleTimeUp();
+            return;
+        }
+
+        renderQuestion();
+        startTimer(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function bindResume() {
+        var snap = loadStoredSnapshot();
+        if (!snap) return;
+        var card = document.getElementById('resumeCard');
+        if (!card) return;
+        card.style.display = 'block';
+        document.getElementById('resumeBtn').addEventListener('click', function() {
+            restoreFromSnapshot(snap);
+            card.style.display = 'none';
+        });
+        document.getElementById('discardBtn').addEventListener('click', function() {
+            clearStoredSession();
+            card.style.display = 'none';
+        });
+    }
+
+    // Auto-save periodically
+    setInterval(function() {
+        if (!screenTest.classList.contains('hidden') && !perSuppress) persistSnapshot();
+    }, 5000);
+
+    window.addEventListener('beforeunload', function() {
+        try { persistSnapshot(); } catch (e) {}
+    });
+
+    // ================================================================
+    // INIT
+    // ================================================================
+    screenUserForm.classList.remove('hidden');
+    screenTest.classList.add('hidden');
+    screenResultPartII.classList.add('hidden');
+    screenResultPartIII.classList.add('hidden');
+
+    totalQuestionsText.textContent = QUESTIONS.length.toString();
+    renderQuestion();
+    bindResume();
+
+    // Animate personality cards on click
+    document.querySelectorAll('[data-animate]').forEach(function(card) {
+        card.addEventListener('click', function() {
+            card.style.transform = 'scale(0.97)';
+            setTimeout(function() { card.style.transform = ''; }, 200);
+        });
+    });
+
+})();
+</script>
+</body>
+</html>

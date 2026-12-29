@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="cache-control" content="no-store,max-age=0" />
+    <meta name="robots" content="noindex" />
+    <title>Influencing Tactics — Psychometric Assessment</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ====== RESET & BASE ====== */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html, body { width:100%; height:100%; overflow:hidden; }
+        body {
+            font-family: 'Inter', Arial, Helvetica, sans-serif;
+            background:#f5f7f9;
+            color:#080808;
+            font-size:12px;
+            line-height:1.6;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:20px;
+        }
+        :root {
+            --column-i-bg: #f0f7ff;
+            --column-ii-bg: #f5f0ff;
+        }
+
+        /* ====== USER FORM ====== */
+        .user-form-wrapper {
+            width:100%;
+            max-width:960px;
+            height:100%;
+            max-height:92vh;
+            background:#ffffff;
+            padding:40px 50px 35px;
+            box-shadow:0 1px 3px rgba(0,0,0,0.04);
+            border:1px solid #e7eaed;
+            margin:auto;
+            display:flex;
+            flex-direction:column;
+            overflow:hidden;
+        }
+        .user-header { text-align:center; margin-bottom:22px; flex-shrink:0; }
+        .user-header h1 { font-size:32px; line-height:38px; font-weight:700; letter-spacing:-0.7px; color:#080808; margin-bottom:6px; }
+        .user-header p { color:#6e8291; font-size:11px; text-transform:uppercase; letter-spacing:0.5px; }
+        .user-form-grid {
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:16px;
+            margin-bottom:18px;
+            flex-shrink:0;
+        }
+        .full-width { grid-column:span 2; }
+        .form-group { display:flex; flex-direction:column; }
+        .form-group label { font-size:10px; font-weight:700; color:#6f7f89; margin-bottom:5px; letter-spacing:0.5px; }
+        .form-group input {
+            padding:10px 14px;
+            border:1px solid #e7eaed;
+            font-family:inherit;
+            font-size:11px;
+            background:#ffffff;
+            width:100%;
+            color:#080808;
+            height:38px;
+        }
+        .form-group input:focus { outline:none; border-color:#222; box-shadow:0 0 0 2px rgba(0,0,0,0.05); }
+        .form-group input::placeholder { color:#9ca5aa; font-size:10px; }
+        .phone-input-wrapper {
+            display:flex;
+            align-items:center;
+            border:1px solid #e7eaed;
+            background:#ffffff;
+            height:38px;
+        }
+        .phone-input-wrapper:focus-within { border-color:#222; box-shadow:0 0 0 2px rgba(0,0,0,0.05); }
+        .phone-prefix {
+            padding:0 14px;
+            background:#f5f7f9;
+            color:#6e8291;
+            font-weight:600;
+            border-right:1px solid #e7eaed;
+            height:100%;
+            display:flex;
+            align-items:center;
+            font-size:11px;
+        }
+        .phone-input-wrapper input { border:none; box-shadow:none; padding:0 14px; width:100%; background:transparent; height:100%; }
+        .phone-input-wrapper input:focus { box-shadow:none; outline:none; }
+        .error-message { color:#ef4444; font-size:9px; margin-top:3px; display:none; }
+        .btn-user-submit {
+            width:100%;
+            padding:14px;
+            font-size:11px;
+            font-weight:700;
+            letter-spacing:0.5px;
+            border:none;
+            background:#080808;
+            color:#ffffff;
+            cursor:pointer;
+            transition:background 0.2s;
+            flex-shrink:0;
+        }
+        .btn-user-submit:hover { background:#181818; }
+        .btn-user-submit:disabled { opacity:0.5; cursor:not-allowed; }
+        .form-summary {
+            margin:0 0 14px;
+            padding:14px 18px;
+            background:rgba(220,38,38,.08);
+            border:1.5px solid #dc2626;
+            color:#b91c1c;
+            font-size:13px;
+            line-height:1.6;
+            flex-shrink:0;
+        }
+        .form-summary strong { display:block; margin-bottom:4px; color:#991b1b; font-weight:700; font-size:12px; }
+        .input-invalid { border-color:#dc2626 !important; box-shadow:0 0 0 3px rgba(220,38,38,.15) !important; }
+        .phone-input-wrapper.input-invalid { border-color:#dc2626 !important; }
+
+        /* ====== APP SHELL ====== */
+        .app-shell {
+            width:100%;
+            max-width:960px;
+            height:100%;
+            max-height:95vh;
+            background:#ffffff;
+            border:1px solid #e7eaed;
+            box-shadow:0 1px 3px rgba(0,0,0,0.04);
+            margin:auto;
+            display:flex;
+            flex-direction:column;
+            overflow:hidden;
+        }
+        .hidden { display:none !important; }
+
+        /* ====== HEADER ====== */
+        .top-header { height:42px; background:#ffffff; border-bottom:1px solid #e5e7e9; padding:0 20px; flex-shrink:0; }
+        .header-inner { width:100%; height:42px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; }
+        .brand { font-size:16px; font-weight:700; color:#080808; white-space:nowrap; }
+        .navigation { height:100%; display:flex; align-items:center; gap:28px; }
+        .nav-item { height:100%; display:flex; align-items:center; position:relative; text-decoration:none; color:#7b8590; font-size:9px; font-weight:500; letter-spacing:0.5px; }
+        .nav-item.active { color:#111111; font-weight:700; }
+        .nav-item.active::after { content:""; position:absolute; left:-12px; right:-12px; bottom:0; height:2px; background:#222222; }
+        .header-icons { display:flex; align-items:center; gap:20px; color:#101010; font-size:15px; }
+
+        /* ====== MAIN ====== */
+        .main-container { width:100%; padding:14px 18px 10px; flex:1; display:flex; flex-direction:column; overflow:hidden; }
+
+        /* ====== TITLE ====== */
+        .title-section { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; flex-shrink:0; }
+        .title-left h1 { font-size:22px; line-height:26px; font-weight:700; letter-spacing:-0.7px; color:#080808; }
+        .subtitle { margin-top:3px; color:#6e8291; font-size:9px; letter-spacing:0.5px; }
+        .timer-area { padding-top:8px; }
+        .timer { min-width:70px; height:22px; display:flex; justify-content:center; align-items:center; gap:5px; background:#f1f3f5; color:#607586; font-size:8px; font-weight:600; }
+        .timer-icon { font-size:10px; }
+
+        /* ====== PROGRESS ====== */
+        .progress-section { margin-top:6px; flex-shrink:0; }
+        .progress-top { display:flex; justify-content:space-between; align-items:center; color:#668092; font-size:6px; font-weight:700; letter-spacing:0.5px; }
+        .question-number { color:#657b8c; font-size:7px; }
+        .progress-bar { width:100%; height:4px; margin-top:4px; background:#dfe5e9; border-radius:3px; overflow:hidden; }
+        .progress-fill { height:100%; background:#050505; border-radius:3px; transition:width 0.3s ease; }
+
+        /* ====== PAGE SECTIONS ====== */
+        .page-section { display:none; flex:1; flex-direction:column; overflow:hidden; }
+        .page-section.active { display:flex; }
+
+        /* ====== QUESTION CARD ====== */
+        .question-card { width:100%; flex:1; padding:16px 20px 14px; background:#ffffff; border:1px solid #e7eaed; display:flex; flex-direction:column; overflow:hidden; }
+        .statement-label { text-align:center; color:#6f7f89; font-size:6px; font-weight:700; letter-spacing:1px; margin-bottom:8px; flex-shrink:0; }
+        .question-card h2 { text-align:center; font-size:16px; line-height:22px; font-weight:600; color:#080808; margin-bottom:14px; padding:0 10px; flex-shrink:0; }
+
+        /* ====== COLUMNS ====== */
+        .columns-container { display:grid; grid-template-columns:1fr 1fr; gap:14px; flex:1; min-height:0; }
+        .answer-column { background:#f0f2f4; padding:12px 14px 10px; display:flex; flex-direction:column; overflow:hidden; }
+        .column-title { min-height:28px; display:flex; flex-direction:column; align-items:center; text-align:center; color:#4c738a; margin-bottom:10px; flex-shrink:0; }
+        .column-number { font-size:6px; font-weight:700; letter-spacing:0.5px; margin-bottom:3px; }
+        .column-title strong { font-size:8px; line-height:10px; font-weight:700; }
+        .answers { display:flex; flex-direction:column; gap:4px; flex:1; overflow-y:auto; }
+        .answer-option { height:30px; position:relative; display:flex; align-items:center; padding:0 10px; background:#ffffff; cursor:pointer; user-select:none; border:1px solid transparent; transition:border-color 0.2s; flex-shrink:0; }
+        .answer-option:hover { border-color:#d0d5da; }
+        .answer-option input { position:absolute; opacity:0; pointer-events:none; }
+        .radio { width:14px; height:14px; flex:0 0 14px; border:1.5px solid #9ca5aa; border-radius:50%; background:#ffffff; position:relative; transition:border-color 0.2s; }
+        .answer-option input:checked + .radio { border-color:#111111; }
+        .answer-option input:checked + .radio::after { content:""; position:absolute; width:7px; height:7px; top:50%; left:50%; transform:translate(-50%, -50%); border-radius:50%; background:#111111; }
+        .answer-text { margin-left:10px; color:#4b7188; font-size:8px; font-weight:400; }
+        .answer-text b { color:#526c7c; font-weight:700; }
+
+        /* ====== NAVIGATION ====== */
+        .navigation-buttons { width:100%; margin-top:12px; display:flex; align-items:center; justify-content:space-between; flex-shrink:0; }
+        .previous-btn { min-width:80px; height:30px; padding:0 16px; border:none; background:#030303; color:#ffffff; font-size:8px; font-weight:700; cursor:pointer; letter-spacing:0.5px; transition:color 0.2s; }
+        .previous-btn:hover { color:#080808; }
+        .continue-btn { min-width:80px; height:30px; padding:0 16px; border:none; background:#030303; color:#ffffff; font-size:8px; font-weight:700; cursor:pointer; letter-spacing:0.5px; transition:background 0.2s; display:flex; align-items:center; justify-content:center; gap:4px; }
+        .continue-btn:hover { background:#181818; }
+        .continue-btn:disabled { opacity:0.5; cursor:not-allowed; }
+
+        /* ====== SCORING ====== */
+        .scoring-page-title { text-align:center; font-weight:700; color:#080808; font-size:15px; margin-bottom:12px; letter-spacing:-0.5px; flex-shrink:0; }
+        #scoring-content-area { flex:1; overflow-y:auto; padding-right:4px; }
+        .scoring-container { background:#fff; padding:12px 0; margin-bottom:12px; }
+        .scoring-grid { display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap; }
+        .group-column { flex:1; min-width:80px; background:#f8fafc; padding:8px 8px; border:1px solid #e7eaed; }
+        .group-title { font-weight:700; font-size:8px; text-transform:uppercase; text-align:center; margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid #e7eaed; color:#4c738a; letter-spacing:0.5px; }
+        .q-row { display:flex; align-items:center; gap:4px; margin-bottom:4px; }
+        .empty-row { height:18px; margin-bottom:4px; }
+        .badge { width:16px; height:15px; background:#111; color:#fff; font-size:7px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+        .connector { flex:1; height:8px; border-bottom:1px dashed #cbd5e1; }
+        .value-box { width:20px; height:16px; background:#fff; border:1px solid #cbd5e1; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:8px; color:#334155; flex-shrink:0; }
+        .totals { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+        .total-col { flex:1; min-width:60px; background:#f1f3f5; padding:8px 8px; text-align:center; }
+        .total-num { font-size:18px; font-weight:900; color:#080808; line-height:1; }
+        .total-label { font-size:7px; font-weight:700; text-transform:uppercase; color:#6e8291; letter-spacing:0.5px; margin-top:2px; }
+
+        /* ====== PROFILE ====== */
+        #page-3 { overflow-y:auto; }
+        #contentToPrint { flex:1; overflow-y:auto; padding-right:4px; }
+        .profile-container { background:#fff; padding:12px 0; margin-bottom:12px; }
+        .profile-title { text-align:center; font-weight:700; color:#080808; font-size:15px; letter-spacing:-0.5px; margin-bottom:4px; }
+        .profile-desc { text-align:center; color:#6e8291; font-size:9px; margin-bottom:14px; }
+        .user-details-box { background:#f8fafc; border:1px solid #e7eaed; padding:10px 14px; margin-bottom:14px; display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; font-size:8px; }
+        .user-details-box strong { color:#080808; font-weight:700; }
+
+        /* ====== VERTICAL GRID ====== */
+        .vertical-grid { display:flex; justify-content:center; gap:20px; align-items:flex-end; padding:0 10px; margin:14px 0; }
+        .v-col { width:14%; min-width:60px; text-align:center; display:flex; flex-direction:column; align-items:center; }
+        .v-label { font-weight:700; margin-bottom:10px; font-size:8px; line-height:1.2; height:22px; display:flex; align-items:center; justify-content:center; color:#4c738a; text-transform:uppercase; letter-spacing:0.5px; }
+        .thermo-wrapper { position:relative; height:180px; width:20px; display:flex; justify-content:center; }
+        .glass-tube { position:absolute; top:-14px; bottom:-14px; height:208px; left:0; right:0; background:#f1f3f5; border:1px solid #dfe5e9; border-radius:20px 20px 0 0; z-index:1; overflow:hidden; }
+        .liquid-bulb { position:absolute; bottom:0%; left:50%; transform:translateX(-50%); width:14px; height:14px; background:radial-gradient(circle at 35% 35%, #f87171, #dc2626); border:1px solid #b91c1c; border-radius:50%; z-index:3; box-shadow:inset -2px -2px 4px rgba(0,0,0,0.2); transition:bottom 1.5s cubic-bezier(0.16,1,0.3,1); }
+        .ticks-ruler { position:absolute; left:24px; bottom:0; height:180px; display:flex; flex-direction:column; justify-content:space-between; width:24px; }
+        .tick-item { position:relative; display:flex; align-items:center; height:0; width:100%; }
+        .tick-val { position:absolute; left:4px; top:-5px; font-size:6px; color:#6e8291; font-weight:500; white-space:nowrap; }
+
+        /* ====== FEEDBACK ====== */
+        #feedback-content-area { flex-shrink:0; }
+        .feedback-container { background:#fff; padding:12px 0; margin-bottom:12px; }
+        .feedback-title { font-size:13px; font-weight:700; color:#080808; margin-bottom:10px; text-align:center; }
+        .feedback-section { margin-bottom:10px; padding:8px 12px; background:#f8fafc; border-left:3px solid #111; }
+        .feedback-section-title { font-weight:700; color:#080808; margin-bottom:4px; font-size:9px; }
+        .feedback-text { color:#475569; font-size:8px; line-height:1.5; }
+
+        /* ====== TOAST ====== */
+        .toast-container { position:fixed; bottom:20px; right:20px; z-index:2000; display:flex; flex-direction:column; gap:8px; }
+        .toast { background:#fff; padding:10px 16px; border:1px solid #e7eaed; box-shadow:0 2px 8px rgba(0,0,0,0.08); display:flex; align-items:center; gap:8px; min-width:220px; animation:slideInRight 0.3s ease-out; }
+        .toast.success { border-left:3px solid #10b981; }
+        .toast.error { border-left:3px solid #ef4444; }
+        .toast-icon { font-size:12px; }
+        .toast.success .toast-icon { color:#10b981; }
+        .toast.error .toast-icon { color:#ef4444; }
+        .toast-message { font-size:9px; font-weight:500; color:#334155; }
+        @keyframes slideInRight { from { transform:translateX(100%); opacity:0; } to { transform:translateX(0); opacity:1; } }
+
+        /* ====== LOADING ====== */
+        .loading { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(255,255,255,0.95); display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:1000; }
+        .loader { width:32px; height:32px; border:3px solid #dfe5e9; border-top:3px solid #111; border-radius:50%; animation:spin 1s linear infinite; margin-bottom:12px; }
+        @keyframes spin { 0%{transform:rotate(0deg);} 100%{transform:rotate(360deg);} }
+        .loading-text { font-size:10px; color:#111; font-weight:600; letter-spacing:0.5px; }
+
+        /* ====== FOOTER ====== */
+        .footer { width:100%; height:16px; background:#ffffff; border-top:1px solid #e7e9eb; display:flex; align-items:center; justify-content:center; gap:60px; color:#52758a; font-size:6px; padding:0 16px; flex-shrink:0; }
+        .footer-left { white-space:nowrap; }
+        .footer-links { display:flex; gap:16px; }
+        .footer a { color:#52758a; text-decoration:none; }
+        .footer a:hover { text-decoration:underline; }
+        .submit-status { margin:10px auto 0; max-width:756px; padding:10px 14px; font-size:11px; line-height:1.5; background:rgba(220,38,38,.08); border:1px solid rgba(220,38,38,.3); color:#b91c1c; flex-shrink:0; }
+        .submit-status.success { background:rgba(22,163,74,.1); border-color:rgba(22,163,74,.4); color:#15803d; }
+        .submit-status .btn-inline { margin-top:6px; padding:6px 12px; cursor:pointer; border:none; font-weight:600; background:#111; color:#fff; font-family:inherit; font-size:8px; }
+
+        /* ====== RESUME CARD ====== */
+        #resumeCard { flex-shrink:0; margin:0 0 10px; padding:10px 14px; background:#f0f2f4; border:1px solid #222; }
+        #resumeCard strong { display:block; margin-bottom:4px; color:#1e293b; font-size:10px; }
+        #resumeCard span { display:block; font-size:10px; margin-bottom:8px; color:#6e8291; }
+        #resumeCard button { padding:6px 12px; border:0; font-weight:600; cursor:pointer; font-size:8px; }
+        #resumeCard #resumeBtn { background:#111; color:#fff; margin-right:6px; }
+        #resumeCard #discardBtn { border:1px solid #111; background:transparent; color:#111; }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width:800px) {
+            .user-form-wrapper, .app-shell { max-width:calc(100% - 20px); max-height:98vh; }
+            .footer { gap:20px; }
+            .footer-links { gap:10px; }
+        }
+        @media (max-width:650px) {
+            .user-form-wrapper { padding:18px 14px; }
+            .user-form-grid { grid-template-columns:1fr; gap:8px; }
+            .full-width { grid-column:span 1; }
+            .user-header h1 { font-size:20px; }
+            .navigation { gap:10px; }
+            .header-icons { gap:10px; }
+            .navigation .nav-item { font-size:6px; }
+            .title-left h1 { font-size:18px; line-height:22px; }
+            .timer-area { padding-top:4px; }
+            .columns-container { grid-template-columns:1fr; gap:10px; }
+            .question-card h2 { font-size:14px; line-height:20px; }
+            .footer { display:none; }
+        }
+        @media (max-width:480px) {
+            .header-inner { flex-wrap:wrap; height:auto; padding:6px 0; gap:4px; }
+            .top-header { height:auto; }
+            .brand { font-size:12px; }
+            .navigation { gap:6px; }
+            .navigation .nav-item.active::after { left:-6px; right:-6px; }
+            .title-section { flex-direction:column; align-items:stretch; }
+            .timer-area { padding-top:4px; align-self:flex-start; }
+            .answer-column { padding:10px 8px; }
+            .answer-option { height:26px; padding:0 8px; }
+            .radio { width:12px; height:12px; flex:0 0 12px; }
+            .answer-text { font-size:7px; margin-left:8px; }
+            .question-card { padding:10px 12px; }
+            .question-card h2 { font-size:12px; line-height:16px; }
+            .vertical-grid { gap:10px; }
+            .v-col { min-width:40px; }
+            .thermo-wrapper { height:120px; width:16px; }
+            .glass-tube { height:148px; top:-14px; bottom:-14px; }
+            .liquid-bulb { width:12px; height:12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== USER FORM ===== -->
+    <div id="userFormSection" class="user-form-wrapper">
+        <div class="user-header">
+            <h1>Influencing Tactics</h1>
+            <p>Psychometric Assessment Tool</p>
+        </div>
+        
+        <div id="resumeCard" style="display:none;flex-shrink:0;margin:0 0 10px;padding:10px 14px;background:#f0f2f4;border:1px solid #222;">
+            <strong style="display:block;margin-bottom:4px;color:#1e293b;font-size:10px;">Resume your assessment?</strong>
+            <span style="display:block;font-size:10px;margin-bottom:8px;color:#6e8291;">We found an assessment in progress on this device.</span>
+            <button type="button" id="resumeBtn" style="padding:6px 12px;border:0;background:#111;color:#fff;font-weight:600;cursor:pointer;margin-right:6px;font-size:8px;">Resume</button>
+            <button type="button" id="discardBtn" style="padding:6px 12px;border:1px solid #111;background:transparent;color:#111;font-weight:600;cursor:pointer;font-size:8px;">Start fresh</button>
+        </div>
+
+        <form id="userDetailsForm" action="javascript:void(0)" autocomplete="off" novalidate style="flex:1;display:flex;flex-direction:column;">
+            <div class="form-summary" id="formSummary" role="alert" style="display:none;"></div>
+            <div class="user-form-grid">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="u_name" required maxlength="100" autocomplete="name" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <div class="phone-input-wrapper">
+                        <span class="phone-prefix">+91</span>
+                        <input type="tel" id="u_phone" required placeholder="98765 43210" maxlength="10" pattern="^[6-9][0-9]{9}$" title="Please enter a valid 10-digit mobile number" inputmode="numeric" autocomplete="tel-national">
+                    </div>
+                    <span id="phoneError" class="error-message">Please enter a valid mobile number</span>
+                </div>
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="u_email" required maxlength="200" autocomplete="email" placeholder="john@company.com">
+                </div>
+                <div class="form-group">
+                    <label>Company / Organization *</label>
+                    <input type="text" id="u_company" required maxlength="200" autocomplete="organization" placeholder="Acme Corp">
+                </div>
+                <div class="form-group">
+                    <label>Designation / Role *</label>
+                    <input type="text" id="u_designation" required maxlength="200" autocomplete="organization-title" placeholder="Manager">
+                </div>
+                <div class="form-group full-width">
+                    <label>Address *</label>
+                    <input type="text" id="u_address" required maxlength="300" autocomplete="street-address" placeholder="123 Street, City, Country">
+                </div>
+                <div class="form-group full-width" style="flex-direction: row; align-items: center; gap: 8px; padding-top:4px;">
+                    <input type="checkbox" id="u_consent" required style="width:16px;height:16px;accent-color:#111;cursor:pointer;flex-shrink:0;">
+                    <label for="u_consent" style="margin:0;cursor:pointer;font-weight:500;font-size:9px;color:#6e8291;">I consent to providing my details for this assessment. See our <a id="privacyLink" href="#" style="color:#111;text-decoration:underline;">privacy notice</a>.</label>
+                </div>
+            </div>
+            <button type="submit" class="btn-user-submit">Start Assessment</button>
+        </form>
+    </div>
+
+    <!-- ===== MAIN APP ===== -->
+    <div id="influencingToolSection" class="app-shell hidden">
+        
+        <!-- HEADER -->
+        <header class="top-header">
+            <div class="header-inner">
+                <div class="brand">Infopace</div>
+                <nav class="navigation">
+                    <a href="#" class="nav-item active">Assessments</a>
+                </nav>
+                <div class="header-icons">
+                    <span class="bell-icon"><i class="fa-regular fa-bell"></i></span>
+                    <span class="user-icon"><i class="fa-regular fa-circle-user"></i></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN -->
+        <main class="main-container">
+
+            <!-- TITLE -->
+            <section class="title-section">
+                <div class="title-left">
+                    <h1>Influencing Tactics</h1>
+                    <p class="subtitle">Psychometric Assessment Tool</p>
+                </div>
+                <div class="timer-area">
+                    <div class="timer">
+                        <span class="timer-icon"><i class="fa-regular fa-clock"></i></span>
+                        <span id="headerTimer">05:00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROGRESS -->
+            <section class="progress-section">
+                <div class="progress-top">
+                    <span>PROGRESS</span>
+                    <span class="question-number" id="progress-count">1 / 23</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="timeline-fill" style="width:4.3%;"></div>
+                </div>
+            </section>
+
+            <!-- PAGE 1: QUESTIONNAIRE -->
+            <div id="page-1" class="page-section active">
+                <section class="question-card">
+                    <div class="statement-label">STATEMENT</div>
+                    <h2 id="questionText">Loading question...</h2>
+                    <div class="columns-container">
+                        <div class="answer-column">
+                            <div class="column-title">
+                                <span class="column-number">COLUMN I</span>
+                                <strong>When you first try to influence colleague</strong>
+                            </div>
+                            <div class="answers" id="column1Answers"></div>
+                        </div>
+                        <div class="answer-column">
+                            <div class="column-title">
+                                <span class="column-number">COLUMN II</span>
+                                <strong>If colleague resists doing what you want</strong>
+                            </div>
+                            <div class="answers" id="column2Answers"></div>
+                        </div>
+                    </div>
+                </section>
+                <div class="navigation-buttons">
+                    <button class="previous-btn" id="previousBtn"><i class="fa-regular fa-arrow-left" style="margin-right:4px;"></i> Previous</button>
+                    <button class="continue-btn" id="continueBtn">Continue <i class="fa-regular fa-arrow-right" style="margin-left:4px;"></i></button>
+                </div>
+            </div>
+
+            <!-- PAGE 2: SCORING KEYS -->
+            <div id="page-2" class="page-section">
+                <div class="scoring-page-title">INFLUENCING TACTICS — SCORING KEYS</div>
+                <div id="scoring-content-area"></div>
+                <div class="navigation-buttons" style="margin-top:10px;">
+                    <button class="previous-btn" type="button" data-goto="1"><i class="fa-regular fa-arrow-left" style="margin-right:4px;"></i> Back to Questions</button>
+                    <button class="continue-btn" type="button" data-goto="3">Proceed to Profile <i class="fa-regular fa-arrow-right" style="margin-left:4px;"></i></button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: PROFILE -->
+            <div id="page-3" class="page-section">
+                <div id="contentToPrint">
+                    <div id="reportUserDetails" class="user-details-box"></div>
+                    <div id="profile-content-area"></div>
+                    <div id="feedback-content-area"></div>
+                </div>
+                <div id="submitStatus" class="submit-status" role="status" aria-live="polite" style="display:none;"></div>
+                <div class="navigation-buttons" style="margin-top:10px;">
+                    <button class="previous-btn" type="button" data-goto="2"><i class="fa-regular fa-arrow-left" style="margin-right:4px;"></i> Back to Scoring</button>
+                    <button class="continue-btn" type="button" id="retakeAssessmentBtn" style="background:#111;"><i class="fa-regular fa-rotate-left" style="margin-right:4px;"></i> Retake Assessment</button>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-left">© Infopace Assessment Suite. Confidential &amp; Secure.</div>
+            <div class="footer-links">
+                <a href="#">Save &amp; Exit</a>
+                <a href="#">Help</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ====== JAVASCRIPT ====== -->
+    <script>
+        // ============================================================
+        // DATA — Fallback questions (23 questions)
+        // ============================================================
+        let questions = [
+            "I obtain support of other colleagues/company people in getting the colleague to act on my request.",
+            "I use logical arguments and factual evidence to convince the colleague.",
+            "I appeal to the colleague's sense of loyalty or friendship.",
+            "I offer to exchange favors or provide incentives.",
+            "I use my authority or position to demand compliance.",
+            "I involve higher management to support my request.",
+            "I build a coalition of supporters before making my request.",
+            "I appeal to the colleague's values and beliefs.",
+            "I use flattery or praise to influence the colleague.",
+            "I make promises of future benefits or rewards.",
+            "I remind the colleague of past favors or obligations.",
+            "I use pressure or persistence to get what I want.",
+            "I present my request as part of a larger organizational goal.",
+            "I seek advice or input from the colleague to build consensus.",
+            "I use silence or withdrawal to create pressure.",
+            "I make the request seem urgent or time-sensitive.",
+            "I use my personal relationship to influence the colleague.",
+            "I present alternatives that make my preferred option look better.",
+            "I use data and statistics to support my position.",
+            "I appeal to the colleague's professional pride or expertise.",
+            "I use indirect influence through third parties.",
+            "I frame the request as a mutual benefit opportunity.",
+            "I persist despite initial resistance or refusal."
+        ];
+
+        let groups = {
+            "Friendliness": [1, 4, 7, 10, 13, 16, 19, 22],
+            "HigherAuthority": [2, 5, 8, 11, 14, 17, 20, 23],
+            "Bargaining": [3, 6, 9, 12, 15, 18, 21]
+        };
+        let groupOrder = ["Friendliness", "HigherAuthority", "Bargaining"];
+        let customTicks = {
+            "Friendliness": [
+                { val: 3, label: "3-5" }, { val: 6, label: "6-8" },
+                { val: 9, label: "9-12" }, { val: 13, label: "13-15" },
+                { val: 16, label: "16-18" }, { val: 19, label: "19-21" },
+                { val: 22, label: "22-24" }
+            ],
+            "HigherAuthority": [
+                { val: 3, label: "3-5" }, { val: 6, label: "6-8" },
+                { val: 9, label: "9-12" }, { val: 13, label: "13-15" },
+                { val: 16, label: "16-18" }, { val: 19, label: "19-21" },
+                { val: 22, label: "22-24" }
+            ],
+            "Bargaining": [
+                { val: 3, label: "3-5" }, { val: 6, label: "6-8" },
+                { val: 9, label: "9-12" }, { val: 13, label: "13-15" },
+                { val: 16, label: "16-18" }, { val: 19, label: "19-21" },
+                { val: 22, label: "22-24" }
+            ]
+        };
+
+        let API_TOKEN = '';
+        const FORM_DRAFT_KEY = 'influence.formdraft.v1';
+
+        // ── STATE ──
+        let currentQuestion = 0;
+        let answersI = {};
+        let answersII = {};
+        let totalQuestions = questions.length;
+
+        // ── TOAST ──
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const iconClass = type === 'success' ? 'fa-regular fa-circle-check' : 'fa-regular fa-circle-exclamation';
+            toast.innerHTML = `<i class="${iconClass} toast-icon"></i><span class="toast-message">${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(20px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // ── ESCAPE ──
+        function esc(s) {
+            return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+        }
+
+        // ── BUILD QUESTION ──
+        function buildQuestion(index) {
+            const q = questions[index];
+            document.getElementById('questionText').textContent = q;
+
+            // Column I
+            const col1 = document.getElementById('column1Answers');
+            col1.innerHTML = '';
+            [5, 4, 3, 2, 1].forEach(v => {
+                const labels = ['Almost Always', 'Frequently', 'Occasionally', 'Seldom', 'Never'];
+                const label = labels[5 - v];
+                const checked = answersI[index] == v ? 'checked' : '';
+                col1.innerHTML += `
+                    <label class="answer-option">
+                        <input type="radio" name="column1" value="${v}" ${checked}>
+                        <span class="radio"></span>
+                        <span class="answer-text"><b>${v}</b> - ${label}</span>
+                    </label>
+                `;
+            });
+
+            // Column II
+            const col2 = document.getElementById('column2Answers');
+            col2.innerHTML = '';
+            [5, 4, 3, 2, 1].forEach(v => {
+                const labels = ['Almost Always', 'Frequently', 'Occasionally', 'Seldom', 'Never'];
+                const label = labels[5 - v];
+                const checked = answersII[index] == v ? 'checked' : '';
+                col2.innerHTML += `
+                    <label class="answer-option">
+                        <input type="radio" name="column2" value="${v}" ${checked}>
+                        <span class="radio"></span>
+                        <span class="answer-text"><b>${v}</b> - ${label}</span>
+                    </label>
+                `;
+            });
+
+            // Radio click handlers
+            document.querySelectorAll('#column1Answers .answer-option').forEach(opt => {
+                opt.addEventListener('click', function() {
+                    const radio = this.querySelector('input');
+                    radio.checked = true;
+                    answersI[currentQuestion] = parseInt(radio.value);
+                    updateProgress();
+                    saveAnswers();
+                });
+            });
+
+            document.querySelectorAll('#column2Answers .answer-option').forEach(opt => {
+                opt.addEventListener('click', function() {
+                    const radio = this.querySelector('input');
+                    radio.checked = true;
+                    answersII[currentQuestion] = parseInt(radio.value);
+                    updateProgress();
+                    saveAnswers();
+                });
+            });
+
+            document.getElementById('progress-count').textContent = `${index + 1} / ${totalQuestions}`;
+            updateProgress();
+
+            document.getElementById('previousBtn').style.visibility = index === 0 ? 'hidden' : 'visible';
+            const continueBtn = document.getElementById('continueBtn');
+            if (index === totalQuestions - 1) {
+                continueBtn.innerHTML = 'Submit Results <i class="fa-regular fa-arrow-right" style="margin-left:6px;"></i>';
+            } else {
+                continueBtn.innerHTML = 'Continue <i class="fa-regular fa-arrow-right" style="margin-left:6px;"></i>';
+            }
+        }
+
+        // ── UPDATE PROGRESS ──
+        function updateProgress() {
+            let answered = 0;
+            for (let i = 0; i < totalQuestions; i++) {
+                if (answersI[i] && answersII[i]) answered++;
+            }
+            const percent = (answered / totalQuestions) * 100;
+            document.getElementById('timeline-fill').style.width = `${percent}%`;
+        }
+
+        // ── SAVE ANSWERS ──
+        function saveAnswers() {
+            try {
+                localStorage.setItem('influence_answers_v1', JSON.stringify({
+                    answersI: answersI,
+                    answersII: answersII,
+                    currentQuestion: currentQuestion
+                }));
+            } catch (e) {}
+        }
+
+        // ── LOAD ANSWERS ──
+        function loadAnswers() {
+            try {
+                const raw = localStorage.getItem('influence_answers_v1');
+                if (raw) {
+                    const data = JSON.parse(raw);
+                    answersI = data.answersI || {};
+                    answersII = data.answersII || {};
+                    currentQuestion = data.currentQuestion || 0;
+                    if (currentQuestion >= totalQuestions) currentQuestion = 0;
+                    return true;
+                }
+            } catch (e) {}
+            return false;
+        }
+
+        // ── CLEAR ANSWERS ──
+        function clearAnswers() {
+            answersI = {};
+            answersII = {};
+            currentQuestion = 0;
+            try { localStorage.removeItem('influence_answers_v1'); } catch (e) {}
+            buildQuestion(0);
+            updateProgress();
+        }
+
+        // ── NAVIGATION ──
+        function goToPage(pageNum) {
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(`page-${pageNum}`);
+            if (target) target.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ── READ COLUMN ──
+        function readColumn(prefix) {
+            const arr = new Array(totalQuestions).fill(null);
+            const source = prefix === 'I' ? answersI : answersII;
+            for (let i = 0; i < totalQuestions; i++) {
+                arr[i] = source[i] || null;
+            }
+            return arr;
+        }
+
+        // ── BUILD SCORING HTML ──
+        function buildScoringHTML(prefix, title) {
+            const vals = readColumn(prefix);
+            let html = `<div class="scoring-container"><div class="profile-title" style="font-size:18px;">${title}</div><div class="scoring-grid">`;
+            const maxQuestions = Math.max(...groupOrder.map(g => groups[g] ? groups[g].length : 0));
+            for (const g of groupOrder) {
+                const qlist = groups[g] || [];
+                const reversedQlist = qlist.slice().sort((a, b) => b - a);
+                const displayName = (g === "HigherAuthority") ? "Higher Authority" : g;
+                html += `<div class="group-column"><div class="group-title">${displayName}</div>`;
+                reversedQlist.forEach(qnum => {
+                    const v = vals[qnum - 1];
+                    html += `<div class="q-row"><div class="badge">${qnum}</div><div class="connector"></div><div class="value-box">${v === null ? '' : v}</div></div>`;
+                });
+                const emptyRowsNeeded = maxQuestions - qlist.length;
+                for (let i = 0; i < emptyRowsNeeded; i++) html += `<div class="empty-row"></div>`;
+                html += `</div>`;
+            }
+            html += `</div><div class="totals">`;
+            for (const g of groupOrder) {
+                const qlist = groups[g] || [];
+                let tot = 0;
+                qlist.forEach(q => { const v = vals[q - 1]; if (typeof v === 'number') tot += v; });
+                const label = (g === "HigherAuthority") ? "Higher Authority" : g;
+                html += `<div class="total-col"><div class="total-num">${tot === 0 ? '' : tot}</div><div class="total-label">${label}</div></div>`;
+            }
+            html += `</div></div>`;
+            return html;
+        }
+
+        // ── GET SLOT HEIGHT ──
+        function getSlotHeight(groupKey, score) {
+            const slots = customTicks[groupKey];
+            if (!slots || slots.length === 0) return 0;
+            const referenceTicks = customTicks["Friendliness"] || [];
+            const totalSlots = referenceTicks.length;
+            const valueIndices = [];
+            const valueMap = {};
+            slots.forEach((item, index) => {
+                if (item.val !== null) { valueIndices.push(index);
+                    valueMap[index] = item.val; }
+            });
+            if (valueIndices.length === 0) return 0;
+            const minValue = Math.min(...Object.values(valueMap));
+            const maxValue = Math.max(...Object.values(valueMap));
+            if (score <= minValue) return 0;
+            if (score >= maxValue) return 100;
+
+            for (let i = 0; i < valueIndices.length; i++) {
+                const idx = valueIndices[i];
+                const item = slots[idx];
+                if (item.label && item.label.includes('-')) {
+                    const parts = item.label.split('-');
+                    const rangeLow = parseInt(parts[0], 10);
+                    const rangeHigh = parseInt(parts[1], 10);
+                    if (!isNaN(rangeLow) && !isNaN(rangeHigh)) {
+                        if (score >= rangeLow && score <= rangeHigh) {
+                            return (1 - (idx / (totalSlots - 1))) * 100;
+                        }
+                    }
+                }
+            }
+
+            let lowerIdx = -1;
+            let upperIdx = -1;
+            for (let i = 0; i < valueIndices.length; i++) {
+                const idx = valueIndices[i];
+                const val = valueMap[idx];
+                if (val === score) { return (1 - (idx / (totalSlots - 1))) * 100; }
+                if (val > score) { upperIdx = idx; } else if (val < score) { lowerIdx = idx; break; }
+            }
+            if (upperIdx === -1 || lowerIdx === -1) return 0;
+            const upperVal = valueMap[upperIdx];
+            const lowerVal = valueMap[lowerIdx];
+            const ratio = (score - lowerVal) / (upperVal - lowerVal);
+            const slotIndex = upperIdx + (ratio * (lowerIdx - upperIdx));
+            return (1 - (slotIndex / (totalSlots - 1))) * 100;
+        }
+
+        // ── BUILD PROFILE HTML ──
+        function buildProfileHTML() {
+            const Ivals = readColumn('I');
+            const IIvals = readColumn('II');
+
+            function totals(vals) {
+                const out = {};
+                for (const g of groupOrder) {
+                    const qlist = groups[g] || [];
+                    let sum = 0;
+                    qlist.forEach(q => { const v = vals[q - 1]; if (typeof v === 'number') sum += v; });
+                    out[g] = { sum, count: qlist.length, max: qlist.length * 5 };
+                }
+                return out;
+            }
+            const tI = totals(Ivals),
+                tII = totals(IIvals);
+
+            function verticalColumnHTML(meta, label, groupKey) {
+                const score = meta.sum;
+                const pct = getSlotHeight(groupKey, score);
+                const referenceTicks = customTicks["Friendliness"] || [];
+                const groupTicks = customTicks[groupKey] || [];
+                let ticksHTML = '';
+                const totalSlots = referenceTicks.length || 1;
+                referenceTicks.forEach((refData, refIndex) => {
+                    const heightPct = 100 - ((refIndex / (totalSlots - 1)) * 100);
+                    const groupData = groupTicks[refIndex];
+                    if (groupData && groupData.isSpace) ticksHTML += `<div class="tick-item" style="bottom: ${heightPct}%;"></div>`;
+                    else if (groupData) ticksHTML += `<div class="tick-item" style="bottom: ${heightPct}%; position:absolute; width:100%; left:0;"><div class="tick-val">${groupData.label}</div></div>`;
+                    else ticksHTML += `<div class="tick-item" style="bottom: ${heightPct}%;"></div>`;
+                });
+                let leftLabelsHTML = '';
+                if (groupKey === "Friendliness") {
+                    const getPct = (idx) => 100 - ((idx / (totalSlots - 1)) * 100);
+                    leftLabelsHTML += `<div style="position:absolute; bottom:${getPct(3)}%; right: 60px; width: 60px; text-align:right; font-weight:700; font-size:11px; color:#334155;">High</div>`;
+                    leftLabelsHTML += `<div style="position:absolute; bottom:${getPct(12.5)}%; right: 50px; width: 60px; text-align:right; font-weight:700; font-size:11px; color:#334155;">Average</div>`;
+                    leftLabelsHTML += `<div style="position:absolute; bottom:${getPct(22)}%; right: 60px; width: 60px; text-align:right; font-weight:700; font-size:11px; color:#334155;">Low</div>`;
+                }
+                let col = `<div class="v-col">`;
+                col += `<div class="v-label">${label}</div>`;
+                col += `<div class="thermo-wrapper">`;
+                col += `<div class="glass-tube"></div>`;
+                col += `<div class="liquid-bulb" data-target="${pct}" style="bottom: 0%;"></div>`;
+                col += `<div class="ticks-ruler">${ticksHTML}</div>`;
+                if (groupKey === "Friendliness") col += `<div style="position:absolute; left:0; right:0; top:0; bottom:0; pointer-events:none;">${leftLabelsHTML}</div>`;
+                col += `</div></div>`;
+                return col;
+            }
+
+            let html = `<div class="profile-container"><div class="profile-title">INFLUENCING YOUR COLLEAGUES — PROFILE SHEET</div>`;
+            html += `<div class="profile-desc">Your Column I and Column II scores describe how you typically attempt to influence colleagues.</div>`;
+            html += `<div style="margin-top:10px; font-weight:700; text-align:center; color:#334155; font-size:14px; text-transform:uppercase; letter-spacing:1px;">Column I — First attempt</div>`;
+            html += `<div class="vertical-grid" style="margin-top:30px;">`;
+            for (const g of groupOrder) {
+                const label = (g === "HigherAuthority") ? "Higher Authority" : g;
+                html += verticalColumnHTML(tI[g], label, g);
+            }
+            html += `</div>`;
+            html += `<div style="margin-top:60px; font-weight:700; text-align:center; color:#334155; font-size:14px; text-transform:uppercase; letter-spacing:1px;">Column II — When colleagues resist</div>`;
+            html += `<div class="vertical-grid" style="margin-top:30px;">`;
+            for (const g of groupOrder) {
+                const label = (g === "HigherAuthority") ? "Higher Authority" : g;
+                html += verticalColumnHTML(tII[g], label, g);
+            }
+            html += `</div></div>`;
+            return html;
+        }
+
+        // ── GENERATE SCORING ──
+        function generateScoring() {
+            let allAnswered = true;
+            let answeredCount = 0;
+            for (let i = 0; i < totalQuestions; i++) {
+                if (answersI[i] && answersII[i]) answeredCount++;
+                else allAnswered = false;
+            }
+
+            if (!allAnswered) {
+                showToast(`You must answer all ${totalQuestions} questions.\nCompleted: ${answeredCount}/${totalQuestions}`, 'error');
+                return;
+            }
+
+            const detailsBox = document.getElementById('reportUserDetails');
+            const data = window.userData || {};
+            const today = new Date().toLocaleString('en-IN', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+            if (detailsBox) {
+                detailsBox.innerHTML = `
+                    <div style="grid-column: span 2; text-align:center; font-weight:700; color:#080808; font-size:16px; margin-bottom:8px; border-bottom:1px solid #e7eaed; padding-bottom:8px;">Candidate Information</div>
+                    <div><strong>Name:</strong> ${esc(data.name || '')}</div><div><strong>Email:</strong> ${esc(data.email || '')}</div>
+                    <div><strong>Phone:</strong> ${esc(data.phone || '')}</div><div><strong>Date:</strong> ${esc(today)}</div>
+                    <div><strong>Company:</strong> ${esc(data.company || '')}</div><div><strong>Designation:</strong> ${esc(data.designation || '')}</div>
+                `;
+            }
+
+            const btn = document.getElementById('continueBtn');
+            const originalText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Generating...';
+
+            const loading = document.createElement('div');
+            loading.className = 'loading';
+            loading.innerHTML = '<div class="loader"></div><div class="loading-text">Generating your results...</div>';
+            document.body.appendChild(loading);
+
+            setTimeout(() => {
+                loading.remove();
+
+                const scoringContent = document.getElementById('scoring-content-area');
+                if (scoringContent) {
+                    scoringContent.innerHTML = '';
+                    scoringContent.insertAdjacentHTML('beforeend', buildScoringHTML('I', 'INFLUENCING YOUR COLLEAGUES — COLUMN I SCORING KEY (FIRST ATTEMPT)'));
+                    scoringContent.insertAdjacentHTML('beforeend', buildScoringHTML('II', 'INFLUENCING YOUR COLLEAGUES — COLUMN II SCORING KEY (WHEN RESIST)'));
+                }
+
+                const profileContent = document.getElementById('profile-content-area');
+                if (profileContent) profileContent.innerHTML = buildProfileHTML();
+
+                // Fallback feedback
+                const feedbackContent = document.getElementById('feedback-content-area');
+                if (feedbackContent) {
+                    feedbackContent.innerHTML = `
+                        <div class="feedback-container">
+                            <div class="feedback-title">YOUR INFLUENCING STYLE: PERSONALIZED FEEDBACK</div>
+                            <div class="feedback-section">
+                                <div class="feedback-section-title">1. Your Primary Influencing Approach</div>
+                                <div class="feedback-text">Based on your responses, your influencing style reflects a balanced approach to persuasion.</div>
+                            </div>
+                            <div class="feedback-section">
+                                <div class="feedback-section-title">2. How You Handle Resistance</div>
+                                <div class="feedback-text">When facing resistance, you adapt your approach to find common ground and build consensus.</div>
+                            </div>
+                            <div class="feedback-section">
+                                <div class="feedback-section-title">3. Development Opportunities</div>
+                                <div class="feedback-text">Consider developing tactics you use less frequently to expand your influencing toolkit.</div>
+                            </div>
+                            <div class="feedback-section">
+                                <div class="feedback-section-title">4. Influencing Flexibility</div>
+                                <div class="feedback-text">Your ability to adapt across different influencing styles is a strength that serves you well.</div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                goToPage(2);
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+
+                showToast("Results generated successfully!", 'success');
+            }, 1500);
+        }
+
+        // ── PDF DOWNLOAD ──
+        function downloadPDF() {
+            try {
+                const data = window.userData || {};
+                const name = data.name || 'User';
+                const cleanName = name.replace(/[^a-zA-Z0-9]/g, "_");
+                const today = new Date().toISOString().split('T')[0];
+                const filename = `Influencing_${cleanName}_${today}.pdf`;
+
+                if (typeof window.jspdf !== 'undefined') {
+                    const { jsPDF } = window.jspdf;
+                    const doc = new jsPDF('p', 'mm', 'a4');
+                    doc.setFontSize(18);
+                    doc.text('Influencing Assessment Report', 20, 30);
+                    doc.setFontSize(12);
+                    doc.text(`Name: ${data.name || 'N/A'}`, 20, 50);
+                    doc.text(`Email: ${data.email || 'N/A'}`, 20, 60);
+                    doc.text(`Date: ${new Date().toLocaleDateString()}`, 20, 70);
+                    doc.text('Thank you for completing the assessment.', 20, 90);
+                    doc.save(filename);
+                    showToast('PDF downloaded successfully!', 'success');
+                } else {
+                    showToast('PDF library not loaded. Please check your internet connection.', 'error');
+                }
+            } catch (err) {
+                showToast('Error generating PDF: ' + err.message, 'error');
+            }
+        }
+
+        // ── TIMER ──
+        const INFL_LIMIT_SECS = 300;
+        let inflStartedAt = null;
+        let inflElapsed = 0;
+        let inflTimeExpired = false;
+        let timerInterval;
+        const timerDisplay = document.getElementById('headerTimer');
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            if (!inflStartedAt) inflStartedAt = Date.now() - (inflElapsed * 1000);
+            const paint = () => {
+                inflElapsed = Math.max(0, Math.floor((Date.now() - inflStartedAt) / 1000));
+                if (inflElapsed >= INFL_LIMIT_SECS) { updateTimerDisplay();
+                    handleTimeUp(); return; }
+                updateTimerDisplay();
+            };
+            paint();
+            timerInterval = setInterval(paint, 1000);
+        }
+
+        function updateTimerDisplay() {
+            if (!timerDisplay) return;
+            const shown = Math.min(inflElapsed, INFL_LIMIT_SECS);
+            const minutes = Math.floor(shown / 60);
+            const seconds = shown % 60;
+            timerDisplay.innerText = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            if (inflElapsed >= INFL_LIMIT_SECS - 60) timerDisplay.style.color = "#ff4444";
+            else timerDisplay.style.color = "#607586";
+        }
+
+        function handleTimeUp() {
+            if (inflTimeExpired) return;
+            inflTimeExpired = true;
+            if (timerInterval) { clearInterval(timerInterval);
+                timerInterval = null; }
+            const host = document.getElementById('influencingToolSection') || document.body;
+            if (host) {
+                host.innerHTML = `
+                    <div style="max-width:560px;margin:40px auto;text-align:center;padding:40px 28px;">
+                        <div style="font-size:48px;line-height:1;margin-bottom:18px;">⏰</div>
+                        <h2 style="margin:0 0 12px;color:#b91c1c;font-weight:700;">Time's up</h2>
+                        <p style="margin:0 0 8px;color:#374151;font-size:16px;line-height:1.6;">The 5-minute time limit for this assessment has been reached.</p>
+                        <p style="margin:0;color:#6b7280;font-size:14px;line-height:1.6;">Click below to start over.</p>
+                        <button type="button" id="timeUpRestartBtn" style="margin-top:22px;padding:14px 28px;font-size:16px;font-weight:700;color:#fff;background:#b91c1c;border:none;cursor:pointer;width:100%;max-width:280px;">Start over</button>
+                    </div>`;
+                const rb = document.getElementById('timeUpRestartBtn');
+                if (rb) rb.addEventListener('click', function() { location.reload(); });
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ── VALIDATION ──
+        function checkIndianMobile(s) {
+            if (!s) return { ok: false, msg: 'Please enter your phone number.' };
+            if (!/^[6-9][0-9]{9}$/.test(s)) return { ok: false, msg: 'Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.' };
+            if (/^(\d)\1{9}$/.test(s)) return { ok: false, msg: 'Please enter a real mobile number.' };
+            return { ok: true };
+        }
+
+        function isReasonableEmail(s) {
+            if (!s || s.length > 254) return false;
+            return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+        }
+
+        function markInvalid(id) { const el = document.getElementById(id); if (el) el.classList.add('input-invalid'); }
+
+        function clearInvalid(id) { const el = document.getElementById(id); if (el) el.classList.remove('input-invalid'); }
+
+        function showFormSummary(msgs) {
+            const box = document.getElementById('formSummary');
+            if (!box) return;
+            box.textContent = '';
+            const h = document.createElement('strong');
+            h.textContent = 'Please correct the following:';
+            box.appendChild(h);
+            msgs.forEach(m => {
+                box.appendChild(document.createElement('br'));
+                box.appendChild(document.createTextNode('• ' + m));
+            });
+            box.style.display = 'block';
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function clearFormSummary() { const b = document.getElementById('formSummary'); if (b) b.style.display = 'none'; }
+
+        function _gv(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+
+        function saveFormDraft() {
+            try {
+                localStorage.setItem(FORM_DRAFT_KEY, JSON.stringify({
+                    v: 1,
+                    u_name: _gv('u_name'),
+                    u_phone: _gv('u_phone'),
+                    u_email: _gv('u_email'),
+                    u_company: _gv('u_company'),
+                    u_designation: _gv('u_designation'),
+                    u_address: _gv('u_address'),
+                    savedAt: Date.now()
+                }));
+            } catch (e) {}
+        }
+
+        function restoreFormDraft() {
+            try {
+                const raw = localStorage.getItem(FORM_DRAFT_KEY);
+                if (!raw) return;
+                const d = JSON.parse(raw);
+                if (!d || d.v !== 1) return;
+                if (Date.now() - (d.savedAt || 0) > 2 * 60 * 60 * 1000) { localStorage.removeItem(FORM_DRAFT_KEY); return; }
+                ['u_name', 'u_phone', 'u_email', 'u_company', 'u_designation', 'u_address'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && typeof d[id] === 'string' && d[id] !== '') el.value = d[id];
+                });
+            } catch (e) {}
+        }
+
+        function clearFormDraft() { try { localStorage.removeItem(FORM_DRAFT_KEY); } catch (e) {} }
+
+        // ── RESUME ──
+        function checkResume() {
+            const card = document.getElementById('resumeCard');
+            try {
+                const raw = localStorage.getItem('influence_answers_v1');
+                if (raw) {
+                    const data = JSON.parse(raw);
+                    if (data.answersI && Object.keys(data.answersI).length > 0) {
+                        card.style.display = '';
+                        document.getElementById('resumeBtn').addEventListener('click', function() {
+                            loadAnswers();
+                            card.style.display = 'none';
+                            document.getElementById('userFormSection').classList.add('hidden');
+                            document.getElementById('influencingToolSection').classList.remove('hidden');
+                            buildQuestion(currentQuestion);
+                            startTimer();
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        });
+                        document.getElementById('discardBtn').addEventListener('click', function() {
+                            try { localStorage.removeItem('influence_answers_v1'); } catch (e) {}
+                            card.style.display = 'none';
+                        });
+                    }
+                }
+            } catch (e) {}
+        }
+
+        // ── INIT ──
+        document.addEventListener('DOMContentLoaded', function() {
+            restoreFormDraft();
+            checkResume();
+
+            // User form submit
+            const userForm = document.getElementById('userDetailsForm');
+            userForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const phoneInput = document.getElementById('u_phone');
+                const phoneError = document.getElementById('phoneError');
+                if (phoneError) phoneError.style.display = 'none';
+
+                const failures = [];
+                const name = document.getElementById('u_name').value.trim();
+                if (name.length < 2) { markInvalid('u_name');
+                    failures.push('Please enter your full name.'); } else if (!/^[A-Za-z][A-Za-z\s.'\-]{1,}$/.test(name)) {
+                    markInvalid('u_name');
+                    failures.push('Name should contain only letters, spaces, hyphens and apostrophes.');
+                }
+
+                const phoneValue = phoneInput ? phoneInput.value.trim() : '';
+                const phoneChk = checkIndianMobile(phoneValue);
+                if (!phoneChk.ok) {
+                    if (phoneError) { phoneError.textContent = phoneChk.msg;
+                        phoneError.style.display = 'block'; }
+                    markInvalid('u_phone');
+                    if (phoneInput) { const pw = phoneInput.closest('.phone-input-wrapper'); if (pw) pw.classList.add('input-invalid'); }
+                    failures.push(phoneChk.msg);
+                }
+
+                const email = document.getElementById('u_email').value.trim();
+                if (!isReasonableEmail(email)) { markInvalid('u_email');
+                    failures.push('Please enter a valid email address.'); }
+                const company = document.getElementById('u_company').value.trim();
+                if (company.length < 2) { markInvalid('u_company');
+                    failures.push('Please enter your company or organization.'); } else if (/[<>{}\\|/*]/.test(company)) {
+                    markInvalid('u_company');
+                    failures.push('Company name contains invalid characters.');
+                } else if (!/[A-Za-z]/.test(company)) { markInvalid('u_company');
+                    failures.push('Company must include letters, not only numbers.'); }
+                const desig = document.getElementById('u_designation').value.trim();
+                if (desig.length < 2) { markInvalid('u_designation');
+                    failures.push('Please enter your designation or role.'); } else if (/[<>{}\\|/*]/.test(desig)) {
+                    markInvalid('u_designation');
+                    failures.push('Designation contains invalid characters.');
+                } else if (!/[A-Za-z]/.test(desig)) { markInvalid('u_designation');
+                    failures.push('Designation must include letters, not only numbers.'); }
+                const address = document.getElementById('u_address').value.trim();
+                if (address.length < 5) { markInvalid('u_address');
+                    failures.push('Please enter your full address (at least 5 characters).'); } else if (/[<>{}\\|*]/.test(address)) {
+                    markInvalid('u_address');
+                    failures.push('Address contains invalid characters.');
+                }
+
+                const consentCheck = document.getElementById('u_consent');
+                if (!consentCheck || !consentCheck.checked) { markInvalid('u_consent');
+                    failures.push('Please consent to proceed.'); }
+
+                if (failures.length) { showFormSummary(failures); return; }
+                clearFormSummary();
+                clearFormDraft();
+
+                window.userData = {
+                    name: name,
+                    phone: '+91 ' + phoneValue,
+                    email: email,
+                    company: company,
+                    designation: desig,
+                    address: address
+                };
+
+                document.getElementById('userFormSection').classList.add('hidden');
+                document.getElementById('influencingToolSection').classList.remove('hidden');
+
+                const hasSaved = loadAnswers();
+                buildQuestion(currentQuestion);
+                startTimer();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Navigation buttons
+            document.getElementById('previousBtn').addEventListener('click', function() {
+                if (currentQuestion > 0) {
+                    currentQuestion--;
+                    buildQuestion(currentQuestion);
+                    saveAnswers();
+                }
+            });
+
+            document.getElementById('continueBtn').addEventListener('click', function() {
+                const col1 = document.querySelector('input[name="column1"]:checked');
+                const col2 = document.querySelector('input[name="column2"]:checked');
+
+                if (!col1 || !col2) {
+                    showToast('Please select an answer from both columns.', 'error');
+                    return;
+                }
+
+                answersI[currentQuestion] = parseInt(col1.value);
+                answersII[currentQuestion] = parseInt(col2.value);
+                saveAnswers();
+
+                if (currentQuestion === totalQuestions - 1) {
+                    generateScoring();
+                } else {
+                    currentQuestion++;
+                    buildQuestion(currentQuestion);
+                    saveAnswers();
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+
+            // Privacy link
+            const pl = document.getElementById('privacyLink');
+            if (pl) {
+                pl.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showToast('Privacy notice: Data is collected per our policy.', 'success');
+                    saveFormDraft();
+                });
+            }
+
+            // Phone input
+            const phone = document.getElementById('u_phone');
+            if (phone) {
+                phone.addEventListener('input', function() {
+                    var cleaned = phone.value.replace(/[^0-9]/g, '').slice(0, 10);
+                    if (cleaned !== phone.value) phone.value = cleaned;
+                    var pe = document.getElementById('phoneError');
+                    if (pe) pe.style.display = 'none';
+                    clearInvalid('u_phone');
+                    var pw = phone.closest('.phone-input-wrapper');
+                    if (pw) pw.classList.remove('input-invalid');
+                    saveFormDraft();
+                });
+            }
+
+            // Other fields
+            ['u_name', 'u_email', 'u_company', 'u_designation', 'u_address'].forEach(function(id) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('input', function() { clearInvalid(id);
+                    saveFormDraft(); });
+                el.addEventListener('blur', function() {
+                    var t = el.value.replace(/^\s+/, '').replace(/\s+$/, '');
+                    if (t !== el.value) { el.value = t;
+                        saveFormDraft(); }
+                });
+            });
+
+            var consent = document.getElementById('u_consent');
+            if (consent) consent.addEventListener('change', function() { clearInvalid('u_consent'); });
+
+            // Data-goto buttons
+            document.querySelectorAll('[data-goto]').forEach(function(b) {
+                b.addEventListener('click', function() { goToPage(parseInt(b.getAttribute('data-goto'), 10)); });
+            });
+
+            // Retake
+            var retakeBtn = document.getElementById('retakeAssessmentBtn');
+            if (retakeBtn) {
+                retakeBtn.addEventListener('click', function() {
+                    clearAnswers();
+                    document.getElementById('scoring-content-area').innerHTML = '';
+                    document.getElementById('profile-content-area').innerHTML = '';
+                    document.getElementById('feedback-content-area').innerHTML = '';
+                    document.getElementById('submitStatus').style.display = 'none';
+                    goToPage(1);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            // Add PDF download button to page 2
+            const page2Nav = document.querySelector('#page-2 .navigation-buttons');
+            if (page2Nav) {
+                const downloadBtn = document.createElement('button');
+                downloadBtn.className = 'continue-btn';
+                downloadBtn.type = 'button';
+                downloadBtn.style.background = '#667eea';
+                downloadBtn.innerHTML = '<i class="fa-regular fa-file-pdf" style="margin-right:6px;"></i> Download PDF';
+                downloadBtn.addEventListener('click', downloadPDF);
+                page2Nav.appendChild(downloadBtn);
+            }
+        });
+    </script>
+</body>
+</html>

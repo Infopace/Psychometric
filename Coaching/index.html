@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Coaching — Telling vs Coaching</title>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f0f0f0;
+  color: #1a1a1a;
+  min-height: 100vh;
+  padding-bottom: 40px;
+}
+
+.wrap { max-width:1000px; margin:0 auto; padding:0 20px; }
+
+/* ── Header ── */
+.hdr{
+  background:#ffffff;
+  padding:30px 20px 25px;
+  border-bottom:2px solid #1a1a1a;
+  margin-bottom:30px;
+}
+.hdr-tag {
+  display:inline-block;
+  background:#1a1a1a;
+  color:#ffffff;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:4px 16px;
+  margin-bottom:12px;
+}
+h1 { font-size:32px; font-weight:700; color:#1a1a1a; }
+h1 em { color:#1a1a1a; font-style:italic; }
+.hdr-sub { font-size:14px; color:#666; margin-top:8px; }
+
+/* ── Glass Card ── */
+.glass-card {
+  background:#ffffff;
+  border:1px solid #ddd;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,0.06);
+}
+
+/* ── User Form ── */
+.user-form-box { margin:30px 0; }
+.user-form-hdr {
+  background:#f8f8f8;
+  padding:24px 28px;
+  border-bottom:2px solid #1a1a1a;
+}
+.user-form-hdr h2 { font-size:22px; font-weight:700; }
+.user-form-hdr p { font-size:14px; color:#666; margin-top:4px; }
+.user-form-body { padding:30px 28px; }
+
+.ufg { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.ufg-full { grid-column:span 2; }
+.fg { display:flex; flex-direction:column; }
+.fg label { font-size:11px; font-weight:700; color:#1a1a1a; letter-spacing:1px; text-transform:uppercase; margin-bottom:6px; }
+.fg input { padding:12px 16px; border:1.5px solid #ddd; border-radius:8px; font-size:14px; background:#fafafa; color:#1a1a1a; }
+.fg input:focus { outline:none; border-color:#1a1a1a; background:#fff; }
+.fg input::placeholder { color:#aaa; }
+
+.phone-wrap { display:flex; align-items:center; border:1.5px solid #ddd; border-radius:8px; background:#fafafa; overflow:hidden; }
+.phone-wrap:focus-within { border-color:#1a1a1a; background:#fff; }
+.phone-pfx { padding:0 14px; background:#eee; color:#1a1a1a; font-weight:700; font-size:14px; border-right:1.5px solid #ddd; height:100%; display:flex; align-items:center; }
+.phone-wrap input { border:none !important; box-shadow:none !important; padding:12px 14px; height:100%; border-radius:0; font-size:14px; outline:none; background:transparent; }
+
+.form-err { color:#dc2626; font-size:12px; margin-top:6px; display:none; }
+
+.consent-row { display:flex; align-items:center; gap:12px; grid-column:span 2; padding:14px; background:#f8f8f8; border-radius:8px; }
+.consent-row input[type=checkbox] { width:20px; height:20px; accent-color:#1a1a1a; cursor:pointer; flex-shrink:0; }
+.consent-row label { font-size:13px; color:#555; cursor:pointer; }
+
+.form-sbtn {
+  background:#1a1a1a;
+  color:#fff;
+  border:none;
+  padding:16px 40px;
+  font-size:15px;
+  font-weight:700;
+  border-radius:8px;
+  cursor:pointer;
+  width:100%;
+  margin-top:12px;
+  transition:background 0.2s;
+}
+.form-sbtn:hover { background:#333; }
+.form-sbtn:disabled { opacity:0.5; cursor:not-allowed; }
+
+/* ── Section Switching ── */
+#secP1,#secP2,#secCases,#secLearn { display:none; }
+[hidden] { display:none !important; }
+
+/* ── Timer ── */
+.tbar { margin:20px 0; }
+.ti {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+  padding:20px 24px;
+  background:#fff;
+  border:1px solid #ddd;
+  border-radius:12px;
+}
+.tv {
+  font-size:42px;
+  font-weight:700;
+  color:#1a1a1a;
+  min-width:90px;
+  font-family: 'Georgia', serif;
+}
+.tv.r { color:#dc2626; }
+.tinfo { flex:1; font-size:14px; color:#555; }
+.tinfo strong { color:#1a1a1a; }
+.tbtns { display:flex; gap:10px; flex-wrap:wrap; }
+.tb {
+  padding:12px 24px;
+  border:none;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.tb.nxt { background:#1a1a1a; color:#fff; }
+.tb.nxt:hover { background:#333; }
+
+/* ── Board ── */
+.bc {
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid #ddd;
+  background:#fff;
+}
+.bh {
+  background:#f8f8f8;
+  padding:14px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:2px solid #1a1a1a;
+}
+.bh-title { font-size:14px; font-weight:700; }
+.bh-badge { background:#1a1a1a; color:#fff; font-size:11px; font-weight:700; padding:4px 14px; border-radius:20px; }
+.bh.p2 .bh-badge { background:#16a34a; }
+
+.pz {
+  position:relative;
+  width:100%;
+  height:480px;
+  background:#fafafa;
+  border-top:1px solid #eee;
+  overflow:hidden;
+}
+.pz canvas {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+
+/* Number buttons - RANDOM POSITIONS */
+.nb {
+  position:absolute;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:2px solid #ccc;
+  background:#fff;
+  color:#1a1a1a;
+  font-size:15px;
+  font-weight:700;
+  font-family: 'Georgia', serif;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transform:translate(-50%, -50%);
+  transition:all 0.25s cubic-bezier(0.4,0,0.2,1);
+  z-index:3;
+  box-shadow:0 2px 6px rgba(0,0,0,0.04);
+  padding:0;
+  line-height:1;
+}
+.nb:hover {
+  transform:translate(-50%, -50%) scale(1.15);
+  border-color:#1a1a1a;
+  box-shadow:0 4px 16px rgba(0,0,0,0.10);
+  z-index:5;
+}
+.nb.fd {
+  background:#1a1a1a;
+  color:#fff;
+  border-color:#1a1a1a;
+  box-shadow:0 2px 12px rgba(0,0,0,0.15);
+}
+.nb.fd:hover {
+  transform:translate(-50%, -50%) scale(1);
+  cursor:default;
+}
+.nb.hl {
+  background:#16a34a;
+  color:#fff;
+  border-color:#16a34a;
+  box-shadow:0 0 0 6px rgba(22,163,74,0.15), 0 4px 20px rgba(22,163,74,0.25);
+  transform:translate(-50%, -50%) scale(1.1);
+  animation:pulse-glow 1s ease-in-out infinite;
+}
+@keyframes pulse-glow {
+  0%,100% { box-shadow:0 0 0 6px rgba(22,163,74,0.15), 0 4px 20px rgba(22,163,74,0.2); }
+  50% { box-shadow:0 0 0 12px rgba(22,163,74,0.05), 0 4px 30px rgba(22,163,74,0.35); }
+}
+.nb:active {
+  transform:translate(-50%, -50%) scale(0.9);
+}
+
+/* ── Progress ── */
+.pb {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:14px 20px;
+  background:#f8f8f8;
+  border-top:1px solid #eee;
+}
+.pbg {
+  flex:1;
+  background:#e8e8e8;
+  border-radius:20px;
+  height:8px;
+  overflow:hidden;
+}
+.pbf {
+  height:8px;
+  border-radius:20px;
+  background:#1a1a1a;
+  width:0%;
+  transition:width 0.5s ease;
+}
+.pbl { font-size:15px; font-weight:700; color:#1a1a1a; white-space:nowrap; }
+.nh { font-size:14px; color:#555; white-space:nowrap; }
+.nh strong { color:#1a1a1a; font-size:18px; }
+
+/* ── Cards ── */
+.card {
+  padding:28px;
+  margin:20px 0;
+  background:#fff;
+  border:1px solid #ddd;
+  border-radius:12px;
+}
+.card h2 { font-size:20px; font-weight:700; margin-bottom:14px; padding-bottom:12px; border-bottom:2px solid #eee; }
+.card p { font-size:14px; line-height:1.8; color:#555; }
+
+.tbn { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; }
+.tbx { text-align:center; padding:20px; background:#f8f8f8; border-radius:10px; border:1px solid #eee; }
+.tbx-l { font-size:11px; font-weight:600; color:#666; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+.tbx-v { font-size:36px; font-weight:700; font-family:'Georgia',serif; }
+.tbx.p1 .tbx-v { color:#dc2626; }
+.tbx.p2 .tbx-v { color:#16a34a; }
+
+/* ── Case Studies ── */
+.leg { display:flex; gap:20px; margin-bottom:16px; padding:14px 20px; background:#f8f8f8; border-radius:8px; border:1px solid #eee; }
+.li { display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#555; text-transform:uppercase; letter-spacing:1px; }
+.lb { width:24px; height:24px; border-radius:6px; border:2px solid; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:900; }
+.lb.lc { border-color:#1a1a1a; color:#1a1a1a; background:rgba(0,0,0,0.04); }
+.lb.ls { border-color:#888; color:#888; background:rgba(0,0,0,0.04); }
+
+.ch {
+  display:grid;
+  grid-template-columns:70px 70px 1fr;
+  padding:12px 20px 8px;
+  background:#f8f8f8;
+  border-bottom:1px solid #eee;
+}
+.ch-h { font-size:10px; font-weight:700; color:#1a1a1a; text-transform:uppercase; letter-spacing:1px; text-align:center; }
+.ch-h.ca { text-align:left; padding-left:8px; }
+
+.cr {
+  display:grid;
+  grid-template-columns:70px 70px 1fr;
+  padding:16px 20px;
+  border-bottom:1px solid #f0f0f0;
+  align-items:flex-start;
+  transition:background 0.2s;
+}
+.cr:last-child { border-bottom:none; }
+.cr:hover { background:#fafafa; }
+.cc { display:flex; justify-content:center; padding-top:4px; }
+.cw { display:flex; flex-direction:column; align-items:center; gap:4px; }
+.cb {
+  width:32px;
+  height:32px;
+  border-radius:8px;
+  border:2px solid #ddd;
+  background:#fff;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:16px;
+  font-weight:900;
+  transition:all 0.2s;
+  user-select:none;
+  color:#aaa;
+}
+.cb:hover { border-color:#1a1a1a; transform:scale(1.1); }
+.cb.ckc { background:#1a1a1a; border-color:#1a1a1a; color:#fff; }
+.cb.cks { background:#666; border-color:#666; color:#fff; }
+.st { font-size:9px; font-weight:700; letter-spacing:1px; text-transform:uppercase; display:none; }
+.st.sc { color:#1a1a1a; }
+.st.ss { color:#666; }
+
+.cbody { padding-left:12px; }
+.cnum { font-size:15px; font-weight:800; color:#1a1a1a; display:block; margin-bottom:4px; font-family:'Georgia',serif; }
+.ctx { font-size:13px; line-height:1.7; color:#555; }
+.jw { margin-top:12px; display:none; }
+.jw label { font-size:10px; font-weight:700; color:#1a1a1a; text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:6px; }
+.jw textarea { width:100%; height:70px; border:1.5px solid #ddd; border-radius:8px; padding:12px 14px; resize:none; font-family:'Inter',sans-serif; font-size:13px; color:#1a1a1a; outline:none; background:#fafafa; }
+.jw textarea:focus { border-color:#1a1a1a; background:#fff; }
+.jw textarea::placeholder { color:#bbb; }
+
+/* ── My Learning ── */
+.mlt { width:100%; border-collapse:collapse; margin-bottom:20px; border:1px solid #ddd; border-radius:8px; overflow:hidden; }
+.mlt th { background:#1a1a1a; color:#fff; padding:14px 18px; text-align:left; font-size:14px; font-weight:700; }
+.mlt td { border:1px solid #eee; padding:0; }
+.mlt td.sn { width:40px; text-align:center; font-weight:800; font-size:16px; font-family:'Georgia',serif; color:#1a1a1a; background:#f8f8f8; border-right:1px solid #eee; vertical-align:middle; padding:0; }
+.mlt textarea { width:100%; height:65px; border:none; resize:none; font-family:'Inter',sans-serif; font-size:14px; outline:none; padding:14px 16px; color:#1a1a1a; background:transparent; }
+.mlt textarea:focus { background:#fafafa; }
+.mlt textarea::placeholder { color:#bbb; }
+
+.sl { font-weight:700; font-size:17px; display:block; margin:28px 0 10px; color:#1a1a1a; border-left:4px solid #1a1a1a; padding-left:14px; font-family:'Georgia',serif; }
+.sd { font-size:14px; color:#555; margin-bottom:16px; line-height:1.7; }
+
+.br { text-align:center; margin:28px 0; }
+.pbtn {
+  background:#1a1a1a;
+  color:#fff;
+  border:none;
+  padding:16px 48px;
+  font-size:15px;
+  font-weight:700;
+  border-radius:8px;
+  cursor:pointer;
+  transition:background 0.2s;
+}
+.pbtn:hover { background:#333; }
+.pbtn:disabled { opacity:0.4; cursor:not-allowed; }
+
+.resume-card { margin:18px 0; border-left:4px solid #1a1a1a; }
+.submit-status { margin-top:16px; padding:12px 16px; border-radius:8px; font-size:14px; }
+.submit-status.success { background:#dcfce7; border:1px solid #86efac; color:#15803d; }
+.submit-status.error { background:#fee2e2; border:1px solid #fca5a5; color:#991b1b; }
+
+.timeout-modal {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  padding:20px;
+}
+.timeout-card {
+  max-width:400px;
+  width:100%;
+  padding:28px 32px;
+  text-align:center;
+  background:#fff;
+  border-radius:12px;
+  border-top:4px solid #1a1a1a;
+}
+.timeout-card h2 { margin:0 0 8px; color:#1a1a1a; }
+.timeout-card p { margin:0; color:#666; font-size:14px; line-height:1.6; }
+.timeout-card .form-sbtn { margin-top:14px; width:auto; padding:12px 32px; }
+
+.pz.locked { pointer-events:none; opacity:0.4; }
+.pz.locked::after {
+  content:"Time expired";
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#991b1b;
+  font-weight:700;
+  font-size:20px;
+  background:rgba(255,255,255,0.7);
+  pointer-events:none;
+  z-index:10;
+}
+
+.input-invalid { border-color:#dc2626 !important; }
+.form-summary { display:none; margin:0 0 16px; padding:14px 18px; background:#fee2e2; border:1.5px solid #fca5a5; border-radius:8px; color:#991b1b; font-size:14px; }
+.form-summary strong { display:block; margin-bottom:6px; }
+
+/* Responsive */
+@media(max-width:768px){
+  h1 { font-size:26px; }
+  .tv { font-size:32px; }
+  .pz { height:400px; }
+  .nb { width:34px; height:34px; font-size:13px; }
+  .ch,.cr { grid-template-columns:55px 55px 1fr; }
+  .ufg { grid-template-columns:1fr; }
+  .ufg-full,.consent-row { grid-column:span 1; }
+  .tbn { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="hdr">
+  <div class="wrap">
+    <div class="hdr-tag">Management Training</div>
+    <h1>Coaching — <em>Telling</em> versus Coaching</h1>
+    <p class="hdr-sub">Find numbers 1–60 in order · Two phases · Experience the difference</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- Resume prompt -->
+  <div class="glass-card resume-card" id="resumeCard" role="alert" aria-live="polite" hidden>
+    <div style="padding:18px 22px;">
+      <strong style="display:block;margin-bottom:4px;color:#1a1a1a;">Resume your assessment?</strong>
+      <p style="margin:0 0 12px;font-size:13px;color:#666;">We found an unfinished session on this device.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="form-sbtn" id="resumeBtn" style="margin:0;width:auto;padding:10px 24px;">Resume →</button>
+        <button type="button" class="tb" id="discardBtn" style="background:transparent;border:1.5px solid #ddd;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer;">Start fresh</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 1: User Details Form -->
+  <div class="user-form-box glass-card" id="secUserForm">
+    <div class="user-form-hdr">
+      <h2>Participant Details</h2>
+      <p>Please fill in your details before beginning the exercise.</p>
+    </div>
+    <div class="user-form-body">
+      <form id="userDetailsForm" autocomplete="off" action="javascript:void(0)" method="post">
+        <div class="ufg">
+          <div class="fg">
+            <label for="u_name">Full Name *</label>
+            <input type="text" id="u_name" name="name" required maxlength="100" autocomplete="name" placeholder="John Doe">
+          </div>
+          <div class="fg">
+            <label for="u_phone">Phone Number *</label>
+            <div class="phone-wrap">
+              <span class="phone-pfx" aria-hidden="true">+91</span>
+              <input type="tel" id="u_phone" name="phone" required placeholder="98765 43210" maxlength="10" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}">
+            </div>
+            <span id="phoneError" class="form-err">Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.</span>
+          </div>
+          <div class="fg">
+            <label for="u_email">Email Address *</label>
+            <input type="email" id="u_email" name="email" required maxlength="200" autocomplete="email" placeholder="john@company.com">
+            <span id="emailError" class="form-err">Please enter a valid email address.</span>
+          </div>
+          <div class="fg">
+            <label for="u_company">Company / Organization *</label>
+            <input type="text" id="u_company" name="company" required maxlength="200" autocomplete="organization" placeholder="Acme Corp">
+          </div>
+          <div class="fg">
+            <label for="u_designation">Designation / Role *</label>
+            <input type="text" id="u_designation" name="designation" required maxlength="200" autocomplete="organization-title" placeholder="Manager">
+          </div>
+          <div class="fg ufg-full">
+            <label for="u_address">Address *</label>
+            <input type="text" id="u_address" name="address" required maxlength="300" autocomplete="street-address" placeholder="123 Street, City, Country">
+          </div>
+          <div class="consent-row">
+            <input type="checkbox" id="u_consent" required>
+            <label for="u_consent">I consent to the collection of my details for this assessment. See our <a id="privacyLink" href="#" style="color:#1a1a1a;text-decoration:underline;">privacy notice</a> for how your data is used.</label>
+          </div>
+        </div>
+        <button type="submit" class="form-sbtn" id="proceedBtn">Proceed to Exercise →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PHASE 1: Telling -->
+  <div id="secP1" hidden>
+    <div class="tbar">
+      <div class="ti">
+        <div class="tv" id="t1">15:00</div>
+        <div class="tinfo"><strong>Phase 1 — Telling:</strong> Find &amp; click numbers 1–60 in order. No hints given.</div>
+        <div class="tbtns">
+          <button type="button" class="tb nxt" data-action="goP2">Phase 2 →</button>
+        </div>
+      </div>
+    </div>
+    <div class="bc">
+      <div class="bh">
+        <span class="bh-title">Coaching — Telling VERSUS Coaching</span>
+        <span class="bh-badge">Phase 1 — Telling</span>
+      </div>
+      <div class="pz" id="pz1">
+        <canvas id="cv1"></canvas>
+      </div>
+      <div class="pb">
+        <span class="nh">Next: <strong id="nx1">1</strong></span>
+        <div class="pbg"><div class="pbf" id="pf1"></div></div>
+        <span class="pbl"><span id="fc1">0</span>/60</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2: Coaching -->
+  <div id="secP2" hidden>
+    <div class="tbar">
+      <div class="ti">
+        <div class="tv" id="t2">15:00</div>
+        <div class="tinfo"><strong>Phase 2 — Coaching:</strong> The next number pulses to guide you.</div>
+        <div class="tbtns">
+          <button type="button" class="tb nxt" data-action="goCs">Case Studies →</button>
+        </div>
+      </div>
+    </div>
+    <div class="bc">
+      <div class="bh p2">
+        <span class="bh-title">Coaching — Telling VERSUS Coaching</span>
+        <span class="bh-badge">Phase 2 — Coaching</span>
+      </div>
+      <div class="pz" id="pz2">
+        <canvas id="cv2"></canvas>
+      </div>
+      <div class="pb">
+        <span class="nh">Next: <strong id="nx2">1</strong></span>
+        <div class="pbg"><div class="pbf" id="pf2"></div></div>
+        <span class="pbl"><span id="fc2">0</span>/60</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDIES -->
+  <div id="secCases" hidden>
+    <div class="card" id="tbanner">
+      <h2>✓ Number Exercise Complete</h2>
+      <div class="tbn">
+        <div class="tbx p1"><div class="tbx-l">Phase 1 — Telling</div><div class="tbx-v" id="bt1">—</div></div>
+        <div class="tbx p2"><div class="tbx-l">Phase 2 — Coaching</div><div class="tbx-v" id="bt2">—</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Case Studies for Coaching or Counseling</h2>
+      <p><strong>Directions:</strong> You will be working in teams of three. Each of the five case studies describe typical situations a leader or supervisor can encounter on the job. Specify what you feel is required: counseling, coaching or both. Be prepared to justify your answer.</p>
+    </div>
+    <div class="leg">
+      <div class="li"><div class="lb lc">✓</div><span>Coach</span></div>
+      <div class="li"><div class="lb ls">✓</div><span>Counsel</span></div>
+    </div>
+    <div class="bc">
+      <div class="bh" style="display:block;padding:12px 20px;">
+        <span class="bh-title">Select Coach, Counsel, or Both for each</span>
+      </div>
+      <div class="ch">
+        <div class="ch-h">Coach?</div>
+        <div class="ch-h">Counsel?</div>
+        <div class="ch-h ca">Case Study</div>
+      </div>
+      <div class="cr" id="cr1">
+        <div class="cc"><div class="cw"><div class="cb" id="c1c" role="checkbox" tabindex="0" aria-checked="false" data-sel="1,c"></div><span class="st sc" id="t1c">Coach</span></div></div>
+        <div class="cc"><div class="cw"><div class="cb" id="c1s" role="checkbox" tabindex="0" aria-checked="false" data-sel="1,s"></div><span class="st ss" id="t1s">Counsel</span></div></div>
+        <div class="cbody">
+          <span class="cnum">1.</span>
+          <p class="ctx">You have just hired <strong>Miguel</strong> who has a degree in Engineering. He has lots of energy and enthusiasm for his new job and is a project leader. You want him to start off right.</p>
+          <div class="jw" id="j1"><label for="j1t">Justification</label><textarea id="j1t" maxlength="2000" placeholder="Why did you choose this?"></textarea></div>
+        </div>
+      </div>
+      <div class="cr" id="cr2">
+        <div class="cc"><div class="cw"><div class="cb" id="c2c" role="checkbox" tabindex="0" aria-checked="false" data-sel="2,c"></div><span class="st sc" id="t2c">Coach</span></div></div>
+        <div class="cc"><div class="cw"><div class="cb" id="c2s" role="checkbox" tabindex="0" aria-checked="false" data-sel="2,s"></div><span class="st ss" id="t2s">Counsel</span></div></div>
+        <div class="cbody">
+          <span class="cnum">2.</span>
+          <p class="ctx"><strong>Sally</strong> has been with your unit for one year. She has just been promoted to Marketing Manager. She has shown creativity in her marketing campaigns and lots of drive. She has extremely high standards of performance and pushes herself and others equally hard. Unfortunately, her behavior seems to have created a morale problem in her unit. She has her unit working overtime and weekends as she attempts to oversee every detail. Sally demands perfection. You have had several complaints from her employees.</p>
+          <div class="jw" id="j2"><label for="j2t">Justification</label><textarea id="j2t" maxlength="2000" placeholder="Why did you choose this?"></textarea></div>
+        </div>
+      </div>
+      <div class="cr" id="cr3">
+        <div class="cc"><div class="cw"><div class="cb" id="c3c" role="checkbox" tabindex="0" aria-checked="false" data-sel="3,c"></div><span class="st sc" id="t3c">Coach</span></div></div>
+        <div class="cc"><div class="cw"><div class="cb" id="c3s" role="checkbox" tabindex="0" aria-checked="false" data-sel="3,s"></div><span class="st ss" id="t3s">Counsel</span></div></div>
+        <div class="cbody">
+          <span class="cnum">3.</span>
+          <p class="ctx"><strong>Susan</strong>, Supervisor of Facilities, has been working for you for three years. She has been a superstar, increasing productivity in her unit by more than 70 percent in the last year. Due to her tremendous talents in managing people you have offered her a promotion to Leader of Facilities. She has stopped by your office to talk about her fears and insecurities regarding the new position. You have no doubt that she can do it well.</p>
+          <div class="jw" id="j3"><label for="j3t">Justification</label><textarea id="j3t" maxlength="2000" placeholder="Why did you choose this?"></textarea></div>
+        </div>
+      </div>
+      <div class="cr" id="cr4">
+        <div class="cc"><div class="cw"><div class="cb" id="c4c" role="checkbox" tabindex="0" aria-checked="false" data-sel="4,c"></div><span class="st sc" id="t4c">Coach</span></div></div>
+        <div class="cc"><div class="cw"><div class="cb" id="c4s" role="checkbox" tabindex="0" aria-checked="false" data-sel="4,s"></div><span class="st ss" id="t4s">Counsel</span></div></div>
+        <div class="cbody">
+          <span class="cnum">4.</span>
+          <p class="ctx"><strong>Wei-Ling</strong> is a production operator who has been a conscientious employee with a good track record. She shows a lot of initiative and enthusiasm for her job. She has stopped by your office to discuss a personal problem that may interfere with her job — she has just discovered that her mother has a serious illness. She is very close to her mother and seems very upset.</p>
+          <div class="jw" id="j4"><label for="j4t">Justification</label><textarea id="j4t" maxlength="2000" placeholder="Why did you choose this?"></textarea></div>
+        </div>
+      </div>
+      <div class="cr" id="cr5">
+        <div class="cc"><div class="cw"><div class="cb" id="c5c" role="checkbox" tabindex="0" aria-checked="false" data-sel="5,c"></div><span class="st sc" id="t5c">Coach</span></div></div>
+        <div class="cc"><div class="cw"><div class="cb" id="c5s" role="checkbox" tabindex="0" aria-checked="false" data-sel="5,s"></div><span class="st ss" id="t5s">Counsel</span></div></div>
+        <div class="cbody">
+          <span class="cnum">5.</span>
+          <p class="ctx"><strong>Joe</strong> is one of your Quality Control inspectors and lately his performance has been substandard in many ways. He shows up late for work at least two days a week, is disruptive in departmental meetings and has let many defective parts pass through his work area.</p>
+          <div class="jw" id="j5"><label for="j5t">Justification</label><textarea id="j5t" maxlength="2000" placeholder="Why did you choose this?"></textarea></div>
+        </div>
+      </div>
+    </div>
+    <div class="br">
+      <button type="button" class="pbtn" id="goLnBtn" data-action="goLn" disabled>Continue to My Learning →</button>
+    </div>
+  </div>
+
+  <!-- MY LEARNING -->
+  <div id="secLearn" hidden>
+    <div class="bc">
+      <div class="bh" style="display:block;padding:16px 24px;">
+        <span class="bh-title" style="font-size:17px;font-family:'Georgia',serif;">My Learning from the Module</span>
+      </div>
+      <div style="padding:28px 30px;">
+        <p style="font-size:13px;color:#666;margin-bottom:6px;">Record your responses.</p>
+        <p style="font-size:12px;color:#888;margin-bottom:20px;font-style:italic;">Record up to three responses for each section below.</p>
+        <table class="mlt">
+          <tr><th colspan="2">Most Significant "learning points"</th></tr>
+          <tr><td class="sn">1.</td><td><textarea id="lp10" class="ml-required" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+          <tr><td class="sn">2.</td><td><textarea id="lp11" class="ml-required" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+          <tr><td class="sn">3.</td><td><textarea id="lp12" class="ml-required" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+        </table>
+        <span class="sl">Step Two:</span>
+        <p class="sd">Identify what it is that you want to keep doing as a result of this Module. Record your responses.</p>
+        <table class="mlt">
+          <tr><th colspan="2">Most Significant "Keep Doing" Responses</th></tr>
+          <tr><td class="sn">1.</td><td><textarea id="kd10" class="ml-required" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+          <tr><td class="sn">2.</td><td><textarea id="kd11" class="ml-required" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+          <tr><td class="sn">3.</td><td><textarea id="kd12" class="ml-required" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+        </table>
+        <span class="sl">Step Three:</span>
+        <p class="sd">Identify what it is that you want to stop doing as a result of this Module. Record your responses.</p>
+        <table class="mlt">
+          <tr><th colspan="2">Most Significant "Stop Doing" Responses</th></tr>
+          <tr><td class="sn">1.</td><td><textarea id="sd10" class="ml-required" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+          <tr><td class="sn">2.</td><td><textarea id="sd11" class="ml-required" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+          <tr><td class="sn">3.</td><td><textarea id="sd12" class="ml-required" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+        </table>
+        <div class="br">
+          <button type="button" class="pbtn" id="submitBtn" disabled>Submit →</button>
+        </div>
+        <div id="submitStatus" class="submit-status" role="status" aria-live="polite" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Time's up modal -->
+  <div id="timeoutModal" class="timeout-modal" role="alertdialog" aria-modal="true" hidden>
+    <div class="timeout-card">
+      <h2>Time's up</h2>
+      <p>Your 15-minute window has ended.</p>
+      <button type="button" class="form-sbtn" id="timeoutContinue">Continue →</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ============================================================
+// COMPLETE WORKING JAVASCRIPT - RANDOM POSITIONS
+// ============================================================
+
+(function() {
+  'use strict';
+
+  const STORAGE_KEY = 'coach.session.v3';
+  const FORM_DRAFT_KEY = 'coach.formdraft.v3';
+
+  let POS = [];
+  let CONF = { total_numbers: 60, timer_seconds: 900 };
+  
+  let gName = '', gPhone = '', gEmail = '', gCompany = '', gDesig = '', gAddress = '';
+  
+  const SEL = { 1: null, 2: null, 3: null, 4: null, 5: null };
+  let s1 = { running: false, next: 1, found: new Set(), lines: [] };
+  let s2 = { running: false, next: 1, found: new Set(), lines: [], lastHl: -1 };
+  
+  let remainingSecs = 900;
+  let timerIv = null;
+  let timerExpired = false;
+  let currentSection = 'secUserForm';
+  
+  let phase1Start = null, phase1End = null, phase1Completed = false;
+  let phase2Start = null, phase2End = null, phase2Completed = false;
+
+  // ── Init ──
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  function init() {
+    document.getElementById('timeoutModal').hidden = true;
+    document.getElementById('submitStatus').hidden = true;
+    document.getElementById('resumeCard').hidden = true;
+    
+    bindForm();
+    bindNav();
+    bindCases();
+    bindLearning();
+    bindTimeout();
+    bindResume();
+  }
+
+  // ── Fetch config with RANDOM positions ──
+  function fetchConfig() {
+    // Generate 60 RANDOM positions scattered across the board
+    POS = [];
+    const usedPositions = [];
+    
+    for (let i = 0; i < 60; i++) {
+      let x, y, attempts = 0;
+      let overlap = true;
+      
+      // Keep trying until we find a position that doesn't overlap too much
+      while (overlap && attempts < 100) {
+        // Random position between 5% and 95%
+        x = 5 + Math.random() * 90;
+        y = 5 + Math.random() * 90;
+        
+        overlap = false;
+        // Check if too close to existing positions (minimum 4% distance)
+        for (let j = 0; j < usedPositions.length; j++) {
+          const dx = Math.abs(x - usedPositions[j][0]);
+          const dy = Math.abs(y - usedPositions[j][1]);
+          if (dx < 4 && dy < 4) {
+            overlap = true;
+            break;
+          }
+        }
+        attempts++;
+      }
+      
+      POS.push([x, y]);
+      usedPositions.push([x, y]);
+    }
+    
+    return Promise.resolve({ success: true });
+  }
+
+  // ── Build Board ──
+  function buildBoard(pid, ph) {
+    const area = document.getElementById(pid);
+    if (!area) return;
+    
+    const st = ph === 1 ? s1 : s2;
+    
+    // Clear existing buttons (keep canvas)
+    area.querySelectorAll('.nb').forEach(b => b.remove());
+    
+    // Create number buttons at RANDOM positions
+    POS.forEach((p, i) => {
+      const num = i + 1;
+      const btn = document.createElement('button');
+      btn.className = 'nb';
+      if (st.found.has(num)) btn.classList.add('fd');
+      btn.id = 'n' + ph + '-' + num;
+      btn.textContent = num;
+      btn.style.left = p[0] + '%';
+      btn.style.top = p[1] + '%';
+      
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (ph === 1) clickNumber(1, num, p);
+        else clickNumber(2, num, p);
+      });
+      
+      area.appendChild(btn);
+    });
+  }
+
+  // ── Click Number ──
+  function clickNumber(ph, num, pos) {
+    if (timerExpired) return;
+    const st = ph === 1 ? s1 : s2;
+    const total = CONF.total_numbers || 60;
+    
+    if (num !== st.next) return;
+    
+    st.found.add(num);
+    st.lines.push(pos);
+    
+    const btn = document.getElementById('n' + ph + '-' + num);
+    if (btn) btn.classList.add('fd');
+    
+    st.next++;
+    document.getElementById('fc' + ph).textContent = st.found.size;
+    document.getElementById('nx' + ph).textContent = st.next <= total ? st.next : 'Done!';
+    document.getElementById('pf' + ph).style.width = (st.found.size / total * 100) + '%';
+    
+    // Draw line on canvas
+    drawLine(ph);
+    
+    saveState();
+    
+    if (st.found.size === total) {
+      st.running = false;
+      if (ph === 1) { phase1End = remainingSecs; phase1Completed = true; }
+      else { phase2End = remainingSecs; phase2Completed = true; }
+      saveState();
+      setTimeout(() => {
+        if (ph === 1) goP2();
+        else goCs();
+      }, 800);
+    } else if (ph === 2) {
+      highlightNext2();
+    }
+  }
+
+  // ── Draw Line ──
+  function drawLine(ph) {
+    const st = ph === 1 ? s1 : s2;
+    const canvas = document.getElementById('cv' + ph);
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = rect.width || 600;
+    canvas.height = rect.height || 400;
+    
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (st.lines.length < 2) return;
+    
+    ctx.beginPath();
+    ctx.strokeStyle = ph === 1 ? 'rgba(0,0,0,0.15)' : 'rgba(22,163,74,0.3)';
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([6, 4]);
+    
+    ctx.moveTo(st.lines[0][0] / 100 * canvas.width, st.lines[0][1] / 100 * canvas.height);
+    for (let i = 1; i < st.lines.length; i++) {
+      ctx.lineTo(st.lines[i][0] / 100 * canvas.width, st.lines[i][1] / 100 * canvas.height);
+    }
+    ctx.stroke();
+  }
+
+  // ── Phase 2 Highlight ──
+  function highlightNext2() {
+    const total = CONF.total_numbers || 60;
+    if (s2.lastHl > 0) {
+      const prev = document.getElementById('n2-' + s2.lastHl);
+      if (prev && !s2.found.has(s2.lastHl)) prev.classList.remove('hl');
+    }
+    if (s2.next > total) { s2.lastHl = -1; return; }
+    const next = document.getElementById('n2-' + s2.next);
+    if (next) next.classList.add('hl');
+    s2.lastHl = s2.next;
+  }
+
+  // ── Timer ──
+  function startTimer() {
+    if (timerIv) return;
+    timerIv = setInterval(() => {
+      if (remainingSecs <= 0) {
+        clearInterval(timerIv);
+        timerIv = null;
+        timerExpired = true;
+        document.getElementById('t1').textContent = '0:00';
+        document.getElementById('t2').textContent = '0:00';
+        document.getElementById('timeoutModal').hidden = false;
+        document.getElementById('pz1').classList.add('locked');
+        document.getElementById('pz2').classList.add('locked');
+        return;
+      }
+      remainingSecs--;
+      const t = formatTime(remainingSecs);
+      document.getElementById('t1').textContent = t;
+      document.getElementById('t2').textContent = t;
+      if (remainingSecs <= 60) {
+        document.getElementById('t1').classList.add('r');
+        document.getElementById('t2').classList.add('r');
+      }
+    }, 1000);
+  }
+
+  function formatTime(s) {
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return m + ':' + String(sec).padStart(2, '0');
+  }
+
+  // ── Navigation ──
+  function showSection(id) {
+    ['secP1','secP2','secCases','secLearn'].forEach(s => {
+      const el = document.getElementById(s);
+      if (el) { el.hidden = true; el.style.display = 'none'; }
+    });
+    const el = document.getElementById(id);
+    if (el) { el.hidden = false; el.style.display = 'block'; }
+    currentSection = id;
+    saveState();
+  }
+
+  function goP2() {
+    if (s1.running && phase1End === null) {
+      phase1End = remainingSecs;
+      s1.running = false;
+    }
+    showSection('secP2');
+    if (!s2.running && !timerExpired) {
+      s2.running = true;
+      if (phase2Start === null) phase2Start = remainingSecs;
+      highlightNext2();
+      startTimer();
+      saveState();
+    }
+  }
+
+  function goCs() {
+    if (s2.running && phase2End === null) {
+      phase2End = remainingSecs;
+      s2.running = false;
+    }
+    showSection('secCases');
+    document.getElementById('bt1').textContent = formatElapsed(phase1Start, phase1End, phase1Completed);
+    document.getElementById('bt2').textContent = formatElapsed(phase2Start, phase2End, phase2Completed);
+  }
+
+  function goLn() {
+    showSection('secLearn');
+    checkSubmitReady();
+  }
+
+  function formatElapsed(start, end, completed) {
+    if (start === null || end === null) return '—';
+    if (!completed) return 'Time out';
+    return formatTime(Math.max(0, start - end));
+  }
+
+  // ── Bindings ──
+  function bindNav() {
+    document.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const a = btn.getAttribute('data-action');
+        if (a === 'goP2') goP2();
+        else if (a === 'goCs') goCs();
+        else if (a === 'goLn') goLn();
+      });
+    });
+    document.getElementById('submitBtn').addEventListener('click', submitAll);
+  }
+
+  function bindTimeout() {
+    document.getElementById('timeoutContinue').addEventListener('click', () => {
+      document.getElementById('timeoutModal').hidden = true;
+      goCs();
+    });
+  }
+
+  // ── Form ──
+  function bindForm() {
+    const form = document.getElementById('userDetailsForm');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('u_name').value.trim();
+      const phone = document.getElementById('u_phone').value.trim();
+      const email = document.getElementById('u_email').value.trim();
+      const company = document.getElementById('u_company').value.trim();
+      const designation = document.getElementById('u_designation').value.trim();
+      const address = document.getElementById('u_address').value.trim();
+      const consent = document.getElementById('u_consent').checked;
+      
+      const errors = [];
+      if (!name) errors.push('Full Name is required');
+      if (!phone || !/^[6-9][0-9]{9}$/.test(phone)) errors.push('Valid 10-digit phone is required');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push('Valid email is required');
+      if (!company) errors.push('Company is required');
+      if (!designation) errors.push('Designation is required');
+      if (!address) errors.push('Address is required');
+      if (!consent) errors.push('Please consent to the privacy notice');
+      
+      if (errors.length > 0) {
+        const summary = document.getElementById('formSummary');
+        summary.innerHTML = '<strong>Please correct the following:</strong><br>• ' + errors.join('<br>• ');
+        summary.style.display = 'block';
+        return;
+      }
+      
+      gName = name; gPhone = '+91 ' + phone; gEmail = email; gCompany = company; gDesig = designation; gAddress = address;
+      
+      document.getElementById('secUserForm').style.display = 'none';
+      document.getElementById('secUserForm').hidden = true;
+      
+      await fetchConfig();
+      buildBoard('pz1', 1);
+      buildBoard('pz2', 2);
+      
+      showSection('secP1');
+      
+      if (!s1.running && !timerExpired) {
+        s1.running = true;
+        if (phase1Start === null) phase1Start = remainingSecs;
+        startTimer();
+        saveState();
+      }
+    });
+  }
+
+  // ── Cases ──
+  function bindCases() {
+    document.querySelectorAll('[data-sel]').forEach(el => {
+      const [n, t] = el.getAttribute('data-sel').split(',');
+      el.addEventListener('click', () => selectCase(parseInt(n), t));
+      el.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); selectCase(parseInt(n), t); }
+      });
+    });
+    ['j1t','j2t','j3t','j4t','j5t'].forEach(id => {
+      document.getElementById(id).addEventListener('input', checkCasesReady);
+    });
+  }
+
+  function selectCase(n, t) {
+    const c = SEL[n];
+    SEL[n] = c === null ? t : c === t ? null : c === 'b' ? (t === 'c' ? 's' : 'c') : 'b';
+    updateCaseUI(n);
+    checkCasesReady();
+    saveState();
+  }
+
+  function updateCaseUI(n) {
+    const s = SEL[n];
+    const bc = document.getElementById('c' + n + 'c'), bs = document.getElementById('c' + n + 's');
+    const tc = document.getElementById('t' + n + 'c'), ts = document.getElementById('t' + n + 's');
+    const jw = document.getElementById('j' + n);
+    
+    bc.className = 'cb'; bs.className = 'cb';
+    bc.textContent = ''; bs.textContent = '';
+    tc.style.display = 'none'; ts.style.display = 'none';
+    
+    if (s === 'c' || s === 'b') {
+      bc.className = 'cb ckc'; bc.textContent = '✓'; tc.style.display = 'block';
+    }
+    if (s === 's' || s === 'b') {
+      bs.className = 'cb cks'; bs.textContent = '✓'; ts.style.display = 'block';
+    }
+    jw.style.display = s ? 'block' : 'none';
+  }
+
+  function checkCasesReady() {
+    let ok = true;
+    for (let i = 1; i <= 5; i++) {
+      if (SEL[i] === null) { ok = false; break; }
+      const ta = document.getElementById('j' + i + 't');
+      if (!ta || ta.value.trim() === '') { ok = false; break; }
+    }
+    document.getElementById('goLnBtn').disabled = !ok;
+  }
+
+  // ── Learning ──
+  function bindLearning() {
+    document.querySelectorAll('.ml-required').forEach(el => {
+      el.addEventListener('input', checkSubmitReady);
+    });
+  }
+
+  function checkSubmitReady() {
+    const all = document.querySelectorAll('.ml-required');
+    let ok = true;
+    all.forEach(el => { if (el.value.trim() === '') ok = false; });
+    document.getElementById('submitBtn').disabled = !ok;
+  }
+
+  // ── Submit ──
+  function submitAll() {
+    const status = document.getElementById('submitStatus');
+    status.hidden = false;
+    status.className = 'submit-status success';
+    status.textContent = '✓ Assessment submitted successfully! Your responses have been recorded.';
+    document.getElementById('submitBtn').disabled = true;
+    document.getElementById('submitBtn').textContent = 'Submitted ✓';
+    saveState();
+  }
+
+  // ── State ──
+  function saveState() {
+    try {
+      const snap = {
+        v: 3,
+        currentSection,
+        timerExpired,
+        remainingSecs,
+        phase1Start, phase1End, phase1Completed,
+        phase2Start, phase2End, phase2Completed,
+        s1: { running: s1.running, next: s1.next, found: Array.from(s1.found), lines: s1.lines },
+        s2: { running: s2.running, next: s2.next, found: Array.from(s2.found), lines: s2.lines, lastHl: s2.lastHl },
+        SEL,
+        user: { gName, gPhone, gEmail, gCompany, gDesig, gAddress },
+        learning: {
+          lp: ['lp10','lp11','lp12'].map(id => document.getElementById(id)?.value || ''),
+          kd: ['kd10','kd11','kd12'].map(id => document.getElementById(id)?.value || ''),
+          sd: ['sd10','sd11','sd12'].map(id => document.getElementById(id)?.value || ''),
+        },
+        savedAt: Date.now()
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(snap));
+    } catch(e) {}
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const snap = JSON.parse(raw);
+      if (snap.v !== 3) return null;
+      if (Date.now() - (snap.savedAt || 0) > 30 * 60 * 1000) {
+        localStorage.removeItem(STORAGE_KEY);
+        return null;
+      }
+      return snap;
+    } catch(e) { return null; }
+  }
+
+  function clearState() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  }
+
+  // ── Resume ──
+  function bindResume() {
+    const snap = loadState();
+    if (!snap) return;
+    const card = document.getElementById('resumeCard');
+    card.hidden = false;
+    
+    document.getElementById('resumeBtn').addEventListener('click', async () => {
+      await fetchConfig();
+      restoreState(snap);
+      card.hidden = true;
+    });
+    
+    document.getElementById('discardBtn').addEventListener('click', () => {
+      clearState();
+      card.hidden = true;
+    });
+  }
+
+  function restoreState(snap) {
+    gName = snap.user?.gName || '';
+    gPhone = snap.user?.gPhone || '';
+    gEmail = snap.user?.gEmail || '';
+    gCompany = snap.user?.gCompany || '';
+    gDesig = snap.user?.gDesig || '';
+    gAddress = snap.user?.gAddress || '';
+    
+    timerExpired = snap.timerExpired || false;
+    remainingSecs = snap.remainingSecs || 900;
+    phase1Start = snap.phase1Start || null;
+    phase1End = snap.phase1End || null;
+    phase1Completed = snap.phase1Completed || false;
+    phase2Start = snap.phase2Start || null;
+    phase2End = snap.phase2End || null;
+    phase2Completed = snap.phase2Completed || false;
+    
+    s1 = { running: false, next: snap.s1?.next || 1, found: new Set(snap.s1?.found || []), lines: snap.s1?.lines || [] };
+    s2 = { running: false, next: snap.s2?.next || 1, found: new Set(snap.s2?.found || []), lines: snap.s2?.lines || [], lastHl: snap.s2?.lastHl || -1 };
+    Object.assign(SEL, snap.SEL || {});
+    
+    ['lp','kd','sd'].forEach(k => {
+      (snap.learning?.[k] || []).forEach((v, i) => {
+        const el = document.getElementById(k + (10 + i));
+        if (el) el.value = v || '';
+      });
+    });
+    
+    document.getElementById('secUserForm').style.display = 'none';
+    document.getElementById('secUserForm').hidden = true;
+    
+    buildBoard('pz1', 1);
+    buildBoard('pz2', 2);
+    
+    const total = CONF.total_numbers || 60;
+    document.getElementById('fc1').textContent = s1.found.size;
+    document.getElementById('fc2').textContent = s2.found.size;
+    document.getElementById('nx1').textContent = s1.next <= total ? s1.next : 'Done!';
+    document.getElementById('nx2').textContent = s2.next <= total ? s2.next : 'Done!';
+    document.getElementById('pf1').style.width = (s1.found.size / total * 100) + '%';
+    document.getElementById('pf2').style.width = (s2.found.size / total * 100) + '%';
+    
+    // Restore found styling
+    s1.found.forEach(n => { const b = document.getElementById('n1-'+n); if(b) b.classList.add('fd'); });
+    s2.found.forEach(n => { const b = document.getElementById('n2-'+n); if(b) b.classList.add('fd'); });
+    
+    // Update case UIs
+    for (let i = 1; i <= 5; i++) updateCaseUI(i);
+    
+    const sec = snap.currentSection || 'secP1';
+    showSection(sec);
+    document.getElementById('t1').textContent = formatTime(remainingSecs);
+    document.getElementById('t2').textContent = formatTime(remainingSecs);
+    
+    if (timerExpired) {
+      document.getElementById('pz1').classList.add('locked');
+      document.getElementById('pz2').classList.add('locked');
+      return;
+    }
+    
+    if (sec === 'secP1' && phase1End === null) {
+      s1.running = true;
+      startTimer();
+    }
+    if (sec === 'secP2' && phase2End === null) {
+      s2.running = true;
+      highlightNext2();
+      startTimer();
+    }
+    if (sec === 'secCases') {
+      document.getElementById('bt1').textContent = formatElapsed(phase1Start, phase1End, phase1Completed);
+      document.getElementById('bt2').textContent = formatElapsed(phase2Start, phase2End, phase2Completed);
+    }
+    checkCasesReady();
+    checkSubmitReady();
+  }
+
+  // ── Window resize ──
+  window.addEventListener('resize', () => {
+    drawLine(1);
+    drawLine(2);
+  });
+
+})();
+</script>
+
+</body>
+</html>

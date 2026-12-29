@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Managerial Response · one at a time</title>
+  <!-- same libs as original -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       RESET & BASE — same black & white theme, minimal changes
+       ============================================================ */
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --surface2: #e9ecef;
+      --surface3: #dee2e6;
+      --text: #1a1a1a;
+      --text2: #495057;
+      --text3: #6c757d;
+      --border: #ced4da;
+      --border2: #adb5bd;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.25s ease;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 920px; margin:0 auto; position:relative; z-index:1; }
+
+    /* HEADER (same) */
+    .masthead {
+      text-align: center;
+      padding: 32px 20px 24px;
+      border-bottom: 3px solid var(--text);
+      margin-bottom: 28px;
+    }
+    .masthead-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text3);
+      background: var(--surface2);
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .masthead h1 {
+      font-size: 2.6rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .masthead h1 .highlight {
+      background: var(--text);
+      color: var(--bg);
+      padding: 0 8px;
+      display: inline-block;
+    }
+    .masthead p { font-size:1.05rem; color:var(--text2); font-weight:400; }
+
+    /* progress tape */
+    .progress-tape { height:4px; background:var(--surface2); margin-bottom:28px; border-radius:2px; overflow:hidden; }
+    .progress-tape-fill { height:100%; background:var(--text); width:0%; transition:width 0.4s ease; border-radius:2px; }
+
+    /* cards (solid) */
+    .glass-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 36px 40px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.5s ease forwards;
+      opacity:0;
+      transform:translateY(16px);
+    }
+    @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+
+    .glass-card h2 {
+      font-size:1.6rem; font-weight:800; letter-spacing:-0.02em;
+      color:var(--text); margin-bottom:4px;
+    }
+    .glass-card h2 .sub { font-weight:400; font-size:0.9rem; color:var(--text3); }
+    .glass-card > p { color:var(--text2); font-size:0.92rem; line-height:1.6; margin-bottom:20px; }
+
+    /* form – unchanged */
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px 24px; }
+    .full-width { grid-column:span 2; }
+    .input-group { position:relative; }
+    .input-group label { display:block; font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2); margin-bottom:6px; }
+    .input-group label .req { color:#b91c1c; font-weight:800; }
+    .input-field { width:100%; padding:12px 16px; font-size:0.95rem; font-family:'Inter',sans-serif; color:var(--text); background:var(--bg); border:2px solid var(--border); border-radius:var(--radius-sm); transition:var(--transition); outline:none; }
+    .input-field:focus { border-color:var(--text); box-shadow:0 0 0 3px rgba(0,0,0,0.08); }
+    .input-field::placeholder { color:var(--text3); opacity:0.6; }
+    .input-field.input-invalid { border-color:#b91c1c; box-shadow:0 0 0 3px rgba(185,28,28,0.12); }
+    .phone-wrap { display:flex; align-items:stretch; border:2px solid var(--border); border-radius:var(--radius-sm); overflow:hidden; transition:var(--transition); background:var(--bg); }
+    .phone-wrap:focus-within { border-color:var(--text); box-shadow:0 0 0 3px rgba(0,0,0,0.08); }
+    .phone-wrap.input-invalid { border-color:#b91c1c; box-shadow:0 0 0 3px rgba(185,28,28,0.12); }
+    .phone-prefix { padding:12px 14px; background:var(--surface2); color:var(--text2); font-weight:700; font-size:0.95rem; border-right:2px solid var(--border); flex-shrink:0; }
+    .phone-wrap .input-field { border:none !important; border-radius:0 !important; box-shadow:none !important; flex:1; }
+    .form-summary { display:none; padding:14px 18px; border-radius:var(--radius-sm); background:#fef2f2; border:2px solid #b91c1c; color:#991b1b; font-size:0.9rem; line-height:1.6; margin-bottom:20px; }
+    .form-summary strong { display:block; margin-bottom:4px; font-weight:700; }
+    .form-error { color:#b91c1c; font-size:0.78rem; font-weight:600; margin-top:4px; display:none; }
+    .consent-row { display:flex; align-items:flex-start; gap:12px; padding-top:4px; }
+    .consent-row input[type="checkbox"] { width:20px; height:20px; flex-shrink:0; accent-color:var(--text); margin-top:2px; cursor:pointer; }
+    .consent-row label { font-size:0.9rem; color:var(--text2); line-height:1.5; cursor:pointer; }
+    .consent-row label a { color:var(--text); font-weight:600; text-underline-offset:2px; }
+
+    .btn-primary {
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      width:100%; padding:16px 32px; font-family:'Inter',sans-serif; font-size:1rem;
+      font-weight:700; color:var(--bg); background:var(--text); border:none;
+      border-radius:var(--radius-sm); cursor:pointer; transition:var(--transition);
+      margin-top:20px; position:relative; overflow:hidden;
+    }
+    .btn-primary:hover:not(:disabled) { background:#000000; transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.15); }
+    .btn-primary:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
+    .btn-primary::after { content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent); transition:0.5s; }
+    .btn-primary:hover::after { left:100%; }
+
+    /* resume card (same) */
+    .resume-card { display:none; padding:18px 22px; border-radius:var(--radius-sm); background:var(--surface); border:2px solid var(--border); margin-bottom:22px; }
+    .resume-card strong { display:block; font-size:1rem; margin-bottom:4px; color:var(--text); }
+    .resume-card p { font-size:0.88rem; color:var(--text2); margin-bottom:12px; }
+    .resume-card .row { display:flex; gap:10px; flex-wrap:wrap; }
+    .resume-card .row button { padding:8px 20px; border-radius:var(--radius-sm); font-family:'Inter',sans-serif; font-weight:700; font-size:0.88rem; border:2px solid var(--text); background:var(--text); color:var(--bg); cursor:pointer; transition:var(--transition); }
+    .resume-card .row button.secondary { background:transparent; color:var(--text); }
+
+    /* instructions (same) */
+    .instructions-grid { display:grid; grid-template-columns:140px 1fr; gap:28px; }
+    .instructions-stats { background:var(--surface); border:2px solid var(--border); border-radius:var(--radius-sm); padding:20px 16px; text-align:center; display:flex; flex-direction:column; justify-content:center; gap:16px; }
+    .instructions-stats .stat-num { font-size:2.8rem; font-weight:900; line-height:1; color:var(--text); }
+    .instructions-stats .stat-label { font-size:0.7rem; text-transform:uppercase; letter-spacing:1px; color:var(--text3); font-weight:700; }
+    .instructions-text { color:var(--text2); line-height:1.8; font-size:0.95rem; }
+    .instructions-text strong { color:var(--text); font-weight:700; }
+    .instructions-text .example-box { background:var(--surface); padding:14px 18px; border-radius:var(--radius-sm); border-left:4px solid var(--text); margin:12px 0; }
+    .instructions-text .example-box strong { display:block; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text3); margin-bottom:4px; }
+    .instructions-text .example-box em { font-style:italic; color:var(--text); font-weight:500; }
+    @media (max-width:720px) { .instructions-grid { grid-template-columns:1fr; gap:20px; } .instructions-stats { flex-direction:row; justify-content:center; gap:30px; padding:16px; } }
+
+    /* ============================================================
+       NEW: FLOATING QUESTION CARD (one at a time)
+       ============================================================ */
+    .float-question-area {
+      position: relative;
+      min-height: 480px;
+      margin: 20px 0 24px;
+    }
+    .float-card {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px 32px 28px;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .float-card.exit {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    .float-card.enter {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .float-card .q-number {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text3);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .float-card .q-number span {
+      background: var(--text);
+      color: var(--bg);
+      padding: 2px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+    .float-card .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .float-card .mre-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 20px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text2);
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      background: var(--bg);
+    }
+    .float-card .mre-opt:hover {
+      border-color: var(--border2);
+      background: var(--surface);
+    }
+    .float-card .mre-opt input[type="radio"] {
+      margin-top: 3px;
+      flex-shrink: 0;
+      accent-color: var(--text);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    .float-card .mre-opt:has(input:checked) {
+      border-color: var(--text);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+    }
+    @media (max-width:640px) { .float-card .options-grid { grid-template-columns:1fr; } }
+
+    .float-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 28px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .float-nav .counter {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text2);
+      background: var(--surface);
+      padding: 6px 18px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+    }
+    .float-nav .nav-btns {
+      display: flex;
+      gap: 12px;
+    }
+    .float-nav .nav-btns button {
+      padding: 10px 24px;
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 2px solid var(--text);
+      background: var(--text);
+      color: var(--bg);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .float-nav .nav-btns button.secondary {
+      background: transparent;
+      color: var(--text);
+    }
+    .float-nav .nav-btns button:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .float-nav .nav-btns button:not(:disabled):hover {
+      transform: scale(0.97);
+    }
+
+    /* progress bar inside assessment (same style) */
+    .progress-container {
+      position: sticky;
+      top: 12px;
+      z-index: 10;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .progress-container .label { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--text3); white-space:nowrap; }
+    .progress-bar-bg { flex:1; height:6px; background:var(--surface2); border-radius:10px; overflow:hidden; }
+    .progress-bar-fill { height:100%; background:var(--text); width:0%; transition:width 0.4s ease; border-radius:10px; }
+    .progress-text { font-weight:700; font-size:0.85rem; color:var(--text); white-space:nowrap; min-width:90px; text-align:right; }
+    #mreTimerBar { position:sticky; top:72px; z-index:9; display:flex; justify-content:flex-end; padding:4px 4px 12px; }
+    #mreTimerBar .timer-pill { font-weight:700; font-variant-numeric:tabular-nums; background:var(--surface2); color:var(--text); padding:6px 14px; border-radius:999px; font-size:0.9rem; border:2px solid var(--border); font-family:'Inter',sans-serif; }
+
+    /* results – unchanged */
+    .score-grid-wrap { overflow-x:auto; margin-bottom:20px; }
+    .score-grid { border-collapse:collapse; width:100%; min-width:480px; font-size:12px; }
+    .score-grid th { background:var(--text); color:var(--bg); padding:6px 4px; font-weight:700; text-align:center; border:1px solid var(--text); font-size:10px; text-transform:uppercase; letter-spacing:0.5px; }
+    .score-grid th.ones-hdr { background:#b91c1c; }
+    .score-grid th.twos-hdr { background:#1a1a1a; }
+    .score-grid td { padding:0; text-align:center; border:1px solid var(--border); vertical-align:top; min-width:38px; }
+    .score-grid tr:nth-child(even) td { background:var(--surface); }
+    .score-grid td .q-num { font-size:8px; font-weight:600; color:var(--text3); background:var(--surface2); padding:2px 0; display:block; border-bottom:1px solid var(--border); }
+    .score-grid td .q-ans { font-size:15px; font-weight:800; padding:5px 0; display:block; }
+    .score-grid td.v1 .q-ans { color:#b91c1c; }
+    .score-grid td.v2 .q-ans { color:var(--text); }
+    .score-grid td.ones-cell { background:#fef2f2; border-left:3px solid #b91c1c; }
+    .score-grid td.ones-cell .q-ans { color:#b91c1c; font-size:17px; }
+    .score-grid td.twos-cell { background:var(--surface); border-left:3px solid var(--text); }
+    .score-grid td.twos-cell .q-ans { color:var(--text); font-size:17px; }
+    .score-grid tr.twos-row td { background:var(--surface); }
+    .score-grid tr.twos-row td .q-num { background:var(--surface2); color:var(--text2); }
+    .score-grid tr.twos-row td .q-ans { color:var(--text); }
+
+    .totals-row { display:flex; gap:16px; margin-bottom:28px; }
+    .total-box { flex:1; padding:16px 20px; text-align:center; border:2px solid var(--border); border-radius:var(--radius-sm); background:var(--bg); }
+    .total-box-label { font-size:0.7rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--text3); margin-bottom:4px; }
+    .total-box-val { font-size:2.8rem; font-weight:900; line-height:1; }
+    .total-box.ones .total-box-val { color:#b91c1c; }
+    .total-box.twos .total-box-val { color:var(--text); }
+
+    .grid-section-title { font-size:1rem; font-weight:700; color:var(--text); margin-bottom:10px; padding-bottom:6px; border-bottom:2px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+    .grid-section-title span { font-size:0.65rem; font-weight:500; color:var(--text3); text-transform:uppercase; letter-spacing:0.8px; }
+    .results-table { width:100%; border-collapse:collapse; margin-top:8px; }
+    .results-table th { text-align:left; padding:10px 14px; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--text2); border-bottom:2px solid var(--border); }
+    .results-table td { padding:10px 14px; border-bottom:1px solid var(--surface2); color:var(--text2); }
+    .results-table tr:hover td { background:var(--surface); }
+    .results-table tr td:last-child { text-align:right; font-weight:700; color:var(--text); }
+
+    .learning-divider { display:flex; align-items:center; gap:16px; margin:28px 0 20px; }
+    .learning-divider::before, .learning-divider::after { content:''; flex:1; height:2px; background:var(--border); }
+    .learning-divider-text { font-size:1.1rem; font-weight:800; color:var(--text); white-space:nowrap; }
+    .step-label { font-weight:700; font-size:0.9rem; display:block; margin:18px 0 4px; color:var(--text); border-left:4px solid var(--text); padding-left:10px; }
+    .step-desc { font-size:0.88rem; color:var(--text2); margin-bottom:10px; line-height:1.6; }
+    .ml-table { width:100%; border-collapse:collapse; margin-bottom:12px; }
+    .ml-table th { background:var(--text); color:var(--bg); padding:8px 14px; text-align:left; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; border:1px solid var(--text); }
+    .ml-table td { border:1px solid var(--border); padding:0; }
+    .ml-table td.sn { width:36px; text-align:center; font-weight:800; font-size:0.9rem; color:var(--text3); background:var(--surface); border-right:1px solid var(--border); vertical-align:middle; }
+    .ml-table textarea { width:100%; height:54px; border:none; resize:none; font-family:'Inter',sans-serif; font-size:0.92rem; outline:none; padding:10px 14px; color:var(--text); background:transparent; }
+    .ml-table textarea:focus { background:var(--surface); }
+    .ml-table textarea::placeholder { color:var(--text3); opacity:0.5; }
+
+    .submit-status { display:none; margin-top:18px; padding:14px 18px; border-radius:var(--radius-sm); font-size:0.9rem; line-height:1.6; border:2px solid var(--border); background:var(--surface); color:var(--text2); }
+    .submit-status.success { border-color:var(--text); background:var(--surface); color:var(--text); }
+    .submit-status .btn-inline { margin-top:10px; padding:8px 16px; border-radius:var(--radius-sm); cursor:pointer; border:2px solid var(--text); font-family:'Inter',sans-serif; font-weight:700; background:var(--text); color:var(--bg); font-size:0.82rem; transition:var(--transition); }
+    .submit-status .btn-inline.secondary { background:transparent; color:var(--text); margin-left:6px; }
+
+    #pdf-overlay { display:none; position:fixed; inset:0; z-index:9999; background:rgba(255,255,255,0.92); flex-direction:column; align-items:center; justify-content:center; gap:16px; }
+    #pdf-overlay.active { display:flex; }
+    .pdf-spinner { width:48px; height:48px; border:4px solid var(--border); border-top-color:var(--text); border-radius:50%; animation:spin 0.8s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    .timeout-box { max-width:480px; margin:40px auto; text-align:center; padding:32px 24px; border:2px solid #b91c1c; border-radius:var(--radius); background:var(--bg); }
+    .timeout-box .icon { font-size:3rem; margin-bottom:12px; }
+    .timeout-box h2 { color:#b91c1c; font-weight:800; margin-bottom:8px; }
+    .timeout-box p { color:var(--text2); font-size:0.95rem; line-height:1.6; }
+    .timeout-box .btn-restart { margin-top:20px; padding:14px 32px; font-size:1rem; font-weight:700; color:var(--bg); background:#b91c1c; border:none; border-radius:var(--radius-sm); cursor:pointer; transition:var(--transition); font-family:'Inter',sans-serif; }
+    .timeout-box .btn-restart:hover { background:#991b1b; transform:scale(0.97); }
+    .hidden { display:none !important; }
+    @media (max-width:768px) { body { padding:12px; } .glass-card { padding:24px 20px; } .masthead h1 { font-size:2rem; } .form-grid { grid-template-columns:1fr; } .full-width { grid-column:span 1; } .container { padding:0; } .totals-row { flex-direction:column; } .progress-container { flex-wrap:wrap; gap:8px; } #mreTimerBar { top:60px; } }
+    @media (max-width:480px) { .masthead h1 { font-size:1.6rem; } .glass-card { padding:18px 14px; } .float-card { padding:20px 16px; } }
+  </style>
+</head>
+<body>
+
+<div id="pdf-overlay">
+  <div class="pdf-spinner"></div>
+  <div class="pdf-overlay-text">Generating your report…</div>
+  <div class="pdf-overlay-sub">Please wait</div>
+</div>
+
+<div class="container">
+
+  <header class="masthead">
+    <div class="masthead-badge">Management Series · Vol. 1</div>
+    <h1>Managerial <br><span class="highlight">Response</span> Exercise</h1>
+    <p>Discover your leadership DNA in 30 minutes</p>
+  </header>
+
+  <div class="progress-tape"><div class="progress-tape-fill" id="hdrBar"></div></div>
+
+  <!-- STEP 1: User Details (unchanged) -->
+  <div id="step-details" class="glass-card">
+    <h2>Participant Profile</h2>
+    <p>Please fill in your details before beginning the exercise.</p>
+    <div class="resume-card" id="resumeCard">
+      <strong>Resume your exercise?</strong>
+      <p>We found an unfinished session on this device. Pick up where you left off or start fresh.</p>
+      <div class="row">
+        <button type="button" id="resumeBtn">Resume →</button>
+        <button type="button" id="discardBtn" class="secondary">Start fresh</button>
+      </div>
+    </div>
+    <form id="userDetailsForm" action="javascript:void(0)" autocomplete="off" novalidate>
+      <div class="form-summary" id="formSummary"></div>
+      <div class="form-grid">
+        <div class="input-group full-width">
+          <label for="u_name">Full Name <span class="req">*</span></label>
+          <input type="text" id="u_name" class="input-field" maxlength="100" autocomplete="name" placeholder="John Doe">
+        </div>
+        <div class="input-group">
+          <label for="u_phone">Phone Number <span class="req">*</span></label>
+          <div class="phone-wrap" id="phone-wrap">
+            <span class="phone-prefix">+91</span>
+            <input type="tel" id="u_phone" class="input-field" placeholder="98765 43210" maxlength="10" inputmode="numeric" autocomplete="tel-national">
+          </div>
+          <span class="form-error" id="phoneError">Please enter a valid 10-digit mobile number.</span>
+        </div>
+        <div class="input-group">
+          <label for="u_email">Email Address <span class="req">*</span></label>
+          <input type="email" id="u_email" class="input-field" maxlength="200" autocomplete="email" placeholder="alex@company.com">
+        </div>
+        <div class="input-group">
+          <label for="u_company">Organization <span class="req">*</span></label>
+          <input type="text" id="u_company" class="input-field" maxlength="200" autocomplete="organization" placeholder="Company Name">
+        </div>
+        <div class="input-group">
+          <label for="u_designation">Designation <span class="req">*</span></label>
+          <input type="text" id="u_designation" class="input-field" maxlength="200" autocomplete="organization-title" placeholder="Your Role">
+        </div>
+        <div class="input-group full-width">
+          <label for="u_address">Address <span class="req">*</span></label>
+          <input type="text" id="u_address" class="input-field" maxlength="300" autocomplete="street-address" placeholder="City, Country">
+        </div>
+        <div class="full-width">
+          <div class="consent-row">
+            <input type="checkbox" id="u_consent">
+            <label for="u_consent">I consent to providing my details for this assessment. See our <a id="privacyLink" href="#">privacy notice</a>.</label>
+          </div>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary">Proceed to Exercise →</button>
+    </form>
+  </div>
+
+  <!-- STEP 2: Instructions (unchanged) -->
+  <div id="step-instructions" class="glass-card hidden">
+    <h2>Instructions <span class="sub">Time: 30 Minutes</span></h2>
+    <div class="instructions-grid">
+      <div class="instructions-stats">
+        <div><div class="stat-num">64</div><div class="stat-label">Pairs</div></div>
+        <div><div class="stat-num">30</div><div class="stat-label">Minutes</div></div>
+      </div>
+      <div class="instructions-text">
+        <p style="margin-bottom:12px;">The <strong>"Individual Response sheet"</strong> consists of a matrix with 64 boxes. These boxes are used to record your choice from each pair of statements.</p>
+        <p style="margin-bottom:12px;">When you start working on the exercise, if you think the <strong>first statement</strong> of a pair applies more closely to you, put a <strong style="color:#b91c1c;">(1)</strong> in the appropriate box. If you think the <strong>second statement</strong> applies more closely, put <strong style="color:#1a1a1a;">(2)</strong> in the box.</p>
+        <p style="margin-bottom:12px;">When you have finished, all 64 boxes will have either '1' or '2'. The boxes are numbered in sequence horizontally — fill in the top row first, the second row next, and so on.</p>
+        <div class="example-box">
+          <strong>Example (Pair 1):</strong>
+          <em>1. I overlook violations of the rules if no one else knows of the violations.</em><br>
+          <em>2. When I announce an unpopular decision I may explain to my subordinates that my own boss had made the decision.</em><br>
+          <span style="display:block;margin-top:6px;font-size:0.85rem;">If statement '1' is closer to your behavior, write '1' in the box. If statement '2' applies more, put '2'.</span>
+        </div>
+        <p style="margin-bottom:10px;">To decide, ask yourself: <em>"Of the two statements given, which describes more closely what I actually do in the job I now have?"</em></p>
+        <p style="font-size:0.88rem;">Some statements may seem ambiguous — sometimes both apply, often neither. In every case pick the one statement that describes you <em>at present</em>. Work sequentially and ensure you fill in each box from 1 to 64.</p>
+      </div>
+    </div>
+    <button id="btnBegin" class="btn-primary" style="margin-top:28px;">Begin Exercise →</button>
+  </div>
+
+  <!-- STEP 3: Assessment – FLOATING CARD VERSION -->
+  <div id="step-assessment" class="hidden">
+    <div class="progress-container">
+      <span class="label">Progress</span>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+      <span class="progress-text"><span id="answeredCount">0</span> / 64</span>
+    </div>
+    <div id="mreTimerBar"><span class="timer-pill">⏱ <span id="mreTimer">00:00</span></span></div>
+
+    <!-- floating question area -->
+    <div class="float-question-area" id="floatArea">
+      <div class="float-card" id="floatCard">
+        <div class="q-number"><span id="floatQNum">#1</span> Select the statement that applies most to you</div>
+        <div class="options-grid" id="floatOptions">
+          <!-- injected by JS -->
+        </div>
+        <div class="float-nav">
+          <span class="counter" id="floatCounter">1 / 64</span>
+          <div class="nav-btns">
+            <button type="button" id="floatPrev" class="secondary" disabled>← Previous</button>
+            <button type="button" id="floatNext" class="">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:12px;">
+      <button id="btnCalculate" class="btn-primary" style="max-width:400px;margin:0 auto;">Calculate My Score 📊</button>
+      <p id="warnMsg" style="color:#b91c1c;margin-top:12px;display:none;font-weight:600;">⚠ Please answer all 64 pairs before continuing.</p>
+    </div>
+  </div>
+
+  <!-- STEP 4: Results (unchanged) -->
+  <div id="step-results" class="glass-card hidden">
+    <div style="text-align:center;margin-bottom:28px;">
+      <h2 style="font-size:2rem;margin-bottom:4px;">Your Results</h2>
+      <p style="color:var(--text2);">Review your response grid &amp; correction factors, then complete the learning section below.</p>
+    </div>
+    <div class="grid-section-title">Individual Response Sheet <span>Your Choices — 1 or 2</span></div>
+    <div class="score-grid-wrap"><table class="score-grid" id="scoreGrid"></table></div>
+    <div class="totals-row">
+      <div class="total-box ones"><div class="total-box-label">Total 1's</div><div class="total-box-val" id="total1s">0</div></div>
+      <div class="total-box twos"><div class="total-box-label">Total 2's</div><div class="total-box-val" id="total2s">0</div></div>
+    </div>
+    <div class="grid-section-title" style="margin-top:4px;">MRE Correction Factor <span>Reference Table</span></div>
+    <table class="results-table" id="cfTable"><tbody id="cfTableBody"></tbody></table>
+    <div style="border-top:2px solid var(--border);padding-top:8px;margin-top:12px;">
+      <div class="learning-divider"><span class="learning-divider-text">My Learning from the Module</span></div>
+      <p style="font-size:0.9rem;color:var(--text2);margin-bottom:18px;">Record your responses.</p>
+      <span class="step-label">Step One:</span>
+      <p class="step-desc">Identify the most significant learning points from this Module.</p>
+      <table class="ml-table"><tr><th colspan="2">Most Significant &ldquo;Learning Points&rdquo;</th></tr>
+        <tr><td class="sn">1.</td><td><textarea id="lp4" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+        <tr><td class="sn">2.</td><td><textarea id="lp5" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+        <tr><td class="sn">3.</td><td><textarea id="lp6" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+      </table>
+      <span class="step-label">Step Two:</span>
+      <p class="step-desc">Identify what it is that you want to keep doing as a result of this Module. Record your responses.</p>
+      <table class="ml-table"><tr><th colspan="2">Most Significant &ldquo;Keep Doing&rdquo; Responses</th></tr>
+        <tr><td class="sn">1.</td><td><textarea id="kd4" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+        <tr><td class="sn">2.</td><td><textarea id="kd5" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+        <tr><td class="sn">3.</td><td><textarea id="kd6" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+      </table>
+      <span class="step-label">Step Three:</span>
+      <p class="step-desc">Identify what it is that you want to stop doing as a result of this Module. Record your responses.</p>
+      <table class="ml-table"><tr><th colspan="2">Most Significant &ldquo;Stop Doing&rdquo; Responses</th></tr>
+        <tr><td class="sn">1.</td><td><textarea id="sd4" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+        <tr><td class="sn">2.</td><td><textarea id="sd5" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+        <tr><td class="sn">3.</td><td><textarea id="sd6" maxlength="2000" placeholder="Write here..."></textarea></td></tr>
+      </table>
+    </div>
+    <button id="finalBtn" class="btn-primary" disabled style="margin-top:20px;">Submit</button>
+    <div id="submitStatus" class="submit-status"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ---- same PAIRS ----
+  var PAIRS = [
+    ["I overlook violations of the rules if no one else knows of the violations.","When I announce an unpopular decision I may explain to my subordinates that my own boss had made the decision."],
+    ["If an employees' work is continually unsatisfactory, I would wait for an opportunity to have him / her transferred rather than dismiss him / her.","If one of my subordinates is not accepted as a part of the group, I go out of my way to get the others to befriend him / her."],
+    ["When the boss gives an unpopular order I think it is only fair that it should carry the boss's name and not my own.","I usually reach my decisions independently and then inform my subordinates of them."],
+    ["If I am reprimanded by my superiors, I call my subordinates together and pass it on to them.","I always give the most difficult jobs to my most experienced people."],
+    ["I allow discussions to get off the point quite frequently.","I encourage subordinates to make suggestion but do not often initiate action on them."],
+    ["I think that my own feelings and attitudes are as important as the job.","I allow my subordinates to participate in decision making, and generally abide by the decision of the majority."],
+    ["When the quantity or quality of work is not satisfactory, I explain to my subordinates that my own boss is not satisfied and that they must improve their work.","I reach my decisions independently, and then try to 'Sell' them to my subordinates."],
+    ["When I announce an unpopular decision, I may explain to my subordinates that my boss or top management has made the decision.","I allow my subordinates to participate in decision making, but I reserve the right to make the final decision."],
+    ["I may give difficult jobs to inexperienced subordinates but if they are unsatisfactory I will relieve them of the responsibility.","When the quantity or quality of departmental work is not satisfactory, I explain to my subordinates that my own boss is not satisfied and that they must improve their work."],
+    ["I feel that it is important for my subordinates to like me as it is for them to work hard.","I let people handle jobs by themselves even though they make mistakes."],
+    ["I take an interest in my subordinates personal life because I feel that they expect it out of me.","It is not always necessary to understand why they do something as long as they do it."],
+    ["I believe that disciplining of subordinates will not improve the quality or quantity of work in the long run.","When confronted with the difficult problem, I attempt to reach the solution which will at least be partly acceptable to all concerned."],
+    ["I think that some of my subordinates are unhappy and try to do something about it.","I look after my own work; it is up to higher management to develop new ideas."],
+    ["I am in favor of increased fringe benefits for management and staff.","I show concern for increasing my subordinates knowledge of the job and the company even though it is not necessary in the present position."],
+    ["I let people handle jobs by themselves, even though they may make mistakes.","I make decisions independently, but consider reasonable suggestions from my subordinates to improve them, if I ask for them."],
+    ["If one of my subordinates is not accepted as a part of the group, I go out of my way to get the others to befriend him / her.","If an employee is unable to complete a task, I help him to arrive at a solution."],
+    ["I believe one of the uses of discipline is to set an example for other members of the organisation.","I think my own feelings and attitudes are as important as the job."],
+    ["I disapprove of unnecessary talking among my subordinates while they are working.","I am in favor of increased fringe benefits for management and staff."],
+    ["I am always observant of lateness and absenteeism.","I believe that unions try to undermine the authority of the management."],
+    ["I sometimes oppose union grievances as matter of principle.","I feel that grievances are inevitable and try to smooth them over as best as I can."],
+    ["It is important to me to get credit for my own good ideas.","I voice my own opinions if I feel that others will agree with me."],
+    ["I believe that unions may try to undermine the authority of the management.","I believe that frequent 'conferences' with individuals are helpful in their development."],
+    ["I think it is not always necessary for subordinates to understand why they do something, as long as they do it.","Time-clocks reduce late-coming."],
+    ["I usually reach my decision independently, and then inform my subordinates of them.","I feel that unions and management are working towards similar goals."],
+    ["I favor the use of individuals incentive payment schemes.","I allow discussions to get off the point quite frequently."],
+    ["I take pride in the fact that I would not usually ask someone to do a job that I would not do myself.","I think that some of my subordinates are unhappy, and try to do something about it."],
+    ["If a job is urgent, I may go ahead and tell someone to do it, even though additional safety equipment is needed but not available.","It is important for me to get credit for my own good ideas."],
+    ["My goal is to get the work done without antagonizing anyone more than I have to.","I may assign jobs without too much regard for experience or ability but insist on getting results."],
+    ["I may assign jobs without too much regard for experience or ability but insist on getting results.","I listen patiently to complaints and grievances, but do not do much to rectify them."],
+    ["I feel that grievances are inevitable and try to smooth them over as best as I can.","I believe that subordinates will do satisfactory work without much pressure from me."],
+    ["When confronted with a difficult problem, I attempt to reach a solution which will at least be partly be acceptable to all concerned.","I believe that training through on-the-job experience is more useful than classroom education."],
+    ["I always give the most difficult jobs to my most experienced people.","I believe in promotion only in accordance with ability."],
+    ["I feel that problems among my people will usually resolve themselves without intervention from me.","If I am reprimanded by my superiors, I call my subordinates together and reprimand them."],
+    ["I am not concerned with what employees do outside the working hours.","I believe that disciplining subordinates will not improve the quality or quantity of their work in the long run."],
+    ["I pass on only as much information to higher management as they ask for.","I sometimes oppose union grievances as a matter of principle."],
+    ["I sometimes hesitate to make decisions which I think will be unpopular with my subordinates.","My goal is get the work done without antagonizing anyone more than I have to."],
+    ["I listen patiently to complaints and grievances, but do not do much to rectify them.","I sometimes hesitate to make decision which I feel will be unpopular with my subordinates."],
+    ["I voice my own opinion if I feel that others will agree with me, if necessary.","Most of my subordinates would carry on their job without me, if necessary."],
+    ["I look after my own work; it is up to the higher management to develop new ideas.","When I give instructions, I set time limit for them to be carried out."],
+    ["I encourage subordinates to make suggestions, but do not often initiate action on them.","I try to put my subordinates at ease when talking to them."],
+    ["In discussion, I present the facts as I see them, and leave others to draw their own conclusions.","When boss gives an unpopular order, I think it is fair that it should carry the boss's name, and not my own."],
+    ["When unwanted work has to be done, I ask for volunteers before assigning it.","I take interest in my subordinates personal lives because I feel they expect it of me."],
+    ["I am much interested in keeping my employees happy as in getting them to do their work.","I am always observant of lateness and absenteeism."],
+    ["Most of my subordinates could carry on their jobs without me, if necessary.","If a job is urgent, I may go ahead and tell someone to do it, even though additional safeguard is needed but not available."],
+    ["I believe that my subordinates will do satisfactory work without any pressure from me.","I pass on only as much information to higher management as they ask for."],
+    ["I believe that frequent 'conferences' with individual are helpful in their development.","I am as much interested in keeping my employees as in getting them to do their work."],
+    ["I show concern for increasing my subordinates' knowledge of the job and the company, even though it is not necessary in their present position.","I keep a very close watch on those whose output falls or who do unsatisfactory work."],
+    ["I allow my subordinates to participate in decision making and generally abide by the decision of the majority.","I make my subordinates to work hard, but try to make sure that they get a fair deal from the higher management."],
+    ["All employees on the same job should receive the same pay.","If any employee's work is continually unsatisfactory, I would wait for an opportunity to have him transferred rather than dismiss him."],
+    ["I feel that the goals of union and management are in opposition, but try to make my view obvious.","I feel it is as important for my subordinates to like me as it is for them to work hard."],
+    ["I keep a very close watch on those whose output falls, or who do unsatisfactory work.","I disapprove of unnecessary talking among my subordinates while they are working."],
+    ["When I give instructions, I set a time limit for them to be carried out.","I take pride in the fact that I would not usually ask someone to do a job that I would not do myself."],
+    ["I believe that training through on-the-job experience is more useful than class-room education.","I am always observant of lateness and absenteeism."],
+    ["Time-clocks reduce late coming.","I allow my subordinates to participate in the decision making, and generally abide by the decision of the group."],
+    ["I make decisions independently, but may consider reasonable suggestions from my subordinates, if I ask for them.","I feel that the goals of unions and management are in opposition, but try not to make my views obvious."],
+    ["I reach my decisions independently, and then try to 'sell' them to my subordinates.","When possible I form work-team out of people who are already good friends."],
+    ["I would not hesitate to hire a physically handicapped employee if I felt he could learn the job.","I overlook violations of rules, if no one else knows of the violations."],
+    ["When possible I form work teams out of people who are already good friends.","I may give difficult jobs to inexperienced subordinates but if they are unsatisfactory, I will relieve them of the responsibility."],
+    ["I make my subordinates work hard, but try to make sure that they get a fair deal from the higher management.","I believe that one of the uses of disciplinary action is to set an example for other members of the organisation."],
+    ["I try to put my subordinates at ease when talking to them.","I favor the use of individual incentive payment schemes."],
+    ["I believe in promotion only in accordance with ability.","I feel that problems among my workers will usually solve themselves without intervention from me."],
+    ["I feel that unions and management are working towards similar goals.","In discussions, I present the facts as I see them, and leave other to draw their own conclusions."],
+    ["When an employee is unable to complete task, I help him to arrive at a solution.","All workers on the same job should receive the same pay."],
+    ["I may allow my subordinates to participate in decision making, but I reserve the right to make final decision.","I would not hesitate to hire a physically handicapped employee if felt he could learn the job."]
+  ];
+
+  // ---- same constants ----
+  var STORAGE_KEY    = 'mre.session.v1';
+  var FORM_DRAFT_KEY = 'mre.formdraft.v1';
+  var SAVE_DEBOUNCE_MS = 400;
+  var MRE_LIMIT_SECS = 30 * 60;
+  var mreStartedAt = null;
+  var mreTimeExpired = false;
+  var mreTimerIv = null;
+
+  // ---- state ----
+  var gName='', gPhone='', gEmail='', gCompany='', gDesig='', gAddress='';
+  var answered = 0;
+  var currentScreen = 'step-details';
+  var answers = {};
+  var lastScoreData = null;
+  var suppressPersist = false, persistDebounceIv = null;
+  var lastBuiltBlob = null, lastBuiltName = null, lastBuiltMeta = null;
+
+  // ---- NEW floating state ----
+  var currentIndex = 0; // 0-based
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
+
+  // ---- init ----
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  function init() {
+    var ss = document.getElementById('submitStatus'); if (ss) ss.style.display = 'none';
+    var rc = document.getElementById('resumeCard'); if (rc) rc.style.display = 'none';
+    bindForm();
+    bindStaticButtons();
+    bindFloatingNav();
+    bindLearningInputs();
+    bindResume();
+  }
+
+  // ---- same bindForm (unchanged) ----
+  function bindForm() {
+    var form = document.getElementById('userDetailsForm');
+    if (!form) return;
+    restoreFormDraft();
+    var phoneInput = document.getElementById('u_phone');
+    var phoneErr   = document.getElementById('phoneError');
+    phoneInput.addEventListener('input', function() {
+      var cleaned = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+      if (cleaned !== phoneInput.value) phoneInput.value = cleaned;
+      if (phoneErr) phoneErr.style.display = 'none';
+      phoneInput.classList.remove('input-invalid');
+      var pw = document.getElementById('phone-wrap'); if (pw) pw.classList.remove('input-invalid');
+      saveFormDraft();
+    });
+    ['u_name','u_email','u_company','u_designation','u_address'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', function() { el.classList.remove('input-invalid'); saveFormDraft(); });
+      el.addEventListener('blur', function() {
+        var v = el.value.replace(/^\s+/, '').replace(/\s+$/, '');
+        if (v !== el.value) { el.value = v; saveFormDraft(); }
+      });
+    });
+    var consent = document.getElementById('u_consent');
+    if (consent) consent.addEventListener('change', function() { consent.classList.remove('input-invalid'); });
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (form.dataset.submitting === '1') return;
+      var failures = [];
+      var name = document.getElementById('u_name').value.trim();
+      if (name.length < 2) { markInvalid('u_name'); failures.push('Please enter your full name.'); }
+      else if (!/^[A-Za-z][A-Za-z\s.'\-]{1,}$/.test(name)) { markInvalid('u_name'); failures.push('Name should contain only letters, spaces, hyphens and apostrophes.'); }
+      var phone = phoneInput.value.trim();
+      var phoneChk = checkIndianMobile(phone);
+      if (!phoneChk.ok) {
+        if (phoneErr) { phoneErr.textContent = phoneChk.msg; phoneErr.style.display = 'block'; }
+        markInvalid('u_phone'); var pw = document.getElementById('phone-wrap'); if (pw) pw.classList.add('input-invalid');
+        failures.push(phoneChk.msg);
+      }
+      var email = document.getElementById('u_email').value.trim();
+      if (!isReasonableEmail(email)) { markInvalid('u_email'); failures.push('Please enter a valid email address.'); }
+      var company = document.getElementById('u_company').value.trim();
+      if (company.length < 2) { markInvalid('u_company'); failures.push('Please enter your organization.'); }
+      else if (/[<>{}\\|/*]/.test(company)) { markInvalid('u_company'); failures.push('Organization contains invalid characters.'); }
+      else if (!/[A-Za-z]/.test(company)) { markInvalid('u_company'); failures.push('Company / organisation must include letters, not only numbers.'); }
+      var desig = document.getElementById('u_designation').value.trim();
+      if (desig.length < 2) { markInvalid('u_designation'); failures.push('Please enter your designation.'); }
+      else if (/[<>{}\\|/*]/.test(desig)) { markInvalid('u_designation'); failures.push('Designation contains invalid characters.'); }
+      else if (!/[A-Za-z]/.test(desig)) { markInvalid('u_designation'); failures.push('Designation must include letters, not only numbers.'); }
+      var address = document.getElementById('u_address').value.trim();
+      if (address.length < 3) { markInvalid('u_address'); failures.push('Please enter your address.'); }
+      else if (/[<>{}\\|*]/.test(address)) { markInvalid('u_address'); failures.push('Address contains invalid characters.'); }
+      if (!consent.checked) { markInvalid('u_consent'); failures.push('Please consent to proceed.'); }
+      if (failures.length) { showFormSummary(failures); return; }
+      clearFormSummary();
+      gName=name; gPhone='+91 '+phone; gEmail=email; gCompany=company; gDesig=desig; gAddress=address;
+      clearFormDraft();
+      document.getElementById('step-details').classList.add('hidden');
+      document.getElementById('step-instructions').classList.remove('hidden');
+      currentScreen = 'step-instructions';
+      persistSnapshot();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  function isReasonableEmail(s) { if (!s || s.length > 254) return false; return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s); }
+  function checkIndianMobile(s) {
+    if (!s) return { ok: false, msg: 'Please enter your phone number.' };
+    if (!/^[6-9][0-9]{9}$/.test(s)) return { ok: false, msg: 'Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.' };
+    if (/^(\d)\1{9}$/.test(s)) return { ok: false, msg: 'Please enter a real phone number — this does not look genuine.' };
+    var asc = '0123456789', desc = '9876543210';
+    if (asc.indexOf(s) !== -1 || desc.indexOf(s) !== -1) return { ok: false, msg: 'Please enter a real phone number — this does not look genuine.' };
+    return { ok: true };
+  }
+  function markInvalid(id) { var el = document.getElementById(id); if (el) el.classList.add('input-invalid'); }
+  function showFormSummary(msgs) {
+    var box = document.getElementById('formSummary');
+    if (!box) return;
+    box.innerHTML = '';
+    var h = document.createElement('strong'); h.textContent = 'Please correct the following:';
+    box.appendChild(h);
+    msgs.forEach(function(m) { box.appendChild(document.createElement('br')); box.appendChild(document.createTextNode('• ' + m)); });
+    box.style.display = 'block';
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function clearFormSummary() { var box = document.getElementById('formSummary'); if (box) box.style.display = 'none'; }
+
+  function bindStaticButtons() {
+    document.getElementById('btnBegin').addEventListener('click', startAssessment);
+    document.getElementById('btnCalculate').addEventListener('click', checkAndScore);
+    document.getElementById('finalBtn').addEventListener('click', submitAll);
+  }
+
+  function startAssessment() {
+    document.getElementById('step-instructions').classList.add('hidden');
+    document.getElementById('step-assessment').classList.remove('hidden');
+    currentScreen = 'step-assessment';
+    // init floating
+    currentIndex = 0;
+    renderFloat();
+    mreStartedAt = Date.now(); mreTimeExpired = false;
+    mreStartTimer();
+    persistSnapshot();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---- Floating render ----
+  function renderFloat() {
+    var card = document.getElementById('floatCard');
+    var qNum = document.getElementById('floatQNum');
+    var opts = document.getElementById('floatOptions');
+    var counter = document.getElementById('floatCounter');
+    var prevBtn = document.getElementById('floatPrev');
+    var nextBtn = document.getElementById('floatNext');
+
+    var idx = currentIndex;
+    var total = PAIRS.length;
+    qNum.textContent = '#' + (idx+1);
+    counter.textContent = (idx+1) + ' / ' + total;
+
+    // build options
+    var pair = PAIRS[idx];
+    var val = answers[idx+1] || null;
+    opts.innerHTML =
+      '<label class="mre-opt"><input type="radio" name="floatRadio" value="1" ' + (val===1?'checked':'') + '><span>1. ' + esc(pair[0]) + '</span></label>' +
+      '<label class="mre-opt"><input type="radio" name="floatRadio" value="2" ' + (val===2?'checked':'') + '><span>2. ' + esc(pair[1]) + '</span></label>';
+
+    // attach change
+    var radios = opts.querySelectorAll('input[name="floatRadio"]');
+    radios.forEach(function(r) {
+      r.addEventListener('change', function(e) {
+        var v = parseInt(e.target.value, 10);
+        answers[idx+1] = v;
+        recountAnswered();
+        persistSnapshotDebounced();
+        // update answered class
+        var card = document.getElementById('floatCard');
+        if (v === 1 || v === 2) card.classList.add('answered');
+        else card.classList.remove('answered');
+      });
+    });
+
+    // prev / next
+    prevBtn.disabled = (idx === 0);
+    nextBtn.textContent = (idx === total-1) ? 'Finish ✓' : 'Next →';
+    // if answer exists, mark card
+    if (answers[idx+1] === 1 || answers[idx+1] === 2) card.classList.add('answered');
+    else card.classList.remove('answered');
+
+    recountAnswered();
+  }
+
+  function bindFloatingNav() {
+    document.getElementById('floatPrev').addEventListener('click', function() {
+      if (currentIndex > 0) { currentIndex--; renderFloat(); }
+    });
+    document.getElementById('floatNext').addEventListener('click', function() {
+      if (currentIndex < PAIRS.length - 1) {
+        currentIndex++;
+        renderFloat();
+      } else {
+        // last: check if all answered
+        var all = true;
+        for (var i=1; i<=64; i++) { if (answers[i] !== 1 && answers[i] !== 2) { all=false; break; } }
+        if (!all) {
+          document.getElementById('warnMsg').textContent = '⚠ Please answer the current question and all others before finishing.';
+          document.getElementById('warnMsg').style.display = 'block';
+          return;
+        }
+        document.getElementById('warnMsg').style.display = 'none';
+        // auto calculate
+        checkAndScore();
+      }
+    });
+  }
+
+  // ---- recount (same) ----
+  function recountAnswered() {
+    answered = 0;
+    for (var i=1; i<=64; i++) { if (answers[i] === 1 || answers[i] === 2) answered++; }
+    var ac = document.getElementById('answeredCount');
+    if (ac) ac.textContent = answered;
+    var pct = (answered / 64 * 100).toFixed(0);
+    var pf = document.getElementById('progressFill'); if (pf) pf.style.width = pct + '%';
+    var hb = document.getElementById('hdrBar'); if (hb) hb.style.width = pct + '%';
+  }
+
+  // ---- getAnswers from state ----
+  function getAnswers() {
+    var out = {};
+    for (var i=1; i<=64; i++) out[i] = (answers[i] === 1 || answers[i] === 2) ? answers[i] : null;
+    return out;
+  }
+
+  // ---- checkAndScore (unchanged) ----
+  function checkAndScore() {
+    var ans = getAnswers();
+    var missing = 0;
+    for (var i=1; i<=64; i++) if (ans[i] === null) missing++;
+    if (missing > 0) {
+      document.getElementById('warnMsg').textContent = '⚠ Please answer all 64 pairs before continuing.';
+      document.getElementById('warnMsg').style.display = 'block';
+      return;
+    }
+    document.getElementById('warnMsg').style.display = 'none';
+    var scoreData = calculateScore(ans);
+    if (mreTimerIv) { clearInterval(mreTimerIv); mreTimerIv = null; }
+    renderResults(scoreData);
+    document.getElementById('step-assessment').classList.add('hidden');
+    document.getElementById('step-results').classList.remove('hidden');
+    currentScreen = 'step-results';
+    persistSnapshot();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---- same scoring ----
+  function calculateScore(ans) {
+    var styles = [
+      { name: 'DESERTER',      cf:  1 },
+      { name: 'MISSIONARY',    cf:  2 },
+      { name: 'AUTOCRAT',      cf:  1 },
+      { name: 'COMPROMISER',   cf:  0 },
+      { name: 'BEAUROCRAT',    cf:  3 },
+      { name: 'DEVELOPER',     cf: -1 },
+      { name: 'BEN. AUTOCRAT', cf:  0 },
+      { name: 'EXECUTIVE',     cf: -4 }
+    ];
+    var total1s = 0, total2s = 0;
+    for (var i=1; i<=64; i++) { if (ans[i] === 1) total1s++; else total2s++; }
+    var rowData = [], colTwos = [0,0,0,0,0,0,0,0], finalScores = [], maxScore = -999;
+    for (var r=0; r<8; r++) {
+      var ones = 0, cells = [];
+      for (var c=0; c<8; c++) {
+        var n = r*8 + c + 1;
+        var v = ans[n];
+        cells.push(v);
+        if (v === 1) ones++;
+        if (v === 2) colTwos[c]++;
+      }
+      var final = ones + styles[r].cf;
+      if (final > maxScore) maxScore = final;
+      rowData.push({ ones: ones, cells: cells });
+      finalScores.push({ raw: ones, final: final, style: styles[r].name });
+    }
+    var gridHTML = '<thead><tr>';
+    for (var c=0; c<8; c++) gridHTML += '<th></th>';
+    gridHTML += '<th class="ones-hdr">1\'s</th></tr></thead><tbody>';
+    for (var r=0; r<8; r++) {
+      gridHTML += '<tr>';
+      for (var c=0; c<8; c++) {
+        var n = r*8 + c + 1;
+        var v = rowData[r].cells[c];
+        var qLabel = String(n).padStart(2, '0');
+        gridHTML += '<td class="v' + v + '"><span class="q-num">' + qLabel + '</span><span class="q-ans">' + v + '</span></td>';
+      }
+      gridHTML += '<td class="ones-cell"><span class="q-num">1\'s</span><span class="q-ans">' + rowData[r].ones + '</span></td></tr>';
+    }
+    gridHTML += '<tr class="twos-row">';
+    for (var c=0; c<8; c++) gridHTML += '<td><span class="q-num">2\'s</span><span class="q-ans">' + colTwos[c] + '</span></td>';
+    gridHTML += '<td class="ones-cell" style="background:#fef2f2;border-left:3px solid #b91c1c;vertical-align:middle;padding:4px 2px;">'
+      + '<span style="display:block;font-size:10px;font-weight:800;color:#fff;background:#b91c1c;border-radius:4px;padding:2px 4px;margin-bottom:3px;">1\'s: ' + total1s + '</span>'
+      + '<span style="display:block;font-size:10px;font-weight:800;color:#fff;background:#1a1a1a;border-radius:4px;padding:2px 4px;">2\'s: ' + total2s + '</span>'
+      + '</td>';
+    gridHTML += '</tr></tbody>';
+    var pdfGridHTML = gridHTML;
+    var cfHTML = '<thead><tr><th>#</th><th>Style</th><th>Correction Factor</th></tr></thead><tbody>';
+    styles.forEach(function(s, i) {
+      var cf = s.cf >= 0 ? '+' + s.cf : String(s.cf);
+      cfHTML += '<tr><td>' + (i+1) + '</td><td>' + s.name + '</td><td>' + cf + '</td></tr>';
+    });
+    cfHTML += '</tbody>';
+    return { total1s: total1s, total2s: total2s, finalScores: finalScores, maxScore: maxScore, scoreGridHTML: gridHTML, scoreGridPDFHTML: pdfGridHTML, cfTableHTML: cfHTML };
+  }
+
+  function renderResults(data) {
+    document.getElementById('total1s').textContent = data.total1s;
+    document.getElementById('total2s').textContent = data.total2s;
+    document.getElementById('scoreGrid').innerHTML = data.scoreGridHTML;
+    document.getElementById('cfTableBody').innerHTML = data.cfTableHTML;
+    lastScoreData = data;
+  }
+
+  // ---- learning gating ----
+  function bindLearningInputs() {
+    var ids = ['lp4','lp5','lp6','kd4','kd5','kd6','sd4','sd5','sd6'];
+    ids.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', function() { checkLearning(); persistSnapshotDebounced(); });
+      el.addEventListener('blur', function() {
+        var v = el.value.replace(/^\s+/, '').replace(/\s+$/, '');
+        if (v !== el.value) { el.value = v; checkLearning(); persistSnapshotDebounced(); }
+      });
+    });
+    checkLearning();
+  }
+  function checkLearning() {
+    var ids = ['lp4','lp5','lp6','kd4','kd5','kd6','sd4','sd5','sd6'];
+    var allFilled = ids.every(function(id) { var el = document.getElementById(id); return el && el.value.trim() !== ''; });
+    var btn = document.getElementById('finalBtn');
+    if (btn) btn.disabled = !allFilled;
+  }
+
+  // ---- submitAll (unchanged) ----
+  function submitAll() {
+    var btn = document.getElementById('finalBtn');
+    if (!btn || btn.disabled) return;
+    btn.disabled = true; btn.textContent = 'Generating PDF…';
+    clearSubmitStatus();
+    var overlay = document.getElementById('pdf-overlay');
+    if (overlay) overlay.classList.add('active');
+    ensureLibsLoaded().then(function() {
+      return buildAndSend();
+    }).then(function() {
+      if (overlay) overlay.classList.remove('active');
+    }).catch(function(err) {
+      if (overlay) overlay.classList.remove('active');
+      btn.textContent = 'Submit'; btn.disabled = false;
+      showSubmitStatus('PDF Error: ' + (err.message || 'unknown') + '. Your answers are safe — please try Submit again.', 'error');
+    });
+  }
+
+  function ensureLibsLoaded() {
+    var ready = function() { return window.jspdf && window.jspdf.jsPDF && typeof window.html2canvas === 'function'; };
+    if (ready()) return Promise.resolve();
+    return new Promise(function(resolve, reject) {
+      var start = Date.now();
+      var iv = setInterval(function() {
+        if (ready()) { clearInterval(iv); resolve(); }
+        else if (Date.now() - start > 5000) { clearInterval(iv); reject(new Error('PDF libraries failed to load. Check your connection.')); }
+      }, 100);
+    });
+  }
+
+  function buildAndSend() {
+    var btn = document.getElementById('finalBtn');
+    var lp = ['lp4','lp5','lp6'].map(function(id) { return document.getElementById(id) ? document.getElementById(id).value : ''; });
+    var kd = ['kd4','kd5','kd6'].map(function(id) { return document.getElementById(id) ? document.getElementById(id).value : ''; });
+    var sd = ['sd4','sd5','sd6'].map(function(id) { return document.getElementById(id) ? document.getElementById(id).value : ''; });
+    var scoreData = lastScoreData;
+    var scoreGridHTML = scoreData.scoreGridPDFHTML;
+    var total1s = scoreData.total1s, total2s = scoreData.total2s;
+    var dateStr = new Date().toLocaleString('en-IN', { day:'2-digit', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit', hour12:true });
+    var pdfHTML = '<!DOCTYPE html><html><head><meta charset="UTF-8"><style>'
++ '* { box-sizing: border-box; margin: 0; padding: 0; }'
++ 'body { font-family: Inter, Arial, Helvetica, sans-serif; font-size: 13px; color: #1a1a1a; background: #ffffff; width: 860px; padding: 40px 48px; }'
++ '.pdf-hdr { border-bottom: 3px solid #1a1a1a; padding-bottom: 18px; margin-bottom: 24px; }'
++ '.pdf-hdr h1 { font-size: 20px; font-weight: 900; color: #1a1a1a; margin-bottom: 14px; text-align: center; }'
++ '.pdf-chips { display: flex; flex-wrap: wrap; gap: 10px; }'
++ '.pdf-chip { background: #f8f9fa; border: 1px solid #ced4da; border-radius: 6px; padding: 7px 14px; font-size: 12px; min-width: 180px; }'
++ '.pdf-chip strong { display: block; font-size: 10px; color: #1a1a1a; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2px; }'
++ '.pdf-chip span { color: #1a1a1a; font-weight: 600; }'
++ '.section-title { font-size: 14px; font-weight: 800; color: #1a1a1a; border-bottom: 2px solid #1a1a1a; padding-bottom: 6px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }'
++ '.section-title small { font-size: 10px; font-weight: 500; color: #6c757d; letter-spacing: 1px; text-transform: uppercase; }'
++ '.score-grid { border-collapse: collapse; width: 100%; font-size: 11px; margin-bottom: 20px; }'
++ '.score-grid th { background: #1a1a1a; color: #fff; padding: 6px 4px; font-weight: 700; text-align: center; border: 1px solid #1a1a1a; font-size: 10px; }'
++ '.score-grid th.ones-hdr { background: #b91c1c; }'
++ '.score-grid td { padding: 0; text-align: center; border: 1px solid #ced4da; vertical-align: top; min-width: 40px; }'
++ '.score-grid tr:nth-child(even) td { background: #f8f9fa; }'
++ '.score-grid td .q-num { font-size: 8px; font-weight: 600; color: #6c757d; background: #e9ecef; padding: 2px 0; display: block; border-bottom: 1px solid #ced4da; }'
++ '.score-grid td .q-ans { font-size: 15px; font-weight: 800; padding: 5px 0; display: block; }'
++ '.score-grid td.v1 .q-ans { color: #b91c1c; }'
++ '.score-grid td.v2 .q-ans { color: #1a1a1a; }'
++ '.score-grid td.ones-cell { background: #fef2f2; border-left: 2px solid #b91c1c; }'
++ '.score-grid td.ones-cell .q-ans { color: #b91c1c; font-size: 17px; }'
++ '.score-grid tr.twos-row td { background: #f8f9fa; }'
++ '.score-grid tr.twos-row td .q-num { background: #e9ecef; color: #495057; }'
++ '.score-grid tr.twos-row td .q-ans { color: #1a1a1a; }'
++ '.totals-row { display: flex; gap: 16px; margin-bottom: 24px; }'
++ '.total-box { flex: 1; padding: 14px 20px; text-align: center; border: 2px solid #1a1a1a; border-radius: 8px; }'
++ '.total-box-label { font-size: 10px; font-weight: 700; color: #6c757d; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }'
++ '.total-box-val { font-size: 40px; font-weight: 900; line-height: 1; }'
++ '.total-box.ones .total-box-val { color: #b91c1c; }'
++ '.total-box.twos .total-box-val { color: #1a1a1a; }'
++ '.cf-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }'
++ '.cf-table th { background: #1a1a1a; color: #fff; padding: 9px 14px; font-size: 12px; font-weight: 700; text-align: center; border: 1px solid #1a1a1a; }'
++ '.cf-table td { padding: 9px 14px; border: 1px solid #ced4da; font-size: 13px; text-align: center; }'
++ '.cf-table tr:nth-child(odd) td { background: #f8f9fa; }'
++ '.cf-table td:nth-child(2) { text-align: left; font-weight: 600; }'
++ '.learning-title { font-size: 16px; font-weight: 800; color: #1a1a1a; text-align: center; margin: 28px 0 16px; padding: 10px 0; border-top: 2px solid #1a1a1a; border-bottom: 2px solid #1a1a1a; }'
++ '.step-label { font-size: 13px; font-weight: 700; color: #1a1a1a; border-left: 4px solid #1a1a1a; padding-left: 10px; margin: 18px 0 6px; display: block; }'
++ '.ml-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }'
++ '.ml-table th { background: #1a1a1a; color: #fff; padding: 9px 14px; text-align: left; font-size: 12px; font-weight: 700; border: 1px solid #1a1a1a; }'
++ '.ml-table td { border: 1px solid #ced4da; padding: 11px 14px; font-size: 13px; vertical-align: top; line-height: 1.6; color: #1a1a1a; }'
++ '.ml-table td.sn { width: 36px; text-align: center; font-weight: 800; font-size: 14px; color: #1a1a1a; background: #f8f9fa; border-right: 1px solid #ced4da; }'
++ '.footer { text-align: center; font-size: 10px; color: #6c757d; margin-top: 28px; padding-top: 10px; border-top: 1px solid #ced4da; }'
++ '</style></head><body>'
++ '<div class="pdf-hdr"><h1>Managerial Response Exercise — Results</h1><div class="pdf-chips">'
++ '<div class="pdf-chip"><strong>Name</strong><span>' + esc(gName) + '</span></div>'
++ '<div class="pdf-chip"><strong>Email</strong><span>' + esc(gEmail) + '</span></div>'
++ '<div class="pdf-chip"><strong>Phone</strong><span>' + esc(gPhone) + '</span></div>'
++ '<div class="pdf-chip"><strong>Company</strong><span>' + esc(gCompany) + '</span></div>'
++ '<div class="pdf-chip"><strong>Designation</strong><span>' + esc(gDesig) + '</span></div>'
++ '<div class="pdf-chip"><strong>Address</strong><span>' + esc(gAddress) + '</span></div>'
++ '</div></div>'
++ '<div class="section-title">Individual Response Sheet <small>Your Choices — 1 or 2</small></div>'
++ '<table class="score-grid">' + scoreGridHTML + '</table>'
++ '<div class="totals-row">'
++ '<div class="total-box ones"><div class="total-box-label">Total 1\'s</div><div class="total-box-val">' + esc(total1s) + '</div></div>'
++ '<div class="total-box twos"><div class="total-box-label">Total 2\'s</div><div class="total-box-val">' + esc(total2s) + '</div></div>'
++ '</div>'
++ '<div class="section-title">MRE Correction Factor <small>Reference Table</small></div>'
++ '<table class="cf-table"><thead><tr><th style="width:50px;">#</th><th>Style</th><th style="width:140px;">Correction Factor</th></tr></thead><tbody>'
++ '<tr><td>1</td><td>DESERTER</td><td>+1</td></tr>'
++ '<tr><td>2</td><td>MISSIONARY</td><td>+2</td></tr>'
++ '<tr><td>3</td><td>AUTOCRAT</td><td>+1</td></tr>'
++ '<tr><td>4</td><td>COMPROMISER</td><td>+0</td></tr>'
++ '<tr><td>5</td><td>BEAUROCRAT</td><td>+3</td></tr>'
++ '<tr><td>6</td><td>DEVELOPER</td><td>-1</td></tr>'
++ '<tr><td>7</td><td>BEN. AUTOCRAT</td><td>0</td></tr>'
++ '<tr><td>8</td><td>EXECUTIVE</td><td>-4</td></tr>'
++ '</tbody></table>'
++ '<div class="learning-title">My Learning from the Module</div>'
++ '<span class="step-label">Step One: Most Significant Learning Points</span>'
++ '<table class="ml-table"><tr><th colspan="2">Most Significant "Learning Points"</th></tr>'
++ '<tr><td class="sn">1.</td><td>' + esc(lp[0]) + '</td></tr>'
++ '<tr><td class="sn">2.</td><td>' + esc(lp[1]) + '</td></tr>'
++ '<tr><td class="sn">3.</td><td>' + esc(lp[2]) + '</td></tr></table>'
++ '<span class="step-label">Step Two: Keep Doing</span>'
++ '<table class="ml-table"><tr><th colspan="2">Most Significant "Keep Doing" Responses</th></tr>'
++ '<tr><td class="sn">1.</td><td>' + esc(kd[0]) + '</td></tr>'
++ '<tr><td class="sn">2.</td><td>' + esc(kd[1]) + '</td></tr>'
++ '<tr><td class="sn">3.</td><td>' + esc(kd[2]) + '</td></tr></table>'
++ '<span class="step-label">Step Three: Stop Doing</span>'
++ '<table class="ml-table"><tr><th colspan="2">Most Significant "Stop Doing" Responses</th></tr>'
++ '<tr><td class="sn">1.</td><td>' + esc(sd[0]) + '</td></tr>'
++ '<tr><td class="sn">2.</td><td>' + esc(sd[1]) + '</td></tr>'
++ '<tr><td class="sn">3.</td><td>' + esc(sd[2]) + '</td></tr></table>'
++ '<div class="footer">Generated on ' + esc(dateStr) + '</div>'
++ '</body></html>';
+    return new Promise(function(resolve, reject) {
+      var iframe = document.createElement('iframe');
+      iframe.style.cssText = 'position:fixed;top:-99999px;left:-99999px;width:860px;height:1200px;border:none;visibility:hidden;';
+      document.body.appendChild(iframe);
+      iframe.onload = function() {
+        (function() {
+          try {
+            var iDoc = iframe.contentDocument || iframe.contentWindow.document;
+            setTimeout(function() {
+              var h = Math.max(iDoc.body.scrollHeight, iDoc.documentElement.scrollHeight, 1200);
+              iframe.style.height = h + 'px';
+              setTimeout(function() {
+                html2canvas(iDoc.body, {
+                  scale: 2, useCORS: true, allowTaint: true, logging: false,
+                  backgroundColor: '#ffffff', width: 860, height: h, windowWidth: 860, scrollX: 0, scrollY: 0,
+                }).then(function(canvas) {
+                  document.body.removeChild(iframe);
+                  finishPdf(canvas, lp, kd, sd, scoreData).then(resolve, reject);
+                }).catch(function(e) { if (iframe.parentNode) document.body.removeChild(iframe); reject(e); });
+              }, 200);
+            }, 700);
+          } catch (e) { if (iframe.parentNode) document.body.removeChild(iframe); reject(e); }
+        })();
+      };
+      iframe.onerror = function(e) { if (iframe.parentNode) document.body.removeChild(iframe); reject(e); };
+      var iDoc = iframe.contentDocument || iframe.contentWindow.document;
+      iDoc.open(); iDoc.write(pdfHTML); iDoc.close();
+    });
+  }
+
+  function finishPdf(canvas, lp, kd, sd, scoreData) {
+    var jsPDFCtor = window.jspdf.jsPDF;
+    var doc = new jsPDFCtor({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    var pageW = doc.internal.pageSize.getWidth();
+    var pageH = doc.internal.pageSize.getHeight();
+    var pxPerMM = canvas.width / pageW;
+    var remaining = pageW * (canvas.height / canvas.width);
+    var yOffset = 0;
+    while (remaining > 0.5) {
+      var sliceH = Math.min(pageH, remaining);
+      var sy = Math.round(yOffset * pxPerMM);
+      var sh = Math.round(sliceH * pxPerMM);
+      var sc = document.createElement('canvas');
+      sc.width = canvas.width; sc.height = Math.max(sh, 1);
+      sc.getContext('2d').drawImage(canvas, 0, sy, canvas.width, sh, 0, 0, canvas.width, sh);
+      doc.addImage(sc.toDataURL('image/jpeg', 0.97), 'JPEG', 0, 0, pageW, sliceH);
+      remaining -= sliceH; yOffset += sliceH;
+      if (remaining > 0.5) doc.addPage();
+    }
+    var pdfBlob = doc.output('blob');
+    var safeName = gName.replace(/\s+/g, '-').replace(/[^A-Za-z0-9_\-]/g, '_');
+    var fname = 'MRE-Results-' + (safeName || 'participant') + '-' + Date.now() + '.pdf';
+    var dlUrl = URL.createObjectURL(pdfBlob);
+    var a = document.createElement('a');
+    a.href = dlUrl; a.download = fname; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function() { URL.revokeObjectURL(dlUrl); document.body.removeChild(a); }, 2000);
+    lastBuiltBlob = pdfBlob; lastBuiltName = fname;
+    lastBuiltMeta = {
+      name: gName, phone: gPhone, email: gEmail, company: gCompany,
+      designation: gDesig, address: gAddress,
+      total1s: scoreData.total1s, total2s: scoreData.total2s,
+      learning: { lp: lp, kd: kd, sd: sd },
+      submitted_at: new Date().toISOString()
+    };
+    var btn = document.getElementById('finalBtn');
+    showSubmitStatus('✓ Your report has been downloaded successfully!', 'success', { takeAgain: true });
+    suppressPersist = true;
+    clearStoredSession();
+    if (btn) { btn.textContent = '✓ Submitted'; btn.style.background = '#1a1a1a'; }
+  }
+
+  function showSubmitStatus(msg, kind, opts) {
+    opts = opts || {};
+    var el = document.getElementById('submitStatus');
+    if (!el) return;
+    el.className = 'submit-status' + (kind === 'success' ? ' success' : '');
+    el.innerHTML = '';
+    String(msg).split('\n').forEach(function(line, i) {
+      if (i > 0) el.appendChild(document.createElement('br'));
+      el.appendChild(document.createTextNode(line));
+    });
+    if (opts.takeAgain) {
+      var ta = document.createElement('button');
+      ta.type = 'button'; ta.className = 'btn-inline secondary'; ta.textContent = 'Take exercise again';
+      ta.addEventListener('click', takeAgain);
+      el.appendChild(document.createElement('br'));
+      el.appendChild(ta);
+    }
+    el.style.display = 'block';
+  }
+  function clearSubmitStatus() { var el = document.getElementById('submitStatus'); if (el) { el.style.display = 'none'; el.innerHTML = ''; } }
+  function takeAgain() { suppressPersist = true; if (persistDebounceIv) clearTimeout(persistDebounceIv); try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} try { localStorage.removeItem(FORM_DRAFT_KEY); } catch (e) {} window.location.href = window.location.pathname; }
+
+  // ---- persistence (same) ----
+  function persistSnapshotDebounced() { if (persistDebounceIv) clearTimeout(persistDebounceIv); persistDebounceIv = setTimeout(persistSnapshot, SAVE_DEBOUNCE_MS); }
+  function persistSnapshot() {
+    if (suppressPersist) return;
+    if (currentScreen === 'step-details') return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        v: 1, currentScreen: currentScreen, answers: answers,
+        user: { gName:gName, gPhone:gPhone, gEmail:gEmail, gCompany:gCompany, gDesig:gDesig, gAddress:gAddress },
+        learning: collectLearning(),
+        startedAt: mreStartedAt,
+        savedAt: Date.now()
+      }));
+    } catch (e) {}
+  }
+  function collectLearning() { var out={}; ['lp4','lp5','lp6','kd4','kd5','kd6','sd4','sd5','sd6'].forEach(function(id) { var el=document.getElementById(id); out[id]=el?el.value:''; }); return out; }
+  function clearStoredSession() { if (persistDebounceIv) clearTimeout(persistDebounceIv); try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} }
+
+  function saveFormDraft() { if (suppressPersist) return; try { localStorage.setItem(FORM_DRAFT_KEY, JSON.stringify({ v:1, u_name:gv('u_name'), u_phone:gv('u_phone'), u_email:gv('u_email'), u_company:gv('u_company'), u_designation:gv('u_designation'), u_address:gv('u_address'), savedAt:Date.now() })); } catch(e) {} }
+  function gv(id) { var el=document.getElementById(id); return el?el.value:''; }
+  function restoreFormDraft() { try { var raw=localStorage.getItem(FORM_DRAFT_KEY); if (!raw) return; var d=JSON.parse(raw); if (!d||d.v!==1) return; if (Date.now()-(d.savedAt||0)>2*60*60*1000) { localStorage.removeItem(FORM_DRAFT_KEY); return; } ['u_name','u_phone','u_email','u_company','u_designation','u_address'].forEach(function(id) { var el=document.getElementById(id); if (el&&typeof d[id]==='string'&&d[id]!=='') el.value=d[id]; }); } catch(e) {} }
+  function clearFormDraft() { try { localStorage.removeItem(FORM_DRAFT_KEY); } catch(e) {} }
+
+  function getNavigationType() { try { var entries=performance.getEntriesByType('navigation'); if (entries&&entries.length) return entries[0].type; } catch(e) {} try { var t=(performance.navigation||{}).type; if (t===1) return 'reload'; if (t===2) return 'back_forward'; } catch(e) {} return 'navigate'; }
+  function loadStoredSnapshot() { try { var raw=localStorage.getItem(STORAGE_KEY); if (!raw) return null; var snap=JSON.parse(raw); if (!snap||snap.v!==1) return null; var nav=getNavigationType(); if (nav!=='reload'&&nav!=='back_forward') { localStorage.removeItem(STORAGE_KEY); return null; } if (Date.now()-(snap.savedAt||0)>60*60*1000) { localStorage.removeItem(STORAGE_KEY); return null; } if (!snap.user||!snap.user.gName) { localStorage.removeItem(STORAGE_KEY); return null; } if (snap.currentScreen==='step-details') { localStorage.removeItem(STORAGE_KEY); return null; } return snap; } catch(e) { try { localStorage.removeItem(STORAGE_KEY); } catch(e2) {} return null; } }
+  function bindResume() {
+    var snap = loadStoredSnapshot();
+    if (!snap) return;
+    var card = document.getElementById('resumeCard');
+    if (!card) return;
+    card.style.display = 'block';
+    document.getElementById('resumeBtn').addEventListener('click', function() { restoreFromSnapshot(snap); card.style.display='none'; });
+    document.getElementById('discardBtn').addEventListener('click', function() { clearStoredSession(); card.style.display='none'; });
+  }
+  function restoreFromSnapshot(snap) {
+    var u = snap.user || {};
+    gName=u.gName||''; gPhone=u.gPhone||''; gEmail=u.gEmail||''; gCompany=u.gCompany||''; gDesig=u.gDesig||''; gAddress=u.gAddress||'';
+    answers = (snap.answers && typeof snap.answers === 'object') ? snap.answers : {};
+    document.getElementById('step-details').classList.add('hidden');
+    if (snap.learning) { Object.keys(snap.learning).forEach(function(id) { var el=document.getElementById(id); if (el&&snap.learning[id]) el.value=snap.learning[id]; }); }
+    if (snap.currentScreen === 'step-instructions') {
+      document.getElementById('step-instructions').classList.remove('hidden');
+      currentScreen = 'step-instructions';
+    } else if (snap.currentScreen === 'step-assessment') {
+      document.getElementById('step-assessment').classList.remove('hidden');
+      currentScreen = 'step-assessment';
+      // re-init floating
+      currentIndex = 0;
+      renderFloat();
+      mreStartedAt = (typeof snap.startedAt === 'number') ? snap.startedAt : Date.now();
+      mreTimeExpired = false;
+      if (Math.floor((Date.now() - mreStartedAt) / 1000) >= MRE_LIMIT_SECS) { mreHandleTimeUp(); }
+      else { mreStartTimer(); }
+    } else if (snap.currentScreen === 'step-results') {
+      var ansObj = {};
+      for (var i=1; i<=64; i++) ansObj[i] = (answers[i] === 1 || answers[i] === 2) ? answers[i] : null;
+      var complete = true;
+      for (var k=1; k<=64; k++) if (ansObj[k] === null) { complete = false; break; }
+      if (complete) {
+        var data = calculateScore(ansObj);
+        renderResults(data);
+        document.getElementById('step-results').classList.remove('hidden');
+        currentScreen = 'step-results';
+        checkLearning();
+      } else {
+        document.getElementById('step-assessment').classList.remove('hidden');
+        currentScreen = 'step-assessment';
+        currentIndex = 0;
+        renderFloat();
+      }
+    } else {
+      document.getElementById('step-instructions').classList.remove('hidden');
+      currentScreen = 'step-instructions';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ---- timer ----
+  function mreFmt(t){ var m=Math.floor(t/60), s=t%60; return (m<10?'0'+m:m)+':'+(s<10?'0'+s:s); }
+  function mreEnsureTimerEl() { return document.getElementById('mreTimer'); }
+  function mreStartTimer() {
+    if (mreTimerIv) clearInterval(mreTimerIv);
+    if (!mreStartedAt) mreStartedAt = Date.now();
+    var paint = function() {
+      var elapsed = Math.max(0, Math.floor((Date.now() - mreStartedAt) / 1000));
+      var el = mreEnsureTimerEl();
+      if (elapsed >= MRE_LIMIT_SECS) { if (el) el.textContent = mreFmt(MRE_LIMIT_SECS); mreHandleTimeUp(); return; }
+      if (el) { el.textContent = mreFmt(elapsed); }
+    };
+    paint();
+    mreTimerIv = setInterval(paint, 1000);
+  }
+  function mreHandleTimeUp() {
+    if (mreTimeExpired) return;
+    mreTimeExpired = true;
+    if (mreTimerIv) { clearInterval(mreTimerIv); mreTimerIv = null; }
+    suppressPersist = true;
+    clearStoredSession();
+    var host = document.getElementById('step-assessment');
+    if (host) {
+      host.innerHTML =
+        '<div class="timeout-box">'
+        + '<div class="icon">⏱</div>'
+        + '<h2>Time\'s up</h2>'
+        + '<p>The 30-minute time limit for this assessment has been reached, so it has been closed.</p>'
+        + '<p style="margin-top:6px;font-size:0.9rem;">Your responses were not scored. Tap "Start over" below to take the assessment again.</p>'
+        + '<button type="button" id="timeUpRestartBtn" class="btn-restart">Start over</button>'
+        + '</div>';
+      var _rb = document.getElementById('timeUpRestartBtn');
+      if (_rb) _rb.addEventListener('click', function(){ location.reload(); });
+      host.classList.remove('hidden');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+})();
+</script>
+</body>
+</html>

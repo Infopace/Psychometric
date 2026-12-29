@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Exercise on Decision Making</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<style>
+  /* ===== BLACK & WHITE THEME ===== */
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --border: #d0d4d8;
+    --text: #111111;
+    --muted: #6b7280;
+    --light: #eef0f2;
+    --hover: #e5e7eb;
+    --accent: #111111;
+    --accent-light: #333333;
+    --success: #15803d;
+    --error: #dc2626;
+  }
+  body {
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    min-height: 100vh;
+    padding: 20px;
+  }
+  /* ===== HEADER ===== */
+  .page-header {
+    background: #111111;
+    padding: 28px 40px 24px;
+    text-align: center;
+    position: relative;
+    max-width: 820px;
+    margin: 0 auto;
+    border-radius: 8px 8px 0 0;
+  }
+  .page-header h1 {
+    font-size: 28px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+  .page-header h1 span { color: #cccccc; }
+  .header-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    font-weight: 400;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #aaa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.1);
+    height: 3px;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  .progress-bar {
+    height: 3px;
+    background: #ffffff;
+    width: 0%;
+    transition: width 0.4s;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 0 0 8px 8px;
+    border: 1px solid #d0d4d8;
+    border-top: none;
+    padding: 28px 32px 32px;
+  }
+
+  /* ===== USER FORM ===== */
+  .user-form-box { background: #fff; }
+  .user-form-hdr {
+    background: #f5f6f8;
+    padding: 18px 24px;
+    border-bottom: 2px solid #111;
+    margin: -28px -32px 24px -32px;
+    border-radius: 0 0 0 0;
+  }
+  .user-form-hdr h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #111;
+    margin: 0 0 2px;
+  }
+  .user-form-hdr p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .ufg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .ufg-full { grid-column: span 2; }
+  .fg { display: flex; flex-direction: column; }
+  .fg label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .fg input {
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    background: #fff;
+    color: var(--text);
+    transition: border-color 0.15s;
+  }
+  .fg input:focus {
+    outline: none;
+    border-color: #111;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+  }
+  .phone-wrap {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    overflow: hidden;
+    height: 44px;
+    transition: border-color 0.15s;
+  }
+  .phone-wrap:focus-within {
+    border-color: #111;
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+  }
+  .phone-pfx {
+    padding: 0 12px;
+    background: var(--light);
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 14px;
+    border-right: 1.5px solid var(--border);
+    height: 100%;
+    display: flex;
+    align-items: center;
+  }
+  .phone-wrap input {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 12px;
+    height: 100%;
+    font-size: 14px;
+    outline: none;
+    background: transparent;
+  }
+  .form-err {
+    color: var(--error);
+    font-size: 12px;
+    margin-top: 4px;
+    display: none;
+    font-weight: 600;
+  }
+  .consent-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    grid-column: span 2;
+    padding-top: 4px;
+  }
+  .consent-row input[type=checkbox] {
+    width: 18px;
+    height: 18px;
+    accent-color: #111;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .consent-row label {
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    font-weight: 400;
+  }
+  .consent-row a {
+    color: #111;
+    text-decoration: underline;
+  }
+  .form-sbtn {
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 14px 40px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.2s;
+    width: 100%;
+    letter-spacing: 0.5px;
+  }
+  .form-sbtn:hover { background: #222; }
+  .form-sbtn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .form-summary {
+    display: none;
+    margin: 0 0 16px 0;
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: rgba(220,38,38,0.08);
+    border: 1.5px solid var(--error);
+    color: var(--error);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .form-summary strong { display: block; margin-bottom: 4px; }
+  .input-invalid { border-color: var(--error) !important; box-shadow: 0 0 0 3px rgba(220,38,38,0.12) !important; }
+  .phone-wrap.input-invalid { border-color: var(--error) !important; }
+
+  /* ===== RESUME CARD ===== */
+  .resume-card {
+    margin: 0 0 18px;
+    padding: 16px 20px;
+    border-radius: 6px;
+    background: #f5f6f8;
+    border-left: 4px solid #111;
+    display: none;
+  }
+  .resume-card strong { display: block; margin-bottom: 4px; font-size: 15px; color: #111; }
+  .resume-card p { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+  .resume-card .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .resume-card button {
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    border: 1px solid #111;
+    background: #111;
+    color: #fff;
+  }
+  .resume-card button.secondary { background: transparent; color: #111; }
+  .resume-card button:hover { opacity: 0.8; }
+
+  /* ===== INTRO SECTION ===== */
+  .intro-section {
+    background: #fff;
+    padding: 24px 28px;
+    margin: 0;
+    animation: fadeUp 0.4s ease both;
+    display: none;
+  }
+  .intro-section h2 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 14px;
+    border-bottom: 3px solid #111;
+    padding-bottom: 8px;
+    display: inline-block;
+  }
+  .intro-section p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 12px;
+  }
+  .start-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 12px 36px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    margin-top: 16px;
+    transition: background 0.2s;
+  }
+  .start-btn:hover { background: #222; }
+
+  /* ===== TRACKER ===== */
+  .tracker {
+    background: #f5f6f8;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    display: none;
+  }
+  .tracker h4 {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+  }
+  .path-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .path-chip {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 3px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .path-chip.cur { background: #111; color: #fff; border-color: #111; }
+
+  /* ===== PAGE CARDS ===== */
+  .page-section { display: none; animation: fadeUp 0.3s ease both; }
+  .page-section.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-card {
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 16px 0;
+  }
+  .page-card-header {
+    background: #f5f6f8;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #111;
+  }
+  .page-card.warn .page-card-header { background: #fef2f2; border-bottom-color: var(--error); }
+  .page-card.good .page-card-header { background: #f0fdf4; border-bottom-color: var(--success); }
+  .page-card.qst .page-card-header { background: #f5f3ff; border-bottom-color: #6b21a8; }
+
+  .page-num {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+  .page-badge {
+    background: #111;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 12px;
+    border-radius: 12px;
+    letter-spacing: 0.5px;
+  }
+  .page-body { padding: 24px 28px; }
+  .page-body p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 12px;
+  }
+  .page-body p.prompt {
+    font-weight: 700;
+    color: #111;
+    font-size: 14px;
+    margin: 16px 0 6px;
+  }
+  .page-body p.note {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    background: #f5f6f8;
+    border-left: 3px solid #111;
+    padding: 10px 14px;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 16px;
+  }
+  .sit-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #111;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #111;
+    display: inline-block;
+  }
+
+  /* ===== WARN BOX ===== */
+  .warnbox {
+    background: #fef2f2;
+    border: 2px solid #fca5a5;
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .warnbox h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--error);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  /* ===== CHOICES ===== */
+  .choices-list {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .choice-item {
+    background: #fafafa;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: all 0.15s;
+  }
+  .choice-item:hover { border-color: #111; }
+  .choice-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 18px;
+  }
+  .choice-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .choice-text {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+    flex: 1;
+  }
+  .choice-reason {
+    padding: 0 18px 4px 58px;
+  }
+  .choice-reason label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .choice-reason textarea {
+    width: 100%;
+    height: 56px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 12px;
+    resize: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    background: #fff;
+    transition: border-color 0.15s;
+  }
+  .choice-reason textarea:focus { border-color: #111; }
+  .choice-goto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 18px 12px 58px;
+  }
+  .goto-lbl {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .goto-btn {
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 8px 22px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.15s;
+  }
+  .goto-btn:hover:not(:disabled) { background: #222; }
+  .goto-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: #999;
+  }
+
+  /* ===== YN BUTTONS ===== */
+  .yn-wrap { display: flex; gap: 14px; margin: 20px 0; }
+  .yn-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.15s;
+    background: #fff;
+  }
+  .yn-btn.yes:hover { background: #f0fdf4; border-color: var(--success); color: var(--success); }
+  .yn-btn.no:hover { background: #fef2f2; border-color: var(--error); color: var(--error); }
+
+  /* ===== GOOD MSG ===== */
+  .good-msg {
+    background: #f0fdf4;
+    border: 2px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 18px 22px;
+    margin: 16px 0;
+  }
+  .good-msg h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--success);
+    margin-bottom: 8px;
+  }
+  .good-msg p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #166534;
+  }
+
+  /* ===== NAV BAR ===== */
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+  }
+  .back-link {
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: none;
+    font-family: 'Inter', sans-serif;
+    transition: color 0.15s;
+  }
+  .back-link:hover { color: #111; }
+
+  /* ===== WRITE AREA ===== */
+  .write-area {
+    background: #fafafa;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .write-area label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .write-area input[type=text], .write-area textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    background: #fff;
+    transition: border-color 0.15s;
+  }
+  .write-area input[type=text]:focus, .write-area textarea:focus { border-color: #111; }
+  .write-area textarea { height: 64px; resize: vertical; }
+
+  /* ===== RESTART BUTTON ===== */
+  .restart-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 10px 28px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    margin-top: 16px;
+    transition: background 0.15s;
+  }
+  .restart-btn:hover { background: #222; }
+
+  /* ===== SUBMIT ===== */
+  .submit-btn-wrap { text-align: center; margin-top: 8px; }
+  .submit-pdf-btn {
+    background: #111;
+    color: #fff;
+    border: none;
+    padding: 12px 44px;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.15s;
+  }
+  .submit-pdf-btn:hover:not(:disabled) { background: #222; }
+  .submit-pdf-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  .submit-status {
+    margin: 16px 0 0;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    background: rgba(220,38,38,0.08);
+    border: 1px solid rgba(220,38,38,0.3);
+    color: var(--error);
+    display: none;
+  }
+  .submit-status.success {
+    background: rgba(22,163,74,0.08);
+    border-color: rgba(22,163,74,0.3);
+    color: var(--success);
+  }
+  .submit-status .btn-inline {
+    margin-top: 8px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    background: #111;
+    color: #fff;
+  }
+  .submit-status .btn-inline.secondary {
+    background: transparent;
+    color: #111;
+    border: 1px solid #111;
+    margin-left: 6px;
+  }
+  .hidden { display: none !important; }
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:650px) {
+    .ufg { grid-template-columns: 1fr; }
+    .ufg-full, .consent-row { grid-column: span 1; }
+    .page-header { padding: 20px 20px 16px; }
+    .page-header h1 { font-size: 22px; }
+    .container { padding: 20px 16px; }
+    .user-form-hdr { margin: -20px -16px 16px -16px; padding: 14px 16px; }
+    .page-body { padding: 16px 18px; }
+    .choice-header { flex-wrap: wrap; }
+    .choice-reason { padding: 0 14px 4px 14px; }
+    .choice-goto { padding: 8px 14px 10px 14px; flex-wrap: wrap; gap: 8px; }
+    .intro-section { padding: 16px 18px; }
+    .choice-letter { width: 24px; height: 24px; font-size: 12px; }
+  }
+  @media(max-width:480px) {
+    body { padding: 10px; }
+    .container { padding: 16px 12px; }
+    .page-body { padding: 12px 14px; }
+    .choice-item { border-radius: 4px; }
+    .choice-header { padding: 10px 12px; gap: 8px; }
+    .choice-reason textarea { height: 48px; font-size: 12px; }
+    .goto-btn { padding: 6px 14px; font-size: 12px; }
+    .form-sbtn, .start-btn, .submit-pdf-btn { font-size: 13px; padding: 12px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+  <div style="max-width:820px;margin:0 auto;padding:0 24px;">
+    <div class="header-badge">&#9670; Management Training</div>
+    <h1>Exercise on <span>Decision Making</span></h1>
+    <p class="header-sub">An interactive branching scenario &mdash; your choices shape the outcome</p>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- STEP 1: User Details Form -->
+  <div class="user-form-box" id="secUserForm">
+    <div class="user-form-hdr">
+      <h2>Participant Details</h2>
+      <p>Please fill in your details before beginning the exercise.</p>
+    </div>
+    <div class="user-form-body">
+
+      <div class="resume-card" id="resumeCard" role="alert">
+        <strong>Resume your exercise?</strong>
+        <p>We found an unfinished session on this device. Pick up where you left off or start fresh.</p>
+        <div class="row">
+          <button type="button" id="resumeBtn">Resume &#8594;</button>
+          <button type="button" id="discardBtn" class="secondary">Start fresh</button>
+        </div>
+      </div>
+
+      <form id="userDetailsForm" action="javascript:void(0)" autocomplete="off" novalidate>
+        <div class="form-summary" id="formSummary" role="alert"></div>
+        <div class="ufg">
+          <div class="fg">
+            <label for="u_name">Full Name *</label>
+            <input type="text" id="u_name" maxlength="100" autocomplete="name" placeholder="John Doe">
+          </div>
+          <div class="fg">
+            <label for="u_phone">Phone Number *</label>
+            <div class="phone-wrap" id="phone-wrap">
+              <span class="phone-pfx">+91</span>
+              <input type="tel" id="u_phone" placeholder="98765 43210" maxlength="10" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}">
+            </div>
+            <span id="phoneError" class="form-err">Please enter a valid 10-digit mobile number.</span>
+          </div>
+          <div class="fg">
+            <label for="u_email">Email Address *</label>
+            <input type="email" id="u_email" maxlength="200" autocomplete="email" placeholder="john@company.com">
+          </div>
+          <div class="fg">
+            <label for="u_company">Company / Organization *</label>
+            <input type="text" id="u_company" maxlength="200" autocomplete="organization" placeholder="Acme Corp">
+          </div>
+          <div class="fg">
+            <label for="u_designation">Designation / Role *</label>
+            <input type="text" id="u_designation" maxlength="200" autocomplete="organization-title" placeholder="Manager">
+          </div>
+          <div class="fg ufg-full">
+            <label for="u_address">Address *</label>
+            <input type="text" id="u_address" maxlength="300" autocomplete="street-address" placeholder="123 Street, City, Country">
+          </div>
+          <div class="consent-row">
+            <input type="checkbox" id="u_consent">
+            <label for="u_consent">I consent to providing my details for this assessment. See our
+              <a id="privacyLink" href="privacy.html">privacy notice</a>.
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="form-sbtn">Proceed to Exercise &#8594;</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- STEP 2: Introduction (static) -->
+  <div class="intro-section" id="introSection">
+    <h2>Introduction</h2>
+    <p>This will be an experiment in a new way of thinking about the way you act as a Manager.</p>
+    <p>It begins with the statement of a problem which you, the Manager, are having with one of your people. The path down which you proceed in taking an action can and will differ from others. There is no &ldquo;one path&rdquo; to follow &mdash; just as there is no &ldquo;one path&rdquo; in real life. But the path you move down, will depend on your attitudes and actions at each point &mdash; and you have a choice.</p>
+    <p>This exercise will be used differently from any you have seen in the past. Instead of looking at each page sequentially (1,2,3,4...etc) you will decide on page one what action to take &mdash; then turn to the page indicated under that choice. Other actions will refer you to other pages back and forth.</p>
+    <p>After selecting your action choice, please <strong>note down your choice and why you chose that particular action</strong> &mdash; your reasons as to why you felt that choice was the best as understood by you.</p>
+    <button class="start-btn" id="btnStartEx">Begin Exercise &#8594;</button>
+  </div>
+
+  <!-- Journey tracker -->
+  <div class="tracker" id="tracker">
+    <h4>Your Journey</h4>
+    <div class="path-list" id="pathList"></div>
+  </div>
+
+  <!-- STEP 3: Generic page mount -->
+  <div class="page-section" id="page-mount"></div>
+
+  <!-- STEP 4: My Learning (static shell) -->
+  <div class="page-section" id="learning-section">
+    <div class="nav-bar">
+      <button class="back-link" id="learnBackBtn">&#8592; Back</button>
+    </div>
+    <div class="page-card good">
+      <div class="page-card-header">
+        <span class="page-num">My Learning from the Module</span>
+        <span class="page-badge">&#10003; Complete</span>
+      </div>
+      <div class="page-body">
+        <p style="margin-bottom:16px;">Record your responses.</p>
+
+        <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+          <tr><th style="border:1.5px solid var(--border);padding:6px 12px;text-align:left;background:#f5f6f8;font-size:13px;font-weight:700;">Most Significant &#8220;learning points&#8221;</th></tr>
+          <tr><td style="border:1.5px solid var(--border);padding:0;"><div style="display:flex;align-items:stretch;"><span style="min-width:30px;padding:6px 0;text-align:center;font-weight:700;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;background:#fafafa;font-size:13px;">1.</span><textarea id="lp4" class="ml-req" maxlength="2000" style="flex:1;border:none;padding:6px 12px;font-family:Inter,sans-serif;font-size:13px;resize:none;height:40px;outline:none;" placeholder="Write here..."></textarea></div></td></tr>
+          <tr><td style="border:1.5px solid var(--border);padding:0;"><div style="display:flex;align-items:stretch;"><span style="min-width:30px;padding:6px 0;text-align:center;font-weight:700;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;background:#fafafa;font-size:13px;">2.</span><textarea id="lp5" class="ml-req" maxlength="2000" style="flex:1;border:none;padding:6px 12px;font-family:Inter,sans-serif;font-size:13px;resize:none;height:40px;outline:none;" placeholder="Write here..."></textarea></div></td></tr>
+          <tr><td style="border:1.5px solid var(--border);padding:0;"><div style="display:flex;align-items:stretch;"><span style="min-width:30px;padding:6px 0;text-align:center;font-weight:700;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;background:#fafafa;font-size:13px;">3.</span><textarea id="lp6" class="ml-req" maxlength="2000" style="flex:1;border:none;padding:6px 12px;font-family:Inter,sans-serif;font-size:13px;resize:none;height:40px;outline:none;" placeholder="Write here..."></textarea></div></td></tr>
+        </table>
+
+        <p style="font-weight:700;font-size:13px;text-decoration:underline;margin-bottom:4px;">Step Two:</p>
+        <p style="font-size:13px;margin-bottom:10px;">Identify what it is that you want to keep doing as a result of this Module. Record your responses.</p>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+          <tr><th style="border:1.5px solid var(--border);padding:6px 12px;text-align:left;background:#f5f6f8;font-size:13px;font-weight:700;">Most Significant &#8220;Keep Doing&#8221; Responses</th></tr>
+          <tr><td style="border:1.5px solid var(--border);padding:0;"><div style="display:flex;align-items:stretch;"><span style="min-width:30px;padding:6px 0;text-align:center;font-weight:700;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;background:#fafafa;font-size:13px;">1.</span><textarea id="kd4" class="ml-req" maxlength="2000" style="flex:1;border:none;padding:6px 12px;font-family:Inter,sans-serif;font-size:13px;resize:none;height:40px;outline:none;" placeholder="Write here..."></textarea></div></td></tr>
+          <tr><td style="border:1.5px solid var(--border);padding:0;"><div style="display:flex;align-items:stretch;"><span style="min-width:30px;padding:6px 0;text-align:center;font-weight:700;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;background:#fafafa;font-size:13px;">2.</span><textarea id="kd5" class="ml-req" maxlength="2000" style="flex:1;border:none;padding:6px 12px;font-family:Inter,sans-serif;font-size:13px;resize:none;height:40px;outline:none;" placeholder="Write here..."></textarea></div></td></tr>
+          <tr><td style="border:1.5px solid var(--border);padding:0;"><div style="display:flex;align-items:stretch;"><span style="min-width:30px;padding:6px 0;text-align:center;font-weight:700;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;background:#fafafa;font-size:13px;">3.</span><textarea id="kd6" class="ml-req" maxlength="2000" style="flex:1;border:none;padding:6px 12px;font-family:Inter,sans-serif;font-size:13px;resize:none;height:40px;outline:none;" placeholder="Write here..."></textarea></div></td></tr>
+        </table>
+
+        <p style="font-weight:700;font-size:13px;text-decoration:underline;margin-bottom:4px;">Step Three:</p>
+        <p style="font-size:13px;margin-bottom:10px;">Identify what it is that you want to stop doing as a result of this Module. Record your responses.</p>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
+          <tr><th style="border:1.5px solid var(--border);padding:6px 12px;text-align:left;background:#f5f6f8;font-size:13px;font-weight:700;">Most Significant &#8220;Stop Doing&#8221; Responses</th></tr>
+          <tr><td style="border:1.5px solid var(--border);padding:0;"><div style="display:flex;align-items:stretch;"><span style="min-width:30px;padding:6px 0;text-align:center;font-weight:700;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;background:#fafafa;font-size:13px;">1.</span><textarea id="sd4" class="ml-req" maxlength="2000" style="flex:1;border:none;padding:6px 12px;font-family:Inter,sans-serif;font-size:13px;resize:none;height:40px;outline:none;" placeholder="Write here..."></textarea></div></td></tr>
+          <tr><td style="border:1.5px solid var(--border);padding:0;"><div style="display:flex;align-items:stretch;"><span style="min-width:30px;padding:6px 0;text-align:center;font-weight:700;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;background:#fafafa;font-size:13px;">2.</span><textarea id="sd5" class="ml-req" maxlength="2000" style="flex:1;border:none;padding:6px 12px;font-family:Inter,sans-serif;font-size:13px;resize:none;height:40px;outline:none;" placeholder="Write here..."></textarea></div></td></tr>
+          <tr><td style="border:1.5px solid var(--border);padding:0;"><div style="display:flex;align-items:stretch;"><span style="min-width:30px;padding:6px 0;text-align:center;font-weight:700;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;background:#fafafa;font-size:13px;">3.</span><textarea id="sd6" class="ml-req" maxlength="2000" style="flex:1;border:none;padding:6px 12px;font-family:Inter,sans-serif;font-size:13px;resize:none;height:40px;outline:none;" placeholder="Write here..."></textarea></div></td></tr>
+        </table>
+
+        <div class="submit-btn-wrap">
+          <button id="submitPdfBtn" class="submit-pdf-btn" disabled>Submit &rarr;</button>
+        </div>
+        <div id="submitStatus" class="submit-status" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+  // ===== FULLY SELF-CONTAINED APP - NO BACKEND REQUIRED =====
+  (function() {
+    'use strict';
+
+    // ===== ALL PAGES DATA (embedded, no API call needed) =====
+    var PAGES = {
+      1: {
+        type: 'situation',
+        badge: 'The Situation',
+        body: [
+          "You are the Manager in a large company. One of your young Executives is <strong>Prakash</strong>, who joined straight from college about 3 years ago. You selected him as a level headed sensible person who seemed rather more mature than the average graduate. He has justified your choice although he has a tendency to make up his mind and not easily change it and he does not communicate very readily.",
+          "He was initially trained on the job and after 6 months of working he was promoted to Executive. A year later, he became Senior Executive and for the next six months worked very satisfactorily. However, in the last six months his performance has fallen off from the level. He now appears to lack motivation to do an outstanding job. He gets on quite well with other colleagues.",
+          "For the last few Mondays, he has been late for work. He has offered reasonable excuses but you are beginning to wonder whether these were correct.",
+          "<strong>Today is Monday</strong> and although it is half an hour after the starting time, he has not yet arrived. You know that he has not been working overtime recently, so this cannot be the reason for his late coming."
+        ],
+        goto: 3
+      },
+      2: {
+        type: 'warning',
+        badge: 'Warning',
+        body: [
+          "<strong>YOU ARE NOT FOLLOWING INSTRUCTIONS</strong> — Nowhere are you instructed to turn to this page.",
+          "<strong>REMEMBER:</strong> We said this <u><em>would not</em></u> be like any regular workbook where you follow the pages in sequence. Instead, <u><em>you will skip around</em></u> &mdash; depending on the action you decide to take."
+        ],
+        goto: 3
+      },
+      3: {
+        type: 'decision',
+        badge: 'Decision Point',
+        intro: "You have decided that when he arrives you will....",
+        note: "Of the actions listed below, please check the one you would select. Make a note of the reasoning as to why you selected this course of action.",
+        choices: [
+          { letter: 'a', text: 'Call him to your office and make sure that you get down to the bottom of this late coming. Have a showdown if necessary, but get things cleared up.', goto: 4 },
+          { letter: 'b', text: 'Ignore the Late coming. Prakash probably has a good reason.', goto: 5 },
+          { letter: 'c', text: 'Try to find out from his fellow Executives why he is really late on Mondays.', goto: 7 }
+        ]
+      },
+      4: {
+        type: 'decision',
+        badge: 'Decision Point',
+        intro: "Prakash arrives forty minutes late and is sent to your office. He apologizes and explains that his Mobike had a flat tyre. He assures you that he has replaced it with new tyres and the possibility that it will not happen again.",
+        prompt: "After listening to this you.....",
+        choices: [
+          { letter: 'a', text: 'Tell him that you cannot accept his continued lateness on Mondays and that if it happens again you will dock him for the time lost.', goto: 6 },
+          { letter: 'b', text: 'You point out that his work has been falling off over the last six months and that you see his lateness as another sign of this. You want improvement in both punctuality and performance.', goto: 11 },
+          { letter: 'c', text: 'You ask him whether there is some problem behind the pattern of lateness on Mondays. There always seems to be a good reason but if he has a problem you would like to help him.', goto: 23 }
+        ]
+      },
+      5: {
+        type: 'decision',
+        badge: 'Decision Point',
+        intro: "You hear a comment in the cafeteria later that week about Prakash always being late on Mondays. The person who said this, works in your department and thinks you are being a weak manager.",
+        prompt: "You decide to .....",
+        choices: [
+          { letter: 'a', text: 'Ignore this comment &mdash; Prakash has had good reasons and probably will come on time next Monday.', goto: 6 },
+          { letter: 'b', text: 'Try to find out from his fellow Executives, why he is really late on Mondays.', goto: 7 },
+          { letter: 'c', text: 'Call him into your office and make sure he knows where he stands. You cannot afford to tolerate lateness because it undermines discipline. You are determined to get things cleared up even if it means a show down.', goto: 10 }
+        ]
+      },
+      6: {
+        type: 'decision',
+        badge: 'Decision Point',
+        intro: "It is now the following Monday and Prakash again has not arrived even though it is forty minutes after starting time. By now the other colleagues are well aware of his recurring Monday routine.",
+        prompt: "You decide to :",
+        choices: [
+          { letter: 'a', text: 'Tell him he has been docked for his lateness and you are not prepared to accept further excuses.', goto: 17 },
+          { letter: 'b', text: 'Ask for his reason and after hearing it point out his record of lateness and advise him that from now on you will dock him for lost time.', goto: 5 },
+          { letter: 'c', text: 'You decide to comment on his lateness, but draw his attention fairly discreetly to his performance record. You are wondering if the two are connected, and you would want to help him improve his performance and recover his motivation.', goto: 23 },
+          { letter: 'd', text: 'You decide to talk to some of the other Executives about Prakash to see if they know the cause of his lateness.', goto: 7 },
+          { letter: 'e', text: 'Accept his reasons if they seem genuine.', goto: 8 }
+        ]
+      },
+      7: {
+        type: 'decision',
+        badge: 'Decision Point',
+        intro: "You know that Prakash is a bachelor living in a flat on his own. You approach one of his friends and he tells you that Prakash has been living it up and attending quite hectic parties and this is why he is late on Mondays.",
+        prompt: "You decide to ..........",
+        choices: [
+          { letter: 'a', text: 'Talk to him about his punctuality. Tell him that while you are not interested in his private life, he must slow down on parties which affect his punctuality and his performance on the job.', goto: 10 },
+          { letter: 'b', text: 'You decide to ignore his lateness &mdash; he will get over it.', goto: 6 },
+          { letter: 'c', text: 'You decide to have a discussion with Prakash on his work and progress to see if he has a problem here that you can help with.', goto: 14 }
+        ]
+      },
+      8: {
+        type: 'decision',
+        badge: 'Decision Point',
+        intro: "It is now several weeks later and Prakash is still coming late on Mondays. In addition you note that several other people are now late or finishing early without permission.",
+        prompt: "You decide to :",
+        choices: [
+          { letter: 'a', text: 'Ignore this &mdash; they are a good team and work well. They have risen to emergencies in the past and will do so again.', goto: 9 },
+          { letter: 'b', text: 'You decide you must act on Prakash &mdash; you review his lateness and tell him that you will dock him next time he is late.', goto: 6 }
+        ]
+      },
+      9: {
+        type: 'yn',
+        badge: 'Reflection Point',
+        color: 'good',
+        intro: "Two of your men come to you separately, and advise that they are leaving. They comment, among other things, that morale is low and that people have lost their zest for work. They come and go as they please and it&rsquo;s not possible to feel any longer a part of a team doing a worthwhile job.\n\nYou report this to your Manager. He is very critical of the discipline and motivation of your team. He sets tough goals and a daily progress reporting for you.",
+        prompt: "Do you think he has been unjust to you? Do you feel you have been blamed for something which was really outside your control?",
+        yes: {
+          type: 'note',
+          text: "There evidently is no doubt in your mind that you operate in the appropriate way. This exercise can teach you no more. Please put down your workbook.",
+          cta: { label: 'Continue to My Learning →', action: 'showLearning' }
+        },
+        no: {
+          type: 'note',
+          text: "If your answer is NO, you may be admitting that you have something to learn about managing people. Go back to Page 2 and start again.",
+          cta: { label: 'Go back to Page 2', goto: 2 }
+        }
+      },
+      10: {
+        type: 'decision',
+        badge: 'Decision Point',
+        intro: "Prakash denies hotly that late night parties are in any way related to his lateness. He says he had a valid reason each time but admits Mondays has always been bad for him after a very active weekend. He goes on to say that he is losing interest in work. He points out that six months ago you discussed with him the possibility of his getting a position as a Manager and believes you have forgotten.",
+        choices: [
+          { letter: 'a', text: 'You point out that as far as you are concerned, he will never get the promotion unless he is punctual and does a better job as a Senior Executive.', goto: 11 },
+          { letter: 'b', text: 'You agree to look into the possibilities of his transfer, but point out that you expect immediate improvement.', goto: 16 },
+          { letter: 'c', text: 'You ask him how he can demonstrate his ability to work as a Manager. You arrange a meeting for next week to plan an assignment to develop this ability. You expect him to maintain his previous standards of work and be punctual, if he is to be considered for promotion.', goto: 13 },
+          { letter: 'd', text: "You are sure the problem is too many late night parties. You tell him his comments regarding the Manager&rsquo;s job are not relevant. If this happens again you will dock him for the lost time.", goto: 6 }
+        ]
+      },
+      11: {
+        type: 'decision',
+        badge: 'Decision Point',
+        intro: "You hear through the grapevine that Prakash is thinking about applying for a job as a Manager in a competitive organisation.",
+        prompt: "You decide to....",
+        choices: [
+          { letter: 'a', text: 'Call him to your office. Tell him what you have heard and ask him what he intends to do.', goto: 12 },
+          { letter: 'b', text: 'You review his work over the last 6 months and find it acceptable. You decide to talk to him about an assignment to help him develop his potential as a Manager.', goto: 13 },
+          { letter: 'c', text: 'You decide to ignore the rumor. These are too frequent to be acted upon every one of them.', goto: 15 }
+        ]
+      },
+      12: {
+        type: 'decision',
+        badge: 'Decision Point',
+        intro: "Prakash denies the rumor. He states that he met a few chaps from the competition at a party and they jokingly made him a job offer. If he was looking for a job, he would do so seriously.",
+        prompt: "You decide to ....",
+        choices: [
+          { letter: 'a', text: 'Proceed no further with this matter and finish the interview by insisting that he improve his punctuality or you will be forced to dock his pay for the time lost.', goto: 20 },
+          { letter: 'b', text: 'Review his performance and prospects and help to work out an assignment which will develop his potential as a Manager. You agree to have a meeting with him next week.', goto: 13 }
+        ]
+      },
+      13: {
+        type: 'terminal_good',
+        badge: '✓ Good Outcome',
+        title: '🎉 Satisfactory Outcome Reached!',
+        body: [
+          "You have an interesting meeting. Together you develop a work plan and Prakash is enthusiastic about it as it offers additional challenge. Moreover, if he can do it well, his chances of promotion to Manager will improve.",
+          "He apologizes for his lateness and assures you he will make it on time on Mondays. You appear to have reached a satisfactory state of affairs. Obviously, you need further action to follow up on his progress and performance. However, things are looking good."
+        ],
+        back_to: 12
+      },
+      14: {
+        type: 'decision',
+        badge: 'Decision Point',
+        intro: "During the discussion Prakash points out that six months ago, you had mentioned the possibility of his promotion to Manager position. He believes you have forgotten about this because his assignments have continued to be fairly routine and he feels he is not really making progress.\n\nHe denies that his performance has fallen but agrees that he is less strongly motivated than he was six months ago.",
+        prompt: "You tell him :",
+        choices: [
+          { letter: 'a', text: 'As far as you are concerned, he has blotted his record because of his behavior in the last six months. He will really have to improve his performance and punctuality before you consider him for promotion.', goto: 21 },
+          { letter: 'b', text: 'That he must face the fact that there are plenty of people who want to be promoted to Manager and you would only like to play fair to everyone on the basis of performance. However, if he improves, you will discuss the possibility with him in another 6&ndash;9 months time.', goto: 16 },
+          { letter: 'c', text: 'You agree to help him with an assignment which will develop his potential as a Manager. You set a meeting for next week to work on this issue.', goto: 13 }
+        ]
+      },
+      15: {
+        type: 'terminal_warn',
+        badge: '⚠ Reflection Point',
+        intro: "The following week, Prakash resigns. He has found a position as a Manager with a competitor. He has been in contact with this competitor for some time now, while in field. He is not bitter, but observes that in your company one does not know where one is going, whereas with the competition he can see his future career path clearly.",
+        prompt: "Do you think you could have done anything to prevent Prakash from reaching the stage of considering other offers? Is the loss a serious one?",
+        body_no: "If your answer is NO to above questions, you are convinced you have done the right thing to both Prakash and the company. Please put the book down. There is nothing more this workbook could teach you.",
+        body_yes: "If your answer to the above questions is YES, return to the past page (after recording the page no. of this page) and consider the alternative course of action."
+      },
+      16: {
+        type: 'decision',
+        badge: 'Decision Point',
+        intro: "Prakash&rsquo;s punctuality improves and his performance improves for a short time. Then you hear on the grapevine that he is thinking of applying for another job as a Manager with the competition.",
+        prompt: "You decide to.....",
+        choices: [
+          { letter: 'a', text: 'Call him to your office. Tell him what you heard and ask him what he intends to do.', goto: 12 },
+          { letter: 'b', text: 'You review his work over the last 6 months and find it acceptable. You decide to talk to him to help him out with an assignment that would help him develop his potential as a Manager.', goto: 13 },
+          { letter: 'c', text: 'You decide to overlook the rumor. These are too frequent to be acted upon every time you hear them.', goto: 15 }
+        ]
+      },
+      17: {
+        type: 'decision',
+        badge: 'Decision Point',
+        intro: "Prakash&rsquo;s reaction was quite strong. He pointed out that he had been doing work at home and he worked overtime as the job required it, without any extra incentives. He stated that you were blowing up the punctuality issue out of proportion to its importance and requested that you restore the pay cut.",
+        prompt: "You decide to :",
+        choices: [
+          { letter: 'a', text: 'Put your foot down, let the cut stand, to show him that his lateness was serious and cannot be tolerated indefinitely. He must learn to act responsibly.', goto: 18 },
+          { letter: 'b', text: 'Restore the pay and point out that next time you will dock him without any recourse.', goto: 19 },
+          { letter: 'c', text: 'Restore the pay cut and then quieten him down and get him your point of view &mdash; namely that if he comes late, others will get into the habit also.', goto: 11 },
+          { letter: 'd', text: "Restore the pay since he has made a good point. Discuss his performance with him tomorrow and see if one of his friends can throw some light on Prakash&rsquo;s problems.", goto: 7 }
+        ]
+      },
+      18: {
+        type: 'yn',
+        badge: '⚠ Serious Outcome',
+        color: 'warn',
+        intro: "Prakash resigns in anger and walks out of your office. He then proceeds to write an open letter, explaining his reasons for lateness, claiming that you have been totally unreasonable and that you act like a dictator.\n\nYou now face the examination of the way you handle 'personnel' with your Manager.",
+        prompt: "Do you feel confident that you acted correctly? Would you do the same things again in similar situation and circumstances?",
+        yes: {
+          type: 'note',
+          text: "Put your workbook down and this aspect will be covered in the discussions following the exercise.",
+          cta: { label: 'Continue to My Learning →', action: 'showLearning' }
+        },
+        no: {
+          type: 'redirect',
+          text: "Return to Page 3 and follow a different approach to the problem.",
+          cta: { label: '← Go to Page 3', goto: 3 }
+        }
+      },
+      19: {
+        type: 'reflection',
+        badge: 'Reflection',
+        color: 'qst',
+        intro: "You have taken a firm stand with Prakash and he knows that now you will not tolerate lateness. He may or may not be late on future Mondays &mdash; if he is, what action will you take?",
+        choices: [
+          { letter: '→', text: 'If you believe you will dock him again, without recourse...', goto: 18 },
+          { letter: '→', text: 'If you are uncertain how you would act if and when he comes late, reconsider the other possibilities...', goto: 17 },
+          { letter: '→', text: "If you now think that you have not moved much closer to solving Prakash&rsquo;s problems and would like more information...", goto: 7 }
+        ]
+      },
+      20: {
+        type: 'passthrough',
+        badge: 'Continues',
+        intro: "Two weeks later Prakash is late again on Monday, and you dock (penalize) him for the lost time, without discussion.\n\nThe next day you arrange to see Prakash and advise him of your actions. You tell him that you do not like doing this but he has left you with no option. You must maintain discipline.",
+        goto: 17
+      },
+      21: {
+        type: 'decision',
+        badge: 'Decision Point',
+        intro: "The following week Prakash requested a transfer to Marketing Division. He knows they are looking for someone with his background and he believes that his chances of getting a promotion would be much greater.",
+        choices: [
+          { letter: 'a', text: 'You tell him that this is out of the question since his performance and punctuality both need improvement. You would advise the Marketing Manager about this.', goto: 15 },
+          { letter: 'b', text: 'You point out that he needs to improve his punctuality before he can get a promotion. You will not block his transfer if he applies since he will probably be punctual while the new job interests him.', goto: 22 },
+          { letter: 'c', text: 'You agree to help him to work out an assignment which will develop his potential as a Manager and set a date for next week. You agree that when his performance improves you will discuss his request for a transfer again.', goto: 13 }
+        ]
+      },
+      22: {
+        type: 'yn',
+        badge: 'Reflection Point',
+        color: 'qst',
+        intro: "Prakash gets a transfer to the Marketing Division. A few months later the Manager complains to you that he is coming to work late on Mondays.",
+        prompt: "Do you think you have helped to improve the situation?",
+        has_text_input: true,
+        text_input_label: "a) What do you tell Prakash's Manager?",
+        yes: {
+          type: 'note',
+          text: "You have completed the exercise. Put your workbook down and wait for discussions.",
+          cta: { label: 'Continue to My Learning →', action: 'showLearning' }
+        },
+        no: {
+          type: 'redirect',
+          text: "Return to page 21 and consider the other alternatives listed there.",
+          cta: { label: '← Go to Page 21', goto: 21 }
+        }
+      },
+      23: {
+        type: 'decision',
+        badge: 'Decision Point',
+        intro: "Prakash again explains why he has been late recently. His reasons appear to be sound. He says there is no problem apart from difficulty in getting up on Mondays, after sleeping late during the weekend. He agrees that he will be punctual from now on.",
+        choices: [
+          { letter: 'a', text: 'You decide that Prakash will be punctual from now on and so plan no further action.', goto: 5 },
+          { letter: 'b', text: 'You point out that his lateness has worked you up because to you it suggests a falling job interest. You arrange a meeting with him tomorrow to review his work over the last six months to clear up this point.', goto: 14 },
+          { letter: 'c', text: 'You decide to talk to some of the other colleagues to see if they know the cause of his lateness.', goto: 7 }
+        ]
+      }
+    };
+
+    // ===== STATE =====
+    var STORAGE_KEY = 'decision.session.v1';
+    var DEC_LIMIT_SECS = 10 * 60;
+    var decStartedAt = null,
+      decTimeExpired = false,
+      decTimerIv = null;
+    var FORM_DRAFT_KEY = 'decision.formdraft.v1';
+    var SAVE_DEBOUNCE_MS = 400;
+
+    var gName = '',
+      gPhone = '',
+      gEmail = '',
+      gCompany = '',
+      gDesig = '',
+      gAddress = '';
+    var hist = [];
+    var cur = null;
+    var choiceLog = [];
+    var currentScreen = 'secUserForm';
+    var suppressPersist = false,
+      persistDebounceIv = null;
+    var lastBuiltBlob = null,
+      lastBuiltName = null,
+      lastBuiltMeta = null;
+
+    // ===== HELPERS =====
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    // ===== INIT =====
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else { init(); }
+
+    function init() {
+      var ss = document.getElementById('submitStatus');
+      if (ss) ss.style.display = 'none';
+      var rc = document.getElementById('resumeCard');
+      if (rc) rc.style.display = 'none';
+
+      bindForm();
+      bindStaticButtons();
+      bindDelegation();
+      bindLearningInputs();
+      bindResume();
+    }
+
+    // ===== FORM =====
+    function bindForm() {
+      var form = document.getElementById('userDetailsForm');
+      if (!form) return;
+      restoreFormDraft();
+
+      (function() {
+        var _pl = document.getElementById('privacyLink');
+        if (_pl) _pl.addEventListener('click', function() { try { saveFormDraft(); } catch (_e) {} });
+      })();
+
+      var phoneInput = document.getElementById('u_phone');
+      var phoneErr = document.getElementById('phoneError');
+
+      phoneInput.addEventListener('input', function() {
+        var cleaned = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+        if (cleaned !== phoneInput.value) phoneInput.value = cleaned;
+        if (phoneErr) phoneErr.style.display = 'none';
+        phoneInput.classList.remove('input-invalid');
+        var pw = document.getElementById('phone-wrap');
+        if (pw) pw.classList.remove('input-invalid');
+        saveFormDraft();
+      });
+
+      ['u_name', 'u_email', 'u_company', 'u_designation', 'u_address'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', function() { el.classList.remove('input-invalid');
+          saveFormDraft(); });
+        el.addEventListener('blur', function() {
+          var t = el.value.replace(/^\s+/, '').replace(/\s+$/, '');
+          if (t !== el.value) { el.value = t;
+            saveFormDraft(); }
+        });
+      });
+
+      var consent = document.getElementById('u_consent');
+      if (consent) consent.addEventListener('change', function() { consent.classList.remove('input-invalid'); });
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (form.dataset.submitting === '1') return;
+
+        var failures = [];
+        var name = document.getElementById('u_name').value.trim();
+        if (name.length < 2) { markInvalid('u_name');
+          failures.push('Please enter your full name.'); } else if (!/^[A-Za-z][A-Za-z\s.'\-]{1,}$/.test(name)) { markInvalid(
+            'u_name');
+          failures.push('Name should contain only letters, spaces, hyphens and apostrophes.'); }
+
+        var phone = phoneInput.value.trim();
+        var phoneChk = checkIndianMobile(phone);
+        if (!phoneChk.ok) {
+          if (phoneErr) { phoneErr.textContent = phoneChk.msg;
+            phoneErr.style.display = 'block'; }
+          markInvalid('u_phone');
+          var pw = document.getElementById('phone-wrap');
+          if (pw) pw.classList.add('input-invalid');
+          failures.push(phoneChk.msg);
+        }
+
+        var email = document.getElementById('u_email').value.trim();
+        if (!isReasonableEmail(email)) { markInvalid('u_email');
+          failures.push('Please enter a valid email address.'); }
+
+        var company = document.getElementById('u_company').value.trim();
+        if (company.length < 2) { markInvalid('u_company');
+          failures.push('Please enter your company or organisation.'); } else if (/[<>{}\\|/*]/.test(company)) { markInvalid(
+            'u_company');
+          failures.push('Company name contains invalid characters.'); } else if (!/[A-Za-z]/.test(company)) { markInvalid(
+            'u_company');
+          failures.push('Company / organisation must include letters, not only numbers.'); }
+
+        var desig = document.getElementById('u_designation').value.trim();
+        if (desig.length < 2) { markInvalid('u_designation');
+          failures.push('Please enter your designation or role.'); } else if (/[<>{}\\|/*]/.test(desig)) { markInvalid(
+            'u_designation');
+          failures.push('Designation contains invalid characters.'); } else if (!/[A-Za-z]/.test(desig)) { markInvalid(
+            'u_designation');
+          failures.push('Designation must include letters, not only numbers.'); }
+
+        var address = document.getElementById('u_address').value.trim();
+        if (address.length < 5) { markInvalid('u_address');
+          failures.push('Please enter your full address (at least 5 characters).'); } else if (/[<>{}\\|*]/.test(address)) {
+          markInvalid('u_address');
+          failures.push('Address contains invalid characters.'); }
+
+        if (!consent.checked) { markInvalid('u_consent');
+          failures.push('Please consent to proceed.'); }
+
+        if (failures.length) { showFormSummary(failures); return; }
+        clearFormSummary();
+
+        gName = name;
+        gPhone = '+91 ' + phone;
+        gEmail = email;
+        gCompany = company;
+        gDesig = desig;
+        gAddress = address;
+
+        clearFormDraft();
+        document.getElementById('secUserForm').style.display = 'none';
+        document.getElementById('introSection').style.display = 'block';
+        currentScreen = 'introSection';
+        persistSnapshot();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    function isReasonableEmail(s) {
+      if (!s || s.length > 254) return false;
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+    }
+
+    function checkIndianMobile(s) {
+      if (!s) return { ok: false, msg: 'Please enter your phone number.' };
+      if (!/^[6-9][0-9]{9}$/.test(s)) return { ok: false, msg: 'Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.' };
+      if (/^(\d)\1{9}$/.test(s)) return { ok: false, msg: 'Please enter a real phone number — this does not look genuine.' };
+      var asc = '0123456789',
+        desc = '9876543210';
+      if (asc.indexOf(s) !== -1 || desc.indexOf(s) !== -1) return { ok: false, msg: 'Please enter a real phone number — this does not look genuine.' };
+      return { ok: true };
+    }
+
+    function markInvalid(id) { var el = document.getElementById(id); if (el) el.classList.add('input-invalid'); }
+
+    function showFormSummary(msgs) {
+      var box = document.getElementById('formSummary');
+      if (!box) return;
+      box.textContent = '';
+      var h = document.createElement('strong');
+      h.textContent = 'Please correct the following:';
+      box.appendChild(h);
+      msgs.forEach(function(m) {
+        box.appendChild(document.createElement('br'));
+        box.appendChild(document.createTextNode('• ' + m));
+      });
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function clearFormSummary() { var box = document.getElementById('formSummary'); if (box) box.style.display = 'none'; }
+
+    // ===== STATIC BUTTONS =====
+    function bindStaticButtons() {
+      var startBtn = document.getElementById('btnStartEx');
+      if (startBtn) startBtn.addEventListener('click', startEx);
+      var learnBack = document.getElementById('learnBackBtn');
+      if (learnBack) learnBack.addEventListener('click', prevPage);
+      var submitBtn = document.getElementById('submitPdfBtn');
+      if (submitBtn) submitBtn.addEventListener('click', submitLearning);
+    }
+
+    // ===== START EXERCISE =====
+    function startEx() {
+      document.getElementById('introSection').style.display = 'none';
+      document.getElementById('tracker').style.display = 'block';
+      decStartedAt = Date.now();
+      decTimeExpired = false;
+      decStartTimer();
+      goPage(1);
+    }
+
+    // ===== NAVIGATION =====
+    function goIntro() {
+      document.querySelectorAll('.page-section').forEach(function(p) { p.classList.remove('active'); });
+      document.getElementById('tracker').style.display = 'none';
+      document.getElementById('introSection').style.display = 'block';
+      cur = null;
+      currentScreen = 'introSection';
+      updateTracker([]);
+      document.getElementById('progressBar').style.width = '0%';
+      persistSnapshot();
+    }
+
+    function goPage(n) {
+      n = parseInt(n, 10);
+      document.querySelectorAll('.page-section').forEach(function(p) { p.classList.remove('active'); });
+      if (cur !== null && cur !== n) hist.push(cur);
+      cur = n;
+      currentScreen = 'page';
+      renderPage(n);
+      var mount = document.getElementById('page-mount');
+      mount.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateTracker(hist.concat([n]));
+      document.getElementById('progressBar').style.width = Math.min(100, Math.round(n / 23 * 100)) + '%';
+      persistSnapshot();
+    }
+
+    function prevPage() {
+      if (hist.length > 0) {
+        var p = hist.pop();
+        cur = null;
+        goPage(p);
+      } else {
+        goIntro();
+      }
+    }
+
+    function updateTracker(path) {
+      var l = document.getElementById('pathList');
+      if (!l) return;
+      l.textContent = '';
+      path.forEach(function(p, i) {
+        var span = document.createElement('span');
+        span.className = 'path-chip' + (i === path.length - 1 ? ' cur' : '');
+        span.textContent = 'Pg ' + p;
+        l.appendChild(span);
+      });
+    }
+
+    // ===== DELEGATION =====
+    function bindDelegation() {
+      var container = document.querySelector('.container');
+      if (!container) return;
+      container.addEventListener('click', function(e) {
+        var btn = e.target.closest('[data-act]');
+        if (!btn || !container.contains(btn)) return;
+        var act = btn.getAttribute('data-act');
+        switch (act) {
+          case 'goPage':
+            goPage(btn.getAttribute('data-goto'));
+            break;
+          case 'prevPage':
+            prevPage();
+            break;
+          case 'goIntro':
+            goIntro();
+            break;
+          case 'logChoiceGoto':
+            logChoice(parseInt(btn.getAttribute('data-page'), 10), btn.getAttribute('data-letter'), btn);
+            goPage(btn.getAttribute('data-goto'));
+            break;
+          case 'ynAnswer':
+            ynAnswer(parseInt(btn.getAttribute('data-page'), 10), btn.getAttribute('data-answer'));
+            break;
+          case 'showLearning':
+            showLearning();
+            break;
+        }
+      });
+    }
+
+    // ===== RENDER PAGE =====
+    function renderPage(n) {
+      var pd = PAGES[n];
+      if (!pd) { console.error('Page not found:', n); return; }
+      var mount = document.getElementById('page-mount');
+
+      var backTarget = hist.length > 0 ? hist[hist.length - 1] : null;
+      var backHTML = backTarget ?
+        '<button class="back-link" data-act="prevPage">&#8592; Back</button>' :
+        '<button class="back-link" data-act="goIntro">&#8592; Back to Introduction</button>';
+
+      var colorClass = pd.color ? pd.color : (
+        pd.type === 'terminal_good' ? 'good' :
+        pd.type === 'terminal_warn' ? 'warn' : ''
+      );
+
+      var bodyHTML = '';
+      switch (pd.type) {
+
+        case 'situation':
+          bodyHTML =
+            '<div class="sit-title">The Situation</div>' +
+            pd.body.map(function(t) { return '<p>' + t + '</p>'; }).join('') +
+            '<p style="font-size:14px;color:var(--muted);font-style:italic;margin-top:16px;padding-top:12px;border-top:1px dashed var(--border);">' +
+            'If you have read this page then go to page ... ' + pd.goto + '</p>' +
+            '<div style="text-align:center;margin-top:14px;">' +
+            '<button class="goto-btn" style="padding:10px 28px;font-size:14px;" ' +
+            'data-act="goPage" data-goto="' + pd.goto + '">Continue to Page ' + pd.goto + ' &#8594;</button></div>';
+          break;
+
+        case 'warning':
+          bodyHTML =
+            '<div class="warnbox"><h3>&#9758; ' + pd.body[0] + '</h3><p>' + pd.body[1] + '</p></div>' +
+            '<div style="margin-top:20px;">' +
+            '<button class="goto-btn" style="padding:10px 24px;" ' +
+            'data-act="goPage" data-goto="' + pd.goto + '">Go back to Page ' + pd.goto + '</button></div>';
+          break;
+
+        case 'decision':
+          bodyHTML =
+            (pd.intro ? '<p>' + pd.intro.replace(/\n/g, '</p><p>') + '</p>' : '') +
+            (pd.prompt ? '<p class="prompt">' + pd.prompt + '</p>' : '') +
+            (pd.note ? '<p class="note">' + pd.note + '</p>' : '') +
+            '<div class="choices-list">' +
+            pd.choices.map(function(ch) {
+              return '<div class="choice-item">' +
+                '<div class="choice-header"><div class="choice-letter">' + ch.letter + '</div>' +
+                '<div class="choice-text">' + ch.text + '</div></div>' +
+                '<div class="choice-reason"><label>Your reason for this choice</label>' +
+                '<textarea data-page="' + n + '" data-letter="' + ch.letter + '" ' +
+                'placeholder="Why did you choose this action?"></textarea></div>' +
+                '<div class="choice-goto"><span class="goto-lbl">Turn to Page ' + ch.goto + '</span>' +
+                '<button class="goto-btn" disabled ' +
+                'data-act="logChoiceGoto" data-page="' + n + '" data-letter="' + ch.letter + '" data-goto="' + ch.goto + '">' +
+                'Go to Page ' + ch.goto + '</button></div></div>';
+            }).join('') +
+            '</div>';
+          break;
+
+        case 'reflection':
+          bodyHTML =
+            (pd.intro ? '<p>' + pd.intro + '</p>' : '') +
+            '<div class="choices-list">' +
+            pd.choices.map(function(ch) {
+              return '<div class="choice-item">' +
+                '<div class="choice-header"><div class="choice-letter">' + ch.letter + '</div>' +
+                '<div class="choice-text">' + ch.text + '</div></div>' +
+                '<div class="choice-goto"><span class="goto-lbl">Turn to Page ' + ch.goto + '</span>' +
+                '<button class="goto-btn" data-act="goPage" data-goto="' + ch.goto + '">Go to Page ' + ch.goto + '</button>' +
+                '</div></div>';
+            }).join('') +
+            '</div>';
+          break;
+
+        case 'passthrough':
+          bodyHTML =
+            pd.intro.split('\n\n').map(function(t) { return '<p>' + t + '</p>'; }).join('') +
+            '<div style="text-align:center;margin-top:20px;">' +
+            '<button class="goto-btn" style="padding:10px 24px;font-size:14px;" ' +
+            'data-act="goPage" data-goto="' + pd.goto + '">Continue to Page ' + pd.goto + ' &#8594;</button></div>';
+          break;
+
+        case 'terminal_good':
+          bodyHTML =
+            '<div class="good-msg"><h3>' + pd.title + '</h3>' +
+            pd.body.map(function(t) { return '<p>' + t + '</p>'; }).join('') + '</div>' +
+            '<p class="prompt" style="margin-top:16px;">Please write down 3 action points you will take to follow up:</p>' +
+            '<div class="write-area"><label>Action Point 1</label><input type="text" placeholder="e.g. Schedule weekly check-in meeting..."></div>' +
+            '<div class="write-area"><label>Action Point 2</label><input type="text" placeholder="e.g. Review performance metrics in 30 days..."></div>' +
+            '<div class="write-area"><label>Action Point 3</label><input type="text" placeholder="e.g. Discuss promotion criteria clearly..."></div>' +
+            '<p style="font-weight:700;margin-top:16px;">Please put down your workbook!! (Take a small break if you have time)</p>' +
+            '<button class="restart-btn" data-act="goPage" data-goto="' + pd.back_to + '">&#8592; Go back to Page ' + pd.back_to +
+            '</button>';
+          break;
+
+        case 'terminal_warn':
+          bodyHTML =
+            '<p>' + pd.intro + '</p><p class="prompt">' + pd.prompt + '</p>' +
+            '<p style="font-size:15px;color:#333;line-height:1.8;">' + pd.body_no + '</p>' +
+            '<p style="font-size:14px;color:#333;line-height:1.7;margin-bottom:14px;">' + pd.body_yes + '</p>' +
+            '<div class="yn-wrap">' +
+            '<button class="yn-btn yes" data-act="ynAnswer" data-page="' + n + '" data-answer="yes">YES</button>' +
+            '<button class="yn-btn no" data-act="ynAnswer" data-page="' + n + '" data-answer="no">NO</button></div>' +
+            '<div id="yn-result-' + n + '"></div>';
+          break;
+
+        case 'yn':
+          bodyHTML =
+            (pd.intro ? pd.intro.split('\n\n').map(function(t) { return '<p>' + t + '</p>'; }).join('') : '') +
+            (pd.has_text_input ? '<div class="write-area"><label>' + pd.text_input_label +
+              '</label><textarea placeholder="Write your response here..."></textarea></div>' : '') +
+            '<p class="prompt">' + pd.prompt + '</p>' +
+            '<div class="yn-wrap">' +
+            '<button class="yn-btn yes" data-act="ynAnswer" data-page="' + n + '" data-answer="yes">YES</button>' +
+            '<button class="yn-btn no" data-act="ynAnswer" data-page="' + n + '" data-answer="no">NO</button></div>' +
+            '<div id="yn-result-' + n + '"></div>';
+          break;
+      }
+
+      mount.innerHTML =
+        '<div class="nav-bar">' + backHTML + '</div>' +
+        '<div class="page-card ' + colorClass + '">' +
+        '<div class="page-card-header"><span class="page-num">&mdash; Page No ' + n + ' &mdash;</span>' +
+        '<span class="page-badge">' + pd.badge + '</span></div>' +
+        '<div class="page-body">' + bodyHTML + '</div></div>';
+
+      var _rb = document.getElementById('timeUpRestartBtn');
+      if (_rb) _rb.addEventListener('click', function() { location.reload(); });
+
+      mount.querySelectorAll('.choice-reason textarea').forEach(function(ta) {
+        var item = ta.closest('.choice-item');
+        var btn = item ? item.querySelector('.goto-btn') : null;
+        if (!btn) return;
+        ta.addEventListener('input', function() { btn.disabled = ta.value.trim() === ''; });
+      });
+    }
+
+    // ===== YN ANSWER =====
+    function ynAnswer(pageNum, answer) {
+      var pd = PAGES[pageNum];
+      var cfg = pd[answer];
+      var el = document.getElementById('yn-result-' + pageNum);
+      if (!el || !cfg) return;
+
+      var isGood = answer === 'yes' ? (pd.type === 'yn' && pageNum !== 18) : false;
+      var html = '';
+
+      if (cfg.type === 'note') {
+        html = '<div class="good-msg" style="margin-top:14px;"><h3>' + (isGood ? '✓ Exercise Complete' : 'Note') +
+          '</h3><p>' + cfg.text + '</p></div>';
+      } else if (cfg.type === 'redirect') {
+        html = '<p style="margin-top:12px;color:#111;font-weight:600;">' + cfg.text + '</p>';
+      }
+
+      if (cfg.cta) {
+        if (cfg.cta.action === 'showLearning') {
+          html += '<button class="restart-btn" data-act="showLearning">' + cfg.cta.label + '</button>';
+        } else if (cfg.cta.goto) {
+          html += '<button class="goto-btn" style="margin-top:10px;padding:8px 20px;" data-act="goPage" data-goto="' + cfg.cta
+            .goto + '">' + cfg.cta.label + '</button>';
+        }
+      }
+
+      if (pd.type === 'terminal_warn') {
+        if (answer === 'no') {
+          html = '<div class="good-msg" style="margin-top:14px;"><h3>Well done</h3><p>' + pd.body_no + '</p></div>' +
+            '<button class="restart-btn" data-act="showLearning">Continue to My Learning &#8594;</button>';
+        } else {
+          html = '<p style="margin-top:14px;color:#111;font-weight:600;">' + pd.body_yes + '</p>' +
+            '<button class="goto-btn" style="margin-top:10px;padding:8px 20px;" data-act="prevPage">&#8592; Go Back</button>';
+        }
+      }
+
+      el.style.display = 'block';
+      el.innerHTML = html;
+    }
+
+    // ===== LOG CHOICE =====
+    function logChoice(pageNum, letter, btn) {
+      var item = btn.closest('.choice-item');
+      var ta = item ? item.querySelector('textarea') : null;
+      var reason = ta ? ta.value.trim() : '';
+      var idx = -1;
+      for (var i = 0; i < choiceLog.length; i++) {
+        if (choiceLog[i].page === pageNum && choiceLog[i].letter === letter) { idx = i; break; }
+      }
+      if (idx >= 0) choiceLog[idx].reason = reason;
+      else choiceLog.push({ page: pageNum, letter: letter, reason: reason });
+      persistSnapshotDebounced();
+    }
+
+    // ===== SHOW LEARNING =====
+    function showLearning() {
+      document.querySelectorAll('.page-section').forEach(function(p) { p.classList.remove('active'); });
+      document.getElementById('learning-section').classList.add('active');
+      currentScreen = 'learning';
+      persistSnapshot();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===== LEARNING INPUTS =====
+    function bindLearningInputs() {
+      document.querySelectorAll('.ml-req').forEach(function(t) {
+        t.addEventListener('input', function() { checkSubmitReady();
+          persistSnapshotDebounced(); });
+        t.addEventListener('blur', function() {
+          var v = t.value.replace(/^\s+/, '').replace(/\s+$/, '');
+          if (v !== t.value) { t.value = v;
+            checkSubmitReady();
+            persistSnapshotDebounced(); }
+        });
+      });
+      checkSubmitReady();
+    }
+
+    function checkSubmitReady() {
+      var all = Array.prototype.slice.call(document.querySelectorAll('.ml-req'));
+      var btn = document.getElementById('submitPdfBtn');
+      if (btn) btn.disabled = !all.every(function(t) { return t.value.trim() !== ''; });
+    }
+
+    // ===== SUBMIT LEARNING =====
+    function submitLearning() {
+      var btn = document.getElementById('submitPdfBtn');
+      if (!btn || btn.disabled) return;
+      if (decTimerIv) { clearInterval(decTimerIv);
+        decTimerIv = null; }
+      decRemoveTimerEl();
+      btn.disabled = true;
+      clearSubmitStatus();
+      try {
+        ensureLibsLoaded().then(function() {
+          buildAndSend(btn);
+        }).catch(function(err) {
+          btn.disabled = false;
+          showSubmitStatus('PDF libraries failed to load: ' + (err.message || 'check your connection') +
+            '. Please try again.', 'error');
+        });
+      } catch (err) {
+        btn.disabled = false;
+        showSubmitStatus('PDF Error: ' + (err.message || 'unknown'), 'error');
+      }
+    }
+
+    function ensureLibsLoaded() {
+      var ready = function() { return window.jspdf && window.jspdf.jsPDF; };
+      if (ready()) return Promise.resolve();
+      return new Promise(function(resolve, reject) {
+        var start = Date.now();
+        var iv = setInterval(function() {
+          if (ready()) { clearInterval(iv);
+            resolve(); } else if (Date.now() - start > 5000) { clearInterval(iv);
+            reject(new Error('timeout')); }
+        }, 100);
+      });
+    }
+
+    function buildAndSend(btn) {
+      var jsPDFCtor = window.jspdf.jsPDF;
+      var doc = new jsPDFCtor({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      var margin = 14,
+        pw = doc.internal.pageSize.getWidth();
+      var y = margin;
+
+      function chk(n) { if (y + n > doc.internal.pageSize.getHeight() - margin) { doc.addPage();
+          y = margin; } }
+
+      function stepLabel(t) { doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.setTextColor(0);
+        doc.text(t, margin, y);
+        y += 5; }
+
+      function stepDesc(t) {
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.setTextColor(80);
+        var lines = doc.splitTextToSize(t, pw - margin * 2);
+        doc.text(lines, margin, y);
+        y += lines.length * 5 + 2;
+      }
+
+      function responseTable(title, rows) {
+        doc.autoTable({
+          startY: y,
+          head: [
+            [{ content: title, colSpan: 2, styles: { fontStyle: 'bold', fillColor: [230, 225, 218], textColor: 0 } }]
+          ],
+          body: rows.map(function(r, i) { return [{ content: String(i + 1) + '.', styles: { halign: 'center',
+                cellWidth: 14, fontStyle: 'bold' } }, r || '']; }),
+          margin: { left: margin, right: margin },
+          styles: { fontSize: 10, cellPadding: 5, lineColor: [180, 170, 160], lineWidth: 0.3 },
+          columnStyles: { 0: { cellWidth: 14 }, 1: { cellWidth: pw - margin * 2 - 14 } }
+        });
+        y = doc.lastAutoTable.finalY + 8;
+      }
+
+      doc.setFillColor(26, 26, 46);
+      doc.roundedRect(margin, y, pw - margin * 2, 18, 3, 3, 'F');
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(14);
+      doc.setTextColor(255, 255, 255);
+      doc.text('Exercise on Decision Making', pw / 2, y + 11, { align: 'center' });
+      doc.setTextColor(0);
+      y += 24;
+
+      var chips = [
+        { l: 'Name', v: gName }, { l: 'Email', v: gEmail }, { l: 'Phone', v: gPhone },
+        { l: 'Company', v: gCompany }, { l: 'Role', v: gDesig }, { l: 'Address', v: gAddress }
+      ];
+      var cW = (pw - margin * 2) / 3 - 2,
+        cH = 16;
+      var cX = margin,
+        cY = y;
+      chips.forEach(function(d, i) {
+        doc.setFillColor(247, 243, 238);
+        doc.rect(cX, cY, cW, cH, 'F');
+        doc.setDrawColor(217, 208, 196);
+        doc.rect(cX, cY, cW, cH, 'S');
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7.5);
+        doc.setTextColor(61, 90, 153);
+        doc.text(d.l + ':', cX + 4, cY + 6);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        doc.setTextColor(26, 26, 46);
+        doc.text(doc.splitTextToSize(d.v || '-', cW - 8)[0], cX + 4, cY + 13);
+        cX += cW + 3;
+        if ((i + 1) % 3 === 0) { cX = margin;
+          cY += cH + 4; }
+      });
+      y = cY + cH + 10;
+
+      var nowStr = new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit',
+        minute: '2-digit', hour12: true });
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(8.5);
+      doc.setTextColor(120);
+      doc.text('Submitted: ' + nowStr, margin, y);
+      y += 8;
+
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(10);
+      doc.setTextColor(80);
+      doc.text('Record your responses.', margin, y);
+      y += 8;
+
+      var lp = ['lp4', 'lp5', 'lp6'].map(function(id) { return (document.getElementById(id) && document.getElementById(id)
+          .value) || ''; });
+      responseTable('Most Significant "learning points"', lp);
+
+      chk(50);
+      stepLabel('Step Two:');
+      stepDesc('Identify what it is that you want to keep doing as a result of this Module. Record your responses.');
+      var kd = ['kd4', 'kd5', 'kd6'].map(function(id) { return (document.getElementById(id) && document.getElementById(id)
+          .value) || ''; });
+      responseTable('Most Significant "Keep Doing" Responses', kd);
+
+      doc.addPage();
+      y = margin;
+      stepLabel('Step Three:');
+      stepDesc('Identify what it is that you want to stop doing as a result of this Module. Record your responses.');
+      var sd = ['sd4', 'sd5', 'sd6'].map(function(id) { return (document.getElementById(id) && document.getElementById(id)
+          .value) || ''; });
+      responseTable('Most Significant "Stop Doing" Responses', sd);
+
+      var pdfBlob = doc.output('blob');
+      var safeName = gName.replace(/\s+/g, '-').replace(/[^A-Za-z0-9_\-]/g, '_');
+      var fname = 'DM-' + (safeName || 'participant') + '-' + Date.now() + '.pdf';
+      var dlUrl = URL.createObjectURL(pdfBlob);
+      var a = document.createElement('a');
+      a.href = dlUrl;
+      a.download = fname;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function() { URL.revokeObjectURL(dlUrl);
+        document.body.removeChild(a); }, 2000);
+
+      lastBuiltBlob = pdfBlob;
+      lastBuiltName = fname;
+      lastBuiltMeta = {
+        name: gName,
+        phone: gPhone,
+        email: gEmail,
+        company: gCompany,
+        designation: gDesig,
+        address: gAddress,
+        journey: hist.concat(cur === null ? [] : [cur]),
+        choices: choiceLog,
+        learning: { lp: lp, kd: kd, sd: sd },
+        submitted_at: new Date().toISOString()
+      };
+
+      // Skip server upload since we're self-contained
+      showSubmitStatus('✓ Your report has been downloaded successfully.', 'success', { takeAgain: true });
+      suppressPersist = true;
+      clearStoredSession();
+      btn.disabled = false;
+    }
+
+    // ===== SUBMIT STATUS =====
+    function showSubmitStatus(msg, kind, opts) {
+      opts = opts || {};
+      var el = document.getElementById('submitStatus');
+      if (!el) return;
+      el.className = 'submit-status' + (kind === 'success' ? ' success' : '');
+      el.textContent = '';
+      String(msg).split('\n').forEach(function(line, i) {
+        if (i > 0) el.appendChild(document.createElement('br'));
+        el.appendChild(document.createTextNode(line));
+      });
+      if (opts.takeAgain) {
+        var b2 = document.createElement('button');
+        b2.type = 'button';
+        b2.className = 'btn-inline secondary';
+        b2.textContent = 'Take exercise again';
+        b2.addEventListener('click', takeAgain);
+        el.appendChild(document.createElement('br'));
+        el.appendChild(b2);
+      }
+      el.style.display = 'block';
+    }
+
+    function clearSubmitStatus() { var el = document.getElementById('submitStatus'); if (el) { el.style.display = 'none';
+        el.textContent = ''; } }
+
+    function takeAgain() {
+      suppressPersist = true;
+      if (persistDebounceIv) clearTimeout(persistDebounceIv);
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      try { localStorage.removeItem(FORM_DRAFT_KEY); } catch (e) {}
+      window.location.href = window.location.pathname;
+    }
+
+    // ===== PERSISTENCE =====
+    function persistSnapshotDebounced() {
+      if (persistDebounceIv) clearTimeout(persistDebounceIv);
+      persistDebounceIv = setTimeout(persistSnapshot, SAVE_DEBOUNCE_MS);
+    }
+
+    function persistSnapshot() {
+      if (suppressPersist) return;
+      if (currentScreen === 'secUserForm') return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          v: 1,
+          currentScreen: currentScreen,
+          cur: cur,
+          hist: hist,
+          choiceLog: choiceLog,
+          user: { gName: gName, gPhone: gPhone, gEmail: gEmail, gCompany: gCompany, gDesig: gDesig, gAddress: gAddress },
+          learning: collectLearning(),
+          startedAt: decStartedAt,
+          savedAt: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function collectLearning() {
+      var out = {};
+      ['lp4', 'lp5', 'lp6', 'kd4', 'kd5', 'kd6', 'sd4', 'sd5', 'sd6'].forEach(function(id) {
+        var el = document.getElementById(id);
+        out[id] = el ? el.value : '';
+      });
+      return out;
+    }
+
+    function clearStoredSession() {
+      if (persistDebounceIv) clearTimeout(persistDebounceIv);
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+
+    // ===== FORM DRAFT =====
+    function saveFormDraft() {
+      if (suppressPersist) return;
+      try {
+        localStorage.setItem(FORM_DRAFT_KEY, JSON.stringify({
+          v: 1,
+          u_name: gv('u_name'),
+          u_phone: gv('u_phone'),
+          u_email: gv('u_email'),
+          u_company: gv('u_company'),
+          u_designation: gv('u_designation'),
+          u_address: gv('u_address'),
+          savedAt: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function gv(id) { var el = document.getElementById(id); return el ? el.value : ''; }
+
+    function restoreFormDraft() {
+      try {
+        var raw = localStorage.getItem(FORM_DRAFT_KEY);
+        if (!raw) return;
+        var d = JSON.parse(raw);
+        if (!d || d.v !== 1) return;
+        if (Date.now() - (d.savedAt || 0) > 2 * 60 * 60 * 1000) { localStorage.removeItem(FORM_DRAFT_KEY); return; }
+        ['u_name', 'u_phone', 'u_email', 'u_company', 'u_designation', 'u_address'].forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el && typeof d[id] === 'string' && d[id] !== '') el.value = d[id];
+        });
+      } catch (e) {}
+    }
+
+    function clearFormDraft() { try { localStorage.removeItem(FORM_DRAFT_KEY); } catch (e) {} }
+
+    // ===== RESUME =====
+    function getNavigationType() {
+      try {
+        var entries = performance.getEntriesByType('navigation');
+        if (entries && entries.length) return entries[0].type;
+      } catch (e) {}
+      try {
+        var t = (performance.navigation || {}).type;
+        if (t === 1) return 'reload';
+        if (t === 2) return 'back_forward';
+      } catch (e) {}
+      return 'navigate';
+    }
+
+    function loadStoredSnapshot() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        var snap = JSON.parse(raw);
+        if (!snap || snap.v !== 1) return null;
+        var nav = getNavigationType();
+        if (nav !== 'reload' && nav !== 'back_forward') { localStorage.removeItem(STORAGE_KEY); return null; }
+        if (Date.now() - (snap.savedAt || 0) > 60 * 60 * 1000) { localStorage.removeItem(STORAGE_KEY); return null; }
+        if (!snap.user || !snap.user.gName) { localStorage.removeItem(STORAGE_KEY); return null; }
+        if (snap.currentScreen === 'secUserForm') { localStorage.removeItem(STORAGE_KEY); return null; }
+        return snap;
+      } catch (e) { try { localStorage.removeItem(STORAGE_KEY); } catch (e2) {} return null; }
+    }
+
+    function bindResume() {
+      var snap = loadStoredSnapshot();
+      if (!snap) return;
+      var card = document.getElementById('resumeCard');
+      if (!card) return;
+      card.style.display = 'block';
+      document.getElementById('resumeBtn').addEventListener('click', function() {
+        restoreFromSnapshot(snap);
+        card.style.display = 'none';
+      });
+      document.getElementById('discardBtn').addEventListener('click', function() {
+        clearStoredSession();
+        card.style.display = 'none';
+      });
+    }
+
+    function restoreFromSnapshot(snap) {
+      var u = snap.user || {};
+      gName = u.gName || '';
+      gPhone = u.gPhone || '';
+      gEmail = u.gEmail || '';
+      gCompany = u.gCompany || '';
+      gDesig = u.gDesig || '';
+      gAddress = u.gAddress || '';
+      hist = Array.isArray(snap.hist) ? snap.hist : [];
+      cur = (typeof snap.cur === 'number') ? snap.cur : null;
+      choiceLog = Array.isArray(snap.choiceLog) ? snap.choiceLog : [];
+
+      document.getElementById('secUserForm').style.display = 'none';
+
+      if (snap.learning) {
+        Object.keys(snap.learning).forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el && snap.learning[id]) el.value = snap.learning[id];
+        });
+      }
+
+      if (snap.currentScreen === 'introSection') {
+        document.getElementById('introSection').style.display = 'block';
+        currentScreen = 'introSection';
+      } else if (snap.currentScreen === 'learning') {
+        decStartedAt = (typeof snap.startedAt === 'number') ? snap.startedAt : Date.now();
+        decTimeExpired = false;
+        if (Math.floor((Date.now() - decStartedAt) / 1000) >= DEC_LIMIT_SECS) { decHandleTimeUp(); return; }
+        decStartTimer();
+        document.getElementById('tracker').style.display = 'block';
+        updateTracker(hist.concat(cur === null ? [] : [cur]));
+        showLearning();
+        checkSubmitReady();
+      } else if (snap.currentScreen === 'page' && cur !== null) {
+        decStartedAt = (typeof snap.startedAt === 'number') ? snap.startedAt : Date.now();
+        decTimeExpired = false;
+        if (Math.floor((Date.now() - decStartedAt) / 1000) >= DEC_LIMIT_SECS) { decHandleTimeUp(); return; }
+        decStartTimer();
+        document.getElementById('tracker').style.display = 'block';
+        var target = cur;
+        cur = null;
+        goPage(target);
+      } else {
+        document.getElementById('introSection').style.display = 'block';
+        currentScreen = 'introSection';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===== TIMER =====
+    function decFmt(t) { var m = Math.floor(t / 60),
+        sx = t % 60; return (m < 10 ? '0' + m : m) + ':' + (sx < 10 ? '0' + sx : sx); }
+
+    function decEnsureTimerEl() {
+      var el = document.getElementById('decTimer');
+      if (el) return el;
+      var bar = document.createElement('div');
+      bar.id = 'decTimerBar';
+      bar.style.cssText = 'position:fixed;top:10px;right:12px;z-index:9999;';
+      bar.innerHTML =
+        '<span style="font-weight:700;font-variant-numeric:tabular-nums;background:#111827;color:#fff;padding:6px 12px;border-radius:999px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.2);">\u23F1\uFE0F <span id="decTimer">00:00</span></span>';
+      document.body.appendChild(bar);
+      return document.getElementById('decTimer');
+    }
+
+    function decRemoveTimerEl() { var b = document.getElementById('decTimerBar'); if (b && b.parentNode) b.parentNode.removeChild(
+        b); }
+
+    function decStartTimer() {
+      if (decTimerIv) clearInterval(decTimerIv);
+      if (!decStartedAt) decStartedAt = Date.now();
+      var paint = function() {
+        var elapsed = Math.max(0, Math.floor((Date.now() - decStartedAt) / 1000));
+        var el = decEnsureTimerEl();
+        if (elapsed >= DEC_LIMIT_SECS) { if (el) el.textContent = decFmt(DEC_LIMIT_SECS);
+          decHandleTimeUp(); return; }
+        if (el) {
+          el.textContent = decFmt(elapsed);
+          var badge = el.parentNode;
+          if (badge && badge.style) {
+            badge.style.background = (elapsed >= DEC_LIMIT_SECS - 60) ? '#b91c1c' : '#111827';
+          }
+        }
+      };
+      paint();
+      decTimerIv = setInterval(paint, 1000);
+    }
+
+    function decHandleTimeUp() {
+      if (decTimeExpired) return;
+      decTimeExpired = true;
+      if (decTimerIv) { clearInterval(decTimerIv);
+        decTimerIv = null; }
+      decRemoveTimerEl();
+      suppressPersist = true;
+      clearStoredSession();
+      ['introSection', 'tracker', 'secUserForm'].forEach(function(id) { var e = document.getElementById(id); if (e) e.style
+          .display = 'none'; });
+      document.querySelectorAll('.page-section').forEach(function(p) { p.classList.remove('active'); });
+      var mount = document.getElementById('page-mount') || document.body;
+      if (mount) {
+        mount.classList.add('active');
+        mount.innerHTML =
+          '<div style="max-width:560px;margin:clamp(28px,8vh,60px) auto;text-align:center;padding:clamp(24px,5vw,40px) clamp(18px,4vw,28px);">' +
+          '<div style="font-size:48px;line-height:1;margin-bottom:18px;">\u23F1\uFE0F</div>' +
+          '<h2 style="margin:0 0 12px;color:#b91c1c;font-weight:700;">Time\u2019s up</h2>' +
+          '<p style="margin:0 0 8px;color:#374151;font-size:16px;line-height:1.6;">The 10-minute time limit for this assessment has been reached, so it has been closed.</p>' +
+          '<p style="margin:0;color:#6b7280;font-size:14px;line-height:1.6;">Your responses were not scored. Tap \u201cStart over\u201d below to take the assessment again.</p>' +
+          '<button type="button" id="timeUpRestartBtn" style="margin-top:22px;padding:14px 28px;min-height:48px;font-size:16px;font-weight:700;color:#fff;background:#b91c1c;border:none;border-radius:10px;cursor:pointer;width:100%;max-width:280px;">Start over</button>' +
+          '</div>';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+  })();
+</script>
+</body>
+</html>

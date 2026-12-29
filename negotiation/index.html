@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Negotiation Style Assessment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================================
+           RESET & BASE — BLACK & WHITE THEME
+           ============================================================ */
+        :root {
+            --bg: #ffffff;
+            --surface: #f8f9fa;
+            --surface2: #e9ecef;
+            --surface3: #dee2e6;
+            --text: #1a1a1a;
+            --text2: #495057;
+            --text3: #6c757d;
+            --border: #ced4da;
+            --border2: #adb5bd;
+            --shadow: 0 4px 24px rgba(0,0,0,0.08);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.25s ease;
+            --danger: #b91c1c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .app-shell {
+            max-width: 920px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .app-header {
+            text-align: center;
+            padding: 28px 20px 20px;
+            border-bottom: 3px solid var(--text);
+            margin-bottom: 24px;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text3);
+            background: var(--surface2);
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+        .app-header h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .app-header p {
+            font-size: 1rem;
+            color: var(--text2);
+            font-weight: 400;
+        }
+
+        /* ============================================================
+           PROGRESS TAPE
+           ============================================================ */
+        .progress-tape {
+            height: 4px;
+            background: var(--surface2);
+            margin-bottom: 24px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-tape-fill {
+            height: 100%;
+            background: var(--text);
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 2px;
+        }
+
+        /* ============================================================
+           CARD
+           ============================================================ */
+        .card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            animation: fadeUp 0.5s ease forwards;
+            opacity: 0;
+            transform: translateY(16px);
+        }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .card > p {
+            color: var(--text2);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        /* ============================================================
+           FORM
+           ============================================================ */
+        .user-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 22px;
+        }
+        .full-width { grid-column: span 2; }
+
+        .form-group {
+            position: relative;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text2);
+            margin-bottom: 6px;
+        }
+        .form-group label .req {
+            color: var(--danger);
+            font-weight: 800;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            outline: none;
+        }
+        .form-group input:focus {
+            border-color: var(--text);
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.08);
+        }
+        .form-group input::placeholder {
+            color: var(--text3);
+            opacity: 0.6;
+        }
+        .form-group input.input-invalid {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px rgba(185,28,28,0.12);
+        }
+
+        .phone-input-wrapper {
+            display: flex;
+            align-items: stretch;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            transition: var(--transition);
+            background: var(--bg);
+        }
+        .phone-input-wrapper:focus-within {
+            border-color: var(--text);
+            box-shadow: 0 0 0 3px rgba(0,0,0,0.08);
+        }
+        .phone-input-wrapper.input-invalid {
+            border-color: var(--danger);
+            box-shadow: 0 0 0 3px rgba(185,28,28,0.12);
+        }
+        .phone-prefix {
+            padding: 12px 14px;
+            background: var(--surface2);
+            color: var(--text2);
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-right: 2px solid var(--border);
+            flex-shrink: 0;
+        }
+        .phone-input-wrapper input {
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            flex: 1;
+        }
+        .phone-input-wrapper input:focus {
+            box-shadow: none !important;
+        }
+
+        .form-summary {
+            display: none;
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            background: #fef2f2;
+            border: 2px solid var(--danger);
+            color: #991b1b;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+        .form-summary strong {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+        .error-message {
+            color: var(--danger);
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .consent-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding-top: 4px;
+        }
+        .consent-row input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            accent-color: var(--text);
+            margin-top: 2px;
+            cursor: pointer;
+        }
+        .consent-row label {
+            font-size: 0.9rem;
+            color: var(--text2);
+            line-height: 1.5;
+            cursor: pointer;
+        }
+        .consent-row label a {
+            color: var(--text);
+            font-weight: 600;
+            text-underline-offset: 2px;
+        }
+
+        /* ============================================================
+           BUTTONS — B&W
+           ============================================================ */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px 32px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--bg);
+            background: var(--text);
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: #000000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+        .btn-primary:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+            transition: 0.5s;
+        }
+        .btn-primary:hover::after { left: 100%; }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--border);
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-ghost:hover:not(:disabled) {
+            background: var(--surface2);
+        }
+        .btn-ghost:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px dashed var(--border);
+            color: var(--text2);
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .btn-outline:hover:not(:disabled) {
+            border-style: solid;
+            border-color: var(--text);
+            background: var(--surface);
+        }
+
+        /* ============================================================
+           RESUME CARD
+           ============================================================ */
+        .resume-card {
+            display: none;
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+            border: 2px solid var(--border);
+            margin-bottom: 18px;
+        }
+        .resume-card strong {
+            display: block;
+            font-size: 1rem;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+        .resume-card p {
+            font-size: 0.88rem;
+            color: var(--text2);
+            margin-bottom: 12px;
+        }
+        .resume-card .row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .resume-card .row button {
+            padding: 8px 20px;
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.88rem;
+            border: 2px solid var(--text);
+            background: var(--text);
+            color: var(--bg);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .resume-card .row button.secondary {
+            background: transparent;
+            color: var(--text);
+        }
+        .resume-card .row button:hover {
+            transform: scale(0.97);
+        }
+
+        /* ============================================================
+           ASSESSMENT LAYOUT
+           ============================================================ */
+        .right-header {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+        .timer-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: var(--surface2);
+            border: 2px solid var(--border);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .timer-pill .time {
+            font-variant-numeric: tabular-nums;
+            font-weight: 700;
+            min-width: 48px;
+        }
+        .timer-pill.warning .time {
+            color: var(--danger);
+        }
+
+        .progress-shell {
+            width: 220px;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text3);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .progress-bar {
+            height: 6px;
+            border-radius: 999px;
+            background: var(--surface2);
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--text);
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+        .question-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .chip {
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .chip.qno {
+            background: var(--text);
+            color: var(--bg);
+        }
+        .chip.situation-title {
+            background: var(--surface2);
+            color: var(--text2);
+            border: 1px solid var(--border);
+        }
+
+        .question-body {
+            margin-bottom: 16px;
+        }
+        .question-text {
+            font-size: 1.05rem;
+            color: var(--text);
+            line-height: 1.6;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+        .option-pill {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--text2);
+        }
+        .option-pill:hover {
+            border-color: var(--border2);
+            background: var(--surface);
+        }
+        .option-pill input {
+            margin-top: 3px;
+            flex-shrink: 0;
+            accent-color: var(--text);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        .option-pill .option-label {
+            font-weight: 700;
+            color: var(--text3);
+            min-width: 24px;
+        }
+        .option-pill .option-text {
+            flex: 1;
+            color: var(--text);
+        }
+        .option-pill.selected {
+            border-color: var(--text);
+            background: var(--surface);
+        }
+        .option-pill.selected .option-label {
+            color: var(--text);
+        }
+
+        .dots-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border);
+        }
+        .dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            background: var(--bg);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 8px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text3);
+        }
+        .dot:hover {
+            transform: scale(1.1);
+            border-color: var(--text);
+        }
+        .dot.current {
+            border-color: var(--text);
+            background: var(--text);
+            color: var(--bg);
+        }
+        .dot.answered {
+            border-color: var(--text);
+            background: var(--surface);
+            color: var(--text);
+        }
+        .dot.pending {
+            opacity: 0.4;
+        }
+
+        .nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 14px;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .error {
+            color: var(--danger);
+            font-size: 0.9rem;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+        .error.hidden { display: none; }
+
+        /* ============================================================
+           RESULTS
+           ============================================================ */
+        .results-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .results-title-main {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+        .results-subtitle {
+            font-size: 0.95rem;
+            color: var(--text2);
+        }
+        .results-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .results-card {
+            padding: 20px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .results-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .results-card.hidden {
+            display: none;
+        }
+
+        .results-card-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .results-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+        .style-tag {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 999px;
+            background: var(--surface2);
+            border: 2px solid var(--border);
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+        .style-description {
+            font-size: 0.95rem;
+            color: var(--text2);
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        .hint {
+            font-size: 0.85rem;
+            color: var(--text3);
+            margin-top: 2px;
+        }
+
+        .hbar-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 12px 0;
+        }
+        .hbar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .hbar-label {
+            width: 170px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text);
+            text-align: left;
+        }
+        .hbar-track {
+            flex: 1;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--surface2);
+            overflow: hidden;
+        }
+        .hbar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--text);
+            border-radius: 999px;
+            transition: width 0.5s ease;
+        }
+        .hbar-score {
+            width: 60px;
+            text-align: right;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0 14px;
+        }
+        .tiny-pill {
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .enhanced-user-details {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 16px 20px;
+            margin-bottom: 18px;
+        }
+        .enhanced-user-details .detail-item {
+            display: flex;
+            padding: 4px 0;
+            font-size: 0.9rem;
+        }
+        .enhanced-user-details .detail-label {
+            font-weight: 700;
+            color: var(--text2);
+            width: 100px;
+            flex-shrink: 0;
+        }
+        .enhanced-user-details .detail-value {
+            color: var(--text);
+        }
+
+        .formal-sheet {
+            margin-top: 16px;
+            padding: 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+        }
+        .formal-title {
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+        .formal-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .formal-table th {
+            background: var(--text);
+            color: var(--bg);
+            padding: 8px 6px;
+            border: 1px solid var(--text);
+            font-weight: 700;
+            text-align: center;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .formal-table td {
+            padding: 8px 6px;
+            border: 1px solid var(--border);
+            text-align: center;
+            color: var(--text2);
+        }
+        .formal-table tbody tr:nth-child(even) td {
+            background: var(--surface);
+        }
+        .formal-table tbody tr:hover td {
+            background: var(--surface2);
+        }
+        .formal-table tfoot th {
+            background: var(--surface2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            font-weight: 700;
+            padding: 8px 6px;
+            text-align: center;
+        }
+        .circle {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--text);
+            color: var(--bg);
+            font-weight: 700;
+            font-size: 0.85rem;
+            min-width: 28px;
+        }
+
+        .dominant-style-text {
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-top: 10px;
+            padding: 8px;
+            border-top: 2px solid var(--border);
+        }
+
+        .summary-block {
+            margin-top: 14px;
+            padding: 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+        }
+        .summary-block h3 {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text2);
+            margin-bottom: 6px;
+        }
+        .summary-block p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text);
+        }
+        .summary-block strong {
+            color: var(--text);
+        }
+
+        .tips-block {
+            margin-top: 12px;
+            padding: 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface);
+        }
+        .tips-block h3 {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text2);
+            margin-bottom: 6px;
+        }
+        .tips-block ul {
+            margin: 6px 0 0 20px;
+            padding: 0;
+        }
+        .tips-block li {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .submit-status {
+            display: none;
+            margin-top: 14px;
+            padding: 14px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            border: 2px solid var(--border);
+            background: var(--surface);
+            color: var(--text2);
+        }
+        .submit-status.success {
+            border-color: var(--text);
+            color: var(--text);
+        }
+        .submit-status .btn-inline {
+            margin-top: 10px;
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            border: 2px solid var(--text);
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            background: var(--text);
+            color: var(--bg);
+            font-size: 0.82rem;
+            transition: var(--transition);
+        }
+        .submit-status .btn-inline:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        .submit-status .btn-inline:hover:not(:disabled) {
+            transform: scale(0.97);
+        }
+
+        /* ============================================================
+           LOADING OVERLAY
+           ============================================================ */
+        .score-loading {
+            position: fixed;
+            inset: 0;
+            background: rgba(255,255,255,0.92);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+        .score-loader {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--border);
+            border-top-color: var(--text);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 16px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .score-loading-text {
+            color: var(--text);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        #pdf-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(255,255,255,0.92);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+        #pdf-overlay.active { display: flex; }
+        .pdf-spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--border);
+            border-top-color: var(--text);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        .pdf-overlay-text { color: var(--text); font-size: 1rem; font-weight: 600; }
+        .pdf-overlay-sub { color: var(--text3); font-size: 0.85rem; }
+
+        /* ============================================================
+           TIMEOUT
+           ============================================================ */
+        .timeout-box {
+            max-width: 480px;
+            margin: 40px auto;
+            text-align: center;
+            padding: 32px 24px;
+            border: 2px solid var(--danger);
+            border-radius: var(--radius);
+            background: var(--bg);
+        }
+        .timeout-box .icon { font-size: 3rem; margin-bottom: 12px; }
+        .timeout-box h2 { color: var(--danger); font-weight: 800; margin-bottom: 8px; }
+        .timeout-box p { color: var(--text2); font-size: 0.95rem; line-height: 1.6; }
+        .timeout-box .btn-restart {
+            margin-top: 20px;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--bg);
+            background: var(--danger);
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
+        .timeout-box .btn-restart:hover { background: #991b1b; transform: scale(0.97); }
+
+        /* ============================================================
+           UTILITY
+           ============================================================ */
+        .page-hidden { display: none !important; }
+        .page-visible { display: block !important; }
+        .hidden { display: none !important; }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 768px) {
+            body { padding: 12px; }
+            .card { padding: 20px 18px; }
+            .app-header h1 { font-size: 1.6rem; }
+            .user-form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .right-header { align-items: stretch; }
+            .progress-shell { width: 100%; }
+            .hbar-label { width: 120px; font-size: 0.8rem; }
+            .results-header-row { flex-direction: column; align-items: stretch; }
+            .enhanced-user-details .detail-item { flex-wrap: wrap; }
+            .enhanced-user-details .detail-label { width: 80px; }
+        }
+
+        @media (max-width: 480px) {
+            .app-header h1 { font-size: 1.3rem; }
+            .card { padding: 16px 12px; }
+            .option-pill { font-size: 0.88rem; padding: 10px 12px; }
+            .nav-row { flex-direction: column; align-items: stretch; }
+            .nav-buttons { justify-content: center; }
+            .question-top-row { flex-direction: column; align-items: flex-start; }
+            .hbar-row { flex-wrap: wrap; }
+            .hbar-label { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="app-header">
+        <div class="badge">📝 Details • Negotiation Style</div>
+        <h1>Negotiation Style Assessment</h1>
+        <p>Discover your negotiation style in 10 minutes</p>
+    </header>
+
+    <div class="progress-tape"><div class="progress-tape-fill" id="hdrBar"></div></div>
+
+    <!-- STEP 1: USER DETAILS FORM -->
+    <div id="userFormSection">
+        <div class="card">
+            <h2>Assessment Details</h2>
+            <p>Please enter your details before starting the Negotiation Style Assessment.</p>
+
+            <div class="resume-card" id="resumeCard">
+                <strong>Resume your assessment?</strong>
+                <p>We found an assessment in progress on this device. You can continue where you left off, or start fresh.</p>
+                <div class="row">
+                    <button type="button" id="resumeBtn">Resume →</button>
+                    <button type="button" id="discardBtn" class="secondary">Start fresh</button>
+                </div>
+            </div>
+
+            <form id="userDetailsForm" action="javascript:void(0)" autocomplete="off" novalidate>
+                <div class="form-summary" id="formSummary"></div>
+                <div class="user-form-grid">
+                    <div class="form-group full-width">
+                        <label for="u_name">Full Name <span class="req">*</span></label>
+                        <input type="text" id="u_name" maxlength="100" autocomplete="name" placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="u_phone">Phone Number <span class="req">*</span></label>
+                        <div class="phone-input-wrapper" id="phone-wrap">
+                            <span class="phone-prefix">+91</span>
+                            <input type="tel" id="u_phone" placeholder="98765 43210" maxlength="10" inputmode="numeric" autocomplete="tel-national">
+                        </div>
+                        <span class="error-message" id="phoneError">Please enter a valid 10-digit mobile number.</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="u_email">Email Address <span class="req">*</span></label>
+                        <input type="email" id="u_email" maxlength="200" autocomplete="email" placeholder="john@company.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="u_company">Company / Organization <span class="req">*</span></label>
+                        <input type="text" id="u_company" maxlength="200" autocomplete="organization" placeholder="Acme Corp">
+                    </div>
+                    <div class="form-group">
+                        <label for="u_designation">Designation / Role <span class="req">*</span></label>
+                        <input type="text" id="u_designation" maxlength="200" autocomplete="organization-title" placeholder="Manager">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="u_address">Address <span class="req">*</span></label>
+                        <input type="text" id="u_address" maxlength="300" autocomplete="street-address" placeholder="123 Street, City, Country">
+                    </div>
+                    <div class="form-group full-width" style="flex-direction:row;align-items:center;gap:10px;">
+                        <input type="checkbox" id="u_consent" style="width:20px;height:20px;accent-color:var(--text);cursor:pointer;">
+                        <label for="u_consent" style="margin:0;cursor:pointer;font-weight:500;color:var(--text2);">I consent to providing my details for this assessment. See our <a id="privacyLink" href="#" style="color:var(--text);font-weight:600;text-underline-offset:2px;">privacy notice</a>.</label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Start Assessment →</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- STEP 2: THE TEST -->
+    <div id="pageAssessment" class="page-hidden">
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;">
+                <div>
+                    <div class="badge" style="margin-bottom:4px;">🧠 Negotiation Style • 12 situations</div>
+                    <h2 style="font-size:1.3rem;">Negotiation Style Assessment</h2>
+                </div>
+                <div class="right-header">
+                    <div class="timer-pill" id="timerPill">
+                        ⏱️ <span>Timer:</span>
+                        <span class="time" id="timerText">10:00</span>
+                    </div>
+                    <div class="progress-shell">
+                        <div class="progress-label">
+                            <span id="progressLabel">Question 1 of 12</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="questionCardInner">
+                <div class="question-top-row">
+                    <div class="chip qno" id="questionChip">Situation 1</div>
+                    <div class="chip situation-title" id="situationTitle">Negotiating Situation 1</div>
+                </div>
+                <div class="question-body">
+                    <p class="question-text" id="questionText"></p>
+                    <div class="options" id="optionsContainer"></div>
+                </div>
+                <div class="dots-row" id="dotsRow"></div>
+                <div class="nav-row">
+                    <button type="button" class="btn-outline" id="clearBtn">Clear choice</button>
+                    <div class="nav-buttons">
+                        <button type="button" class="btn-ghost" id="prevBtn">← Previous</button>
+                        <button type="button" class="btn-primary" id="nextBtn" style="width:auto;padding:10px 24px;margin:0;">Next →</button>
+                    </div>
+                </div>
+                <div id="slideError" class="error hidden">Please select an option before moving on.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 3: RESULTS -->
+    <div id="pageResults" class="page-hidden">
+        <div class="results-header-row">
+            <div>
+                <div class="badge">✅ Results • Negotiation Style</div>
+                <h2 class="results-title-main">Your Negotiation Style Profile</h2>
+                <p class="results-subtitle">Based on your choices across all 12 situations.</p>
+            </div>
+            <div class="results-actions">
+                <button type="button" class="btn-ghost" id="retakeBtnTop">🔁 Retake</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div id="resultsPanel" class="results-card hidden">
+                <div id="contentToPrint">
+                    <div id="pdfPage1">
+                        <div id="reportUserDetails" class="enhanced-user-details"></div>
+                        <div class="results-card-heading">
+                            <div>
+                                <div class="results-title">Overall profile</div>
+                                <p id="answeredHint" class="hint"></p>
+                            </div>
+                            <div id="topStyleTag" class="style-tag"></div>
+                        </div>
+                        <p id="styleDescription" class="style-description"></p>
+                        <div class="hbar-container">
+                            <div class="hbar-row">
+                                <div class="hbar-label">Balanced (B)</div>
+                                <div class="hbar-track"><div class="hbar-fill" id="hbarB"></div></div>
+                                <div class="hbar-score" id="scoreTextB"></div>
+                            </div>
+                            <div class="hbar-row">
+                                <div class="hbar-label">Comforting (C)</div>
+                                <div class="hbar-track"><div class="hbar-fill" id="hbarC"></div></div>
+                                <div class="hbar-score" id="scoreTextC"></div>
+                            </div>
+                            <div class="hbar-row">
+                                <div class="hbar-label">Assertive (A)</div>
+                                <div class="hbar-track"><div class="hbar-fill" id="hbarA"></div></div>
+                                <div class="hbar-score" id="scoreTextA"></div>
+                            </div>
+                            <div class="hbar-row">
+                                <div class="hbar-label">Negotiator / Collaborative (N)</div>
+                                <div class="hbar-track"><div class="hbar-fill" id="hbarN"></div></div>
+                                <div class="hbar-score" id="scoreTextN"></div>
+                            </div>
+                        </div>
+                        <div class="pill-row">
+                            <span class="tiny-pill" id="pillB">Balanced (B): 0</span>
+                            <span class="tiny-pill" id="pillC">Comforting (C): 0</span>
+                            <span class="tiny-pill" id="pillA">Assertive (A): 0</span>
+                            <span class="tiny-pill" id="pillN">Negotiator / Collaborative (N): 0</span>
+                        </div>
+                        <div class="formal-sheet">
+                            <h3 class="formal-title">ANSWER SHEET – SELECTED ACTIONS</h3>
+                            <table class="formal-table" id="selectedActionsTable">
+                                <thead><tr><th>Situation No.</th><th>Selected Action</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="pdfPage2">
+                        <div class="formal-sheet">
+                            <h3 class="formal-title">ANSWER SHEET – NEGOTIATING STYLE ANALYSIS</h3>
+                            <table class="formal-table" id="styleAnalysisTable">
+                                <thead>
+                                    <tr><th rowspan="2">Situation No</th><th colspan="4">Column Number</th></tr>
+                                    <tr><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+                                </thead>
+                                <tbody></tbody>
+                                <tfoot>
+                                    <tr>
+                                        <th>No. of rings in each column</th>
+                                        <th id="ring1">0</th><th id="ring2">0</th>
+                                        <th id="ring3">0</th><th id="ring4">0</th>
+                                    </tr>
+                                    <tr><th>Negotiating Style</th><th>B</th><th>C</th><th>A</th><th>N</th></tr>
+                                </tfoot>
+                            </table>
+                            <div id="dominantStyleText" class="dominant-style-text"></div>
+                        </div>
+                        <div id="summaryBlock" class="summary-block"></div>
+                        <div id="tipsBlock" class="tips-block"></div>
+                    </div>
+                </div>
+
+                <div id="submitStatus" class="submit-status"></div>
+                <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+                    <button type="button" class="btn-ghost" id="retakeBtn">🔁 Retake assessment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PDF Loading Overlay -->
+<div id="pdf-overlay">
+    <div class="pdf-spinner"></div>
+    <div class="pdf-overlay-text">Generating your report…</div>
+    <div class="pdf-overlay-sub">Please wait</div>
+</div>
+
+<script>
+(function() {
+    'use strict';
+
+    // ================================================================
+    // THE 12 SITUATIONS — embedded directly in the JS
+    // ================================================================
+    var SITUATIONS = [
+        {
+            id: 1,
+            title: "Negotiating Situation 1",
+            text: "A regular client has not paid recent invoices after a fire stopped production and caused financial difficulties.",
+            options: {
+                A: "Leave matters until the company has overcome its financial problems.",
+                B: "Say your company never negotiates on credit terms; payment must be made as agreed.",
+                C: "Agree to extended credit but charge a very high premium for delayed payment.",
+                D: "Schedule staged payments at a low premium covering the cost of delay."
+            }
+        },
+        {
+            id: 2,
+            title: "Negotiating Situation 2",
+            text: "You almost completed a major contract. The buyer says if you reduce the price on this deal, they may switch all future business to you.",
+            options: {
+                A: "Speak to your Financial Director about a small discount.",
+                B: "Get the buyer to discuss the possible future business in more detail.",
+                C: "Offer an attractive discount to secure the present contract.",
+                D: "Stress that no discounts can be given under any circumstances."
+            }
+        },
+        {
+            id: 3,
+            title: "Negotiating Situation 3",
+            text: "A client who always pays on time asks for an extra 30 days' credit; you estimate this concession costs 1.5%.",
+            options: {
+                A: "Extend credit but charge a 2% premium.",
+                B: "Explain that your terms of payment are non-negotiable.",
+                C: "Agree and charge a 1.5% premium.",
+                D: "Help them this time but charge a 1.7% premium."
+            }
+        },
+        {
+            id: 4,
+            title: "Negotiating Situation 4",
+            text: "You are about to land a contract for six fork-lift trucks. As a final concession the buyer wants your company name painted on the trucks.",
+            options: {
+                A: "Agree and waive any charge in view of the size of the contract.",
+                B: "Say you must check with your Finance Director to see what to charge.",
+                C: "Do it but charge Rs. 250 for all six trucks.",
+                D: "Agree but advise there will be a Rs. 325 charge."
+            }
+        },
+        {
+            id: 5,
+            title: "Negotiating Situation 5",
+            text: "You sold audio-visual equipment worth Rs. 1,50,000 to a local authority. They now want more but say two items supplied earlier were faulty (Rs. 2,500).",
+            options: {
+                A: "Issue a credit note for Rs. 2,500.",
+                B: "Arrange replacement equipment while the faulty pieces are repaired.",
+                C: "Delay any decision until your technical department has examined them.",
+                D: "Supply two new pieces immediately in exchange for the faulty items."
+            }
+        },
+        {
+            id: 6,
+            title: "Negotiating Situation 6",
+            text: "You supply computer software to a company having problems implementing it. They ask if you can provide training.",
+            options: {
+                A: "Send training consultants to their branches, charging only a nominal fee for travel and subsistence.",
+                B: "Suggest they send staff on your open training course for the full fee.",
+                C: "Arrange for specialists to visit their branches at no charge.",
+                D: "Say on-site training is not usual but you will check if it is possible this time."
+            }
+        },
+        {
+            id: 7,
+            title: "Negotiating Situation 7",
+            text: "Before approving a Rs. 150,000 contract the client presses for one final concession, preferring a cash discount.",
+            options: {
+                A: "Offer corporate hospitality worth Rs. 3,000.",
+                B: "Say you are not in a position to offer further concessions.",
+                C: "Offer a discount of 1%.",
+                D: "Offer free advertising worth Rs. 3,000."
+            }
+        },
+        {
+            id: 8,
+            title: "Negotiating Situation 8",
+            text: "As CEO of a small airline your New York–London flight is overbooked in business class, but there is spare capacity in economy.",
+            options: {
+                A: "Apologise and ask business-class passengers to take economy seats, assuring free drinks.",
+                B: "Offer Rs. 5,000 cash to any business-class passenger prepared to travel economy.",
+                C: "Offer a free London–Paris business-class return ticket later to anyone who trades down.",
+                D: "Hope that some business-class passengers do not check in."
+            }
+        },
+        {
+            id: 9,
+            title: "Negotiating Situation 9",
+            text: "A Managing Director of a new business won't start talking about your vending machines unless you guarantee a 5% discount.",
+            options: {
+                A: "Guarantee the 5% discount if he signs immediately.",
+                B: "Explain that there can be no discounts from the quoted price.",
+                C: "Offer a reduced discount of 2.5%.",
+                D: "Note his request and then outline all the benefits of your offer."
+            }
+        },
+        {
+            id: 10,
+            title: "Negotiating Situation 10",
+            text: "You service kilns for cement manufacturers. Competitors are full for the next two months but you have spare capacity; a company urgently needs service.",
+            options: {
+                A: "Carry out the service straight away but charge a little more than your standard fee.",
+                B: "Carry out the service straight away at your standard fee.",
+                C: "Substantially increase your fee, using your strong position.",
+                D: "Decline to change your schedule but offer to carry out the service in about two months at standard fees."
+            }
+        },
+        {
+            id: 11,
+            title: "Negotiating Situation 11",
+            text: "You have started an interior design business and a big builder offers a contract but only at 75% of your quoted rates.",
+            options: {
+                A: "Reject their offer outright.",
+                B: "Accept because the contract will help get your name known.",
+                C: "Demand your full rates for a first-class job.",
+                D: "Offer a small reduction if they guarantee at least one year's work."
+            }
+        },
+        {
+            id: 12,
+            title: "Negotiating Situation 12",
+            text: "You need to replace your car and advertise it for sale. The guide price is Rs. 87,500 in its current condition.",
+            options: {
+                A: "Advertise the car without naming a price.",
+                B: "Advertise at Rs. 87,500 or nearest offer.",
+                C: "Advertise at Rs. 92,500.",
+                D: "Advertise at Rs. 87,500 firm (no offers)."
+            }
+        }
+    ];
+
+    // ================================================================
+    // SCORING CONFIG
+    // ================================================================
+    var ROW_COLUMNS = {
+        1: ['B','A','C','D'],
+        2: ['A','C','D','B'],
+        3: ['B','D','A','C'],
+        4: ['B','A','D','C'],
+        5: ['C','A','D','B'],
+        6: ['D','C','B','A'],
+        7: ['B','A','C','D'],
+        8: ['A','B','D','C'],
+        9: ['D','B','C','A'],
+        10: ['D','B','A','C'],
+        11: ['A','B','C','D'],
+        12: ['D','B','C','A']
+    };
+    var COLUMN_STYLES = ['B', 'C', 'A', 'N'];
+    var STYLE_NAMES = { B: 'Balanced', C: 'Comforting', A: 'Assertive', N: 'Negotiator / Collaborative' };
+    var STYLE_DESCRIPTIONS = {
+        B: 'Balanced (B) – You maintain a steady, fair-minded approach, blending firmness with flexibility.',
+        C: 'Comforting (C) – You emphasise harmony, empathy and support, keeping relationships positive.',
+        A: 'Assertive (A) – You drive for results, speak up clearly and protect your goals strongly.',
+        N: 'Negotiator / Collaborative (N) – You look for trade-offs and creative deals that work for all sides.'
+    };
+    var STYLE_TIPS = {
+        A: [
+            "Pause before responding and ask at least one open question to understand the other side's real concern.",
+            "Clearly separate your non-negotiables from areas where you are flexible.",
+            "Watch tone and body language so your confidence doesn't feel like pressure."
+        ],
+        N: [
+            "Summarise the other side's point of view out loud before you propose solutions.",
+            "Generate two or three options and invite them to choose or combine.",
+            "Set clear limits so collaboration doesn't turn into saying 'yes' to everything."
+        ],
+        B: [
+            "Clarify your top 1–2 priorities so you don't over-balance and lose what you really need.",
+            "When you have enough information, commit to a decision instead of keeping all options open.",
+            "Practise saying 'no' or 'not like this' when a deal feels unfair."
+        ],
+        C: [
+            "Prepare your key ask in advance so you don't soften it too much in the conversation.",
+            "Use 'I' statements: 'I need…' instead of only 'Is it okay if…'.",
+            "Notice when you are about to give in just to avoid discomfort and pause before agreeing."
+        ]
+    };
+    var STYLE_MEANING = {
+        B: 'blend firmness with flexibility and aim for agreements that feel fair to everyone',
+        C: 'focus on harmony, empathy and ensuring people feel heard and supported',
+        A: 'push for a result confidently and take the lead in discussions',
+        N: 'focus on negotiation, discussion and mutual gain'
+    };
+    var STYLE_ADJECTIVES = { A: 'Assertive', N: 'Collaborative', B: 'Balanced / compromising', C: 'Comforting / accommodating' };
+    var STYLE_LOW_PHRASES = {
+        B: 'compromising (Balanced)',
+        C: 'accommodating (Comforting)',
+        A: 'hard-pushing (Assertive)',
+        N: 'deal-making (Negotiator / Collaborative)'
+    };
+    var TOTAL_QUESTIONS = 12;
+    var TOTAL_SECONDS = 10 * 60;
+
+    // ================================================================
+    // STATE
+    // ================================================================
+    var currentIndex = 0;
+    var answers = {};
+    var negStartedAt = null;
+    var negElapsed = 0;
+    var negExpired = false;
+    var timerInterval = null;
+    var isScoring = false;
+    var isPDFGenerating = false;
+    var lastScoreData = null;
+    var suppressPersist = false;
+    var persistDebounceIv = null;
+
+    // User details
+    var gName = '', gPhone = '', gEmail = '', gCompany = '', gDesig = '', gAddress = '';
+
+    // Storage keys
+    var STORAGE_KEY = 'negotiation.session.v1';
+    var FORM_DRAFT_KEY = 'negotiation.formdraft.v1';
+
+    // ================================================================
+    // DOM REFS
+    // ================================================================
+    var userFormSection = document.getElementById('userFormSection');
+    var userDetailsForm = document.getElementById('userDetailsForm');
+    var pageAssessment = document.getElementById('pageAssessment');
+    var pageResults = document.getElementById('pageResults');
+    var questionChip = document.getElementById('questionChip');
+    var situationTitle = document.getElementById('situationTitle');
+    var questionText = document.getElementById('questionText');
+    var optionsContainer = document.getElementById('optionsContainer');
+    var slideError = document.getElementById('slideError');
+    var dotsRow = document.getElementById('dotsRow');
+    var prevBtn = document.getElementById('prevBtn');
+    var nextBtn = document.getElementById('nextBtn');
+    var clearBtn = document.getElementById('clearBtn');
+    var progressFill = document.getElementById('progressFill');
+    var progressLabel = document.getElementById('progressLabel');
+    var progressPercent = document.getElementById('progressPercent');
+    var timerText = document.getElementById('timerText');
+    var timerPill = document.getElementById('timerPill');
+    var resultsPanel = document.getElementById('resultsPanel');
+    var topStyleTag = document.getElementById('topStyleTag');
+    var styleDescEl = document.getElementById('styleDescription');
+    var answeredHint = document.getElementById('answeredHint');
+    var summaryBlock = document.getElementById('summaryBlock');
+    var tipsBlock = document.getElementById('tipsBlock');
+    var hbarB = document.getElementById('hbarB');
+    var hbarC = document.getElementById('hbarC');
+    var hbarA = document.getElementById('hbarA');
+    var hbarN = document.getElementById('hbarN');
+    var scoreTextB = document.getElementById('scoreTextB');
+    var scoreTextC = document.getElementById('scoreTextC');
+    var scoreTextA = document.getElementById('scoreTextA');
+    var scoreTextN = document.getElementById('scoreTextN');
+    var pillB = document.getElementById('pillB');
+    var pillC = document.getElementById('pillC');
+    var pillA = document.getElementById('pillA');
+    var pillN = document.getElementById('pillN');
+    var retakeBtn = document.getElementById('retakeBtn');
+    var retakeBtnTop = document.getElementById('retakeBtnTop');
+    var hdrBar = document.getElementById('hdrBar');
+
+    // ================================================================
+    // UTILITY FUNCTIONS
+    // ================================================================
+    function esc(s) {
+        return String(s == null ? '' : s)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function markInvalid(id) { var el = document.getElementById(id); if (el) el.classList.add('input-invalid'); }
+    function clearInvalid(id) { var el = document.getElementById(id); if (el) el.classList.remove('input-invalid'); }
+
+    function checkIndianMobile(v) {
+        if (!v) return { ok: false, msg: 'Please enter your phone number.' };
+        if (!/^[6-9][0-9]{9}$/.test(v)) return { ok: false, msg: 'Please enter a valid 10-digit mobile number starting with 6, 7, 8 or 9.' };
+        if (/^(\d)\1{9}$/.test(v)) return { ok: false, msg: 'Please enter a real mobile number — this does not look genuine.' };
+        if ('0123456789'.indexOf(v) !== -1 || '9876543210'.indexOf(v) !== -1) {
+            return { ok: false, msg: 'Please enter a real mobile number — this does not look genuine.' };
+        }
+        return { ok: true };
+    }
+
+    function isReasonableEmail(s) {
+        if (!s || s.length > 254) return false;
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+    }
+
+    function formatTime(sec) {
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function showFormSummary(msgs) {
+        var box = document.getElementById('formSummary');
+        if (!box) return;
+        box.innerHTML = '';
+        var h = document.createElement('strong');
+        h.textContent = 'Please correct the following:';
+        box.appendChild(h);
+        msgs.forEach(function(m) {
+            box.appendChild(document.createElement('br'));
+            box.appendChild(document.createTextNode('• ' + m));
+        });
+        box.style.display = 'block';
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function clearFormSummary() { var b = document.getElementById('formSummary'); if (b) b.style.display = 'none'; }
+
+    function showSubmitStatus(msg, kind) {
+        var el = document.getElementById('submitStatus');
+        if (!el) return;
+        el.className = 'submit-status' + (kind === 'success' ? ' success' : '');
+        el.innerHTML = '';
+        String(msg).split('\n').forEach(function(line, i) {
+            if (i > 0) el.appendChild(document.createElement('br'));
+            el.appendChild(document.createTextNode(line));
+        });
+        el.style.display = 'block';
+    }
+
+    function clearSubmitStatus() { var el = document.getElementById('submitStatus'); if (el) { el.style.display = 'none'; el.innerHTML = ''; } }
+
+    // ================================================================
+    // FORM DRAFT
+    // ================================================================
+    function gv(id) { var el = document.getElementById(id); return el ? el.value : ''; }
+
+    function saveFormDraft() {
+        try {
+            localStorage.setItem(FORM_DRAFT_KEY, JSON.stringify({
+                v: 1,
+                u_name: gv('u_name'), u_phone: gv('u_phone'), u_email: gv('u_email'),
+                u_company: gv('u_company'), u_designation: gv('u_designation'), u_address: gv('u_address'),
+                savedAt: Date.now()
+            }));
+        } catch (e) {}
+    }
+
+    function restoreFormDraft() {
+        try {
+            var raw = localStorage.getItem(FORM_DRAFT_KEY);
+            if (!raw) return;
+            var d = JSON.parse(raw);
+            if (!d || d.v !== 1) return;
+            if (Date.now() - (d.savedAt || 0) > 2 * 60 * 60 * 1000) { localStorage.removeItem(FORM_DRAFT_KEY); return; }
+            ['u_name','u_phone','u_email','u_company','u_designation','u_address'].forEach(function(id) {
+                var el = document.getElementById(id);
+                if (el && typeof d[id] === 'string' && d[id] !== '') el.value = d[id];
+            });
+        } catch (e) {}
+    }
+
+    function clearFormDraft() { try { localStorage.removeItem(FORM_DRAFT_KEY); } catch (e) {} }
+
+    // ================================================================
+    // USER FORM
+    // ================================================================
+    (function wireForm() {
+        restoreFormDraft();
+
+        var pl = document.getElementById('privacyLink');
+        if (pl) pl.addEventListener('click', function() { try { saveFormDraft(); } catch(e) {} });
+
+        var phone = document.getElementById('u_phone');
+        var phoneErr = document.getElementById('phoneError');
+        if (phone) {
+            phone.addEventListener('input', function() {
+                var cleaned = phone.value.replace(/[^0-9]/g, '').slice(0, 10);
+                if (cleaned !== phone.value) phone.value = cleaned;
+                if (phoneErr) phoneErr.style.display = 'none';
+                clearInvalid('u_phone');
+                var pw = document.getElementById('phone-wrap');
+                if (pw) pw.classList.remove('input-invalid');
+                saveFormDraft();
+            });
+        }
+
+        ['u_name','u_email','u_company','u_designation','u_address'].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (!el) return;
+            el.addEventListener('input', function() { clearInvalid(id); saveFormDraft(); });
+            el.addEventListener('blur', function() {
+                var t = el.value.replace(/^\s+/, '').replace(/\s+$/, '');
+                if (t !== el.value) { el.value = t; saveFormDraft(); }
+            });
+        });
+
+        var consent = document.getElementById('u_consent');
+        if (consent) consent.addEventListener('change', function() { clearInvalid('u_consent'); });
+
+        userDetailsForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            var failures = [];
+            var name = document.getElementById('u_name').value.trim();
+            if (name.length < 2) { markInvalid('u_name'); failures.push('Please enter your full name.'); }
+            else if (!/^[A-Za-z][A-Za-z\s.'\-]{1,}$/.test(name)) {
+                markInvalid('u_name');
+                failures.push('Name should contain only letters, spaces, hyphens and apostrophes.');
+            }
+
+            var phoneValue = phone.value.trim();
+            var phoneChk = checkIndianMobile(phoneValue);
+            if (!phoneChk.ok) {
+                if (phoneErr) { phoneErr.textContent = phoneChk.msg; phoneErr.style.display = 'block'; }
+                markInvalid('u_phone');
+                var pw = document.getElementById('phone-wrap');
+                if (pw) pw.classList.add('input-invalid');
+                failures.push(phoneChk.msg);
+            }
+
+            var email = document.getElementById('u_email').value.trim();
+            if (!isReasonableEmail(email)) { markInvalid('u_email'); failures.push('Please enter a valid email address.'); }
+
+            var company = document.getElementById('u_company').value.trim();
+            if (company.length < 2) { markInvalid('u_company'); failures.push('Please enter your company or organization.'); }
+            else if (/[<>{}\\|/*]/.test(company)) { markInvalid('u_company'); failures.push('Company name contains invalid characters.'); }
+            else if (!/[A-Za-z]/.test(company)) { markInvalid('u_company'); failures.push('Company / organisation must include letters, not only numbers.'); }
+
+            var desig = document.getElementById('u_designation').value.trim();
+            if (desig.length < 2) { markInvalid('u_designation'); failures.push('Please enter your designation or role.'); }
+            else if (/[<>{}\\|/*]/.test(desig)) { markInvalid('u_designation'); failures.push('Designation contains invalid characters.'); }
+            else if (!/[A-Za-z]/.test(desig)) { markInvalid('u_designation'); failures.push('Designation must include letters, not only numbers.'); }
+
+            var address = document.getElementById('u_address').value.trim();
+            if (address.length < 5) { markInvalid('u_address'); failures.push('Please enter your full address (at least 5 characters).'); }
+            else if (/[<>{}\\|*]/.test(address)) { markInvalid('u_address'); failures.push('Address contains invalid characters.'); }
+
+            if (!consent.checked) { markInvalid('u_consent'); failures.push('Please consent to proceed.'); }
+
+            if (failures.length) { showFormSummary(failures); return; }
+            clearFormSummary();
+
+            gName = name;
+            gPhone = '+91 ' + phoneValue;
+            gEmail = email;
+            gCompany = company;
+            gDesig = desig;
+            gAddress = address;
+
+            clearFormDraft();
+            userFormSection.classList.add('page-hidden');
+            pageAssessment.classList.remove('page-hidden');
+            pageAssessment.classList.add('page-visible');
+            negStartedAt = Date.now();
+            negElapsed = 0;
+            negExpired = false;
+            startTimer();
+            persistSnapshot();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    })();
+
+    // ================================================================
+    // TIMER
+    // ================================================================
+    function startTimer(resume) {
+        if (!resume || !negStartedAt) negStartedAt = Date.now() - (negElapsed * 1000);
+        timerText.style.color = '#1a1a1a';
+        timerPill.classList.remove('warning');
+        if (timerInterval) clearInterval(timerInterval);
+        var paint = function() {
+            negElapsed = Math.max(0, Math.floor((Date.now() - negStartedAt) / 1000));
+            if (negElapsed >= TOTAL_SECONDS) {
+                timerText.textContent = formatTime(TOTAL_SECONDS);
+                handleTimeUp();
+                return;
+            }
+            timerText.textContent = formatTime(negElapsed);
+            if (negElapsed >= TOTAL_SECONDS - 60) {
+                timerText.style.color = '#b91c1c';
+                timerPill.classList.add('warning');
+            }
+        };
+        paint();
+        timerInterval = setInterval(paint, 1000);
+    }
+
+    function handleTimeUp() {
+        if (negExpired) return;
+        negExpired = true;
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        suppressPersist = true;
+        clearStoredSession();
+        var host = pageAssessment;
+        if (host) {
+            host.innerHTML =
+                '<div class="timeout-box">' +
+                '<div class="icon">⏱</div>' +
+                '<h2>Time\'s up</h2>' +
+                '<p>The 10-minute time limit for this assessment has been reached, so it has been closed.</p>' +
+                '<p style="margin-top:6px;font-size:0.9rem;">Your responses were not scored. Tap "Start over" below to take the assessment again.</p>' +
+                '<button type="button" id="timeUpRestartBtn" class="btn-restart">Start over</button>' +
+                '</div>';
+            var rb = document.getElementById('timeUpRestartBtn');
+            if (rb) rb.addEventListener('click', function() { location.reload(); });
+            host.classList.remove('page-hidden');
+            host.classList.add('page-visible');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ================================================================
+    // DOTS
+    // ================================================================
+    function buildDots() {
+        dotsRow.innerHTML = '';
+        SITUATIONS.forEach(function(s, index) {
+            var dot = document.createElement('div');
+            dot.className = 'dot';
+            dot.dataset.index = index;
+            dot.textContent = s.id;
+            dot.addEventListener('click', function() {
+                currentIndex = index;
+                slideError.classList.add('hidden');
+                renderQuestion();
+            });
+            dotsRow.appendChild(dot);
+        });
+        updateDots();
+    }
+
+    function updateDots() {
+        dotsRow.querySelectorAll('.dot').forEach(function(dot) {
+            var idx = Number(dot.dataset.index);
+            var hasAnswer = !!answers[SITUATIONS[idx].id];
+            dot.classList.remove('current', 'answered', 'pending');
+            if (idx === currentIndex) dot.classList.add('current');
+            else if (hasAnswer) dot.classList.add('answered');
+            else dot.classList.add('pending');
+        });
+    }
+
+    // ================================================================
+    // QUESTION RENDERING
+    // ================================================================
+    function renderQuestion() {
+        var s = SITUATIONS[currentIndex];
+        questionChip.textContent = 'Situation ' + s.id;
+        situationTitle.textContent = s.title;
+        questionText.textContent = s.text;
+        optionsContainer.innerHTML = '';
+
+        var currentAnswer = answers[s.id];
+        var letters = ['A', 'B', 'C', 'D'];
+
+        letters.forEach(function(letter) {
+            var label = document.createElement('label');
+            label.className = 'option-pill';
+            var input = document.createElement('input');
+            input.type = 'radio';
+            input.name = 'qCurrent';
+            input.value = letter;
+            if (currentAnswer === letter) {
+                input.checked = true;
+                label.classList.add('selected');
+            }
+            input.addEventListener('change', function() {
+                answers[s.id] = letter;
+                slideError.classList.add('hidden');
+                optionsContainer.querySelectorAll('.option-pill').forEach(function(p) {
+                    p.classList.remove('selected');
+                });
+                label.classList.add('selected');
+                updateProgress();
+                updateDots();
+                persistSnapshotDebounced();
+            });
+            var spanLabel = document.createElement('div');
+            spanLabel.className = 'option-label';
+            spanLabel.textContent = letter + '.';
+            var spanText = document.createElement('div');
+            spanText.className = 'option-text';
+            spanText.textContent = s.options[letter];
+            label.appendChild(input);
+            label.appendChild(spanLabel);
+            label.appendChild(spanText);
+            optionsContainer.appendChild(label);
+        });
+
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.textContent = currentIndex === SITUATIONS.length - 1 ? 'Finish & Score' : 'Next →';
+        updateProgress();
+        updateDots();
+    }
+
+    function updateProgress() {
+        var answeredCount = Object.keys(answers).length;
+        var total = SITUATIONS.length;
+        var pct = Math.round((answeredCount / total) * 100);
+        progressLabel.textContent = 'Question ' + (currentIndex + 1) + ' of ' + total;
+        progressPercent.textContent = String(pct).padStart(2, '0') + '%';
+        progressFill.style.width = pct + '%';
+        if (hdrBar) hdrBar.style.width = pct + '%';
+    }
+
+    // ================================================================
+    // NAVIGATION
+    // ================================================================
+    prevBtn.addEventListener('click', function() {
+        slideError.classList.add('hidden');
+        if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    });
+
+    nextBtn.addEventListener('click', function() {
+        var s = SITUATIONS[currentIndex];
+        if (!answers[s.id]) {
+            slideError.textContent = 'Please select an option before continuing.';
+            slideError.classList.remove('hidden');
+            return;
+        }
+        slideError.classList.add('hidden');
+        if (currentIndex === SITUATIONS.length - 1) {
+            scoreTest();
+        } else {
+            currentIndex++;
+            renderQuestion();
+        }
+    });
+
+    clearBtn.addEventListener('click', function() {
+        var s = SITUATIONS[currentIndex];
+        delete answers[s.id];
+        renderQuestion();
+        persistSnapshotDebounced();
+    });
+
+    // ================================================================
+    // SCORING (Client-side)
+    // ================================================================
+    function scoreTest() {
+        if (isScoring) return;
+        isScoring = true;
+
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+
+        var loadingEl = document.createElement('div');
+        loadingEl.className = 'score-loading';
+        loadingEl.innerHTML = '<div class="score-loader"></div><div class="score-loading-text">Analysing your responses…</div>';
+        document.body.appendChild(loadingEl);
+
+        // Calculate scores
+        var scores = { B: 0, C: 0, A: 0, N: 0 };
+        var answered = 0;
+        var situationResults = {};
+
+        for (var id = 1; id <= TOTAL_QUESTIONS; id++) {
+            var ans = answers[id] || null;
+            var colIndex = -1;
+            if (ans) {
+                var row = ROW_COLUMNS[id];
+                var idx = row.indexOf(ans);
+                if (idx !== -1) {
+                    colIndex = idx;
+                    var style = COLUMN_STYLES[idx];
+                    scores[style]++;
+                    answered++;
+                }
+            }
+            situationResults[id] = { chosen: ans, colIndex: colIndex };
+        }
+
+        // Ring counts
+        var ringCounts = [0, 0, 0, 0];
+        for (var i = 1; i <= 12; i++) {
+            if (situationResults[i].colIndex >= 0) {
+                ringCounts[situationResults[i].colIndex]++;
+            }
+        }
+
+        // Dominant style
+        var maxScore = Math.max(scores.B, scores.C, scores.A, scores.N);
+        var topStyles = [];
+        var styleCodes = ['B', 'C', 'A', 'N'];
+        styleCodes.forEach(function(code) {
+            if (scores[code] === maxScore) topStyles.push(code);
+        });
+
+        var sortedCodes = styleCodes.slice().sort(function(a, b) { return scores[b] - scores[a]; });
+        var primaryCode = sortedCodes[0];
+        var secondaryCode = sortedCodes.length > 1 ? sortedCodes[1] : null;
+
+        var topStyleLabel, styleDescription;
+        if (topStyles.length === 1) {
+            topStyleLabel = 'Dominant style: ' + STYLE_NAMES[primaryCode] + ' (' + primaryCode + ')  •  ' + scores[primaryCode] + ' of ' + TOTAL_QUESTIONS;
+            styleDescription = STYLE_DESCRIPTIONS[primaryCode];
+        } else {
+            var names = topStyles.map(function(code) { return STYLE_NAMES[code] + ' (' + code + ')'; });
+            topStyleLabel = 'Blended style: ' + names.join(', ') + '  •  ' + maxScore + ' of ' + TOTAL_QUESTIONS + ' each';
+            styleDescription = 'You draw on more than one negotiation style and can switch depending on the situation.';
+        }
+
+        var answeredHintText;
+        if (answered === TOTAL_QUESTIONS) {
+            answeredHintText = 'All 12 situations were answered. Scores match official worksheet logic.';
+        } else {
+            answeredHintText = 'You answered ' + answered + ' of ' + TOTAL_QUESTIONS + ' situations. Bars still use /12 scale, so consider retaking for full accuracy.';
+        }
+
+        // Summary
+        var primaryAdj = STYLE_ADJECTIVES[primaryCode] || STYLE_NAMES[primaryCode];
+        var primaryMeaning = STYLE_MEANING[primaryCode];
+        var secondaryLine = '';
+        if (secondaryCode && scores[secondaryCode] > 0 && secondaryCode !== primaryCode) {
+            var secAdj = STYLE_ADJECTIVES[secondaryCode] || STYLE_NAMES[secondaryCode];
+            secondaryLine = 'with a strong <strong>' + secondaryCode + ' — ' + secAdj + ' tendency</strong>.';
+        }
+        var lowestCodes = sortedCodes.slice(2);
+        var lowSentence = '';
+        if (lowestCodes.length >= 2) {
+            var low1 = lowestCodes[0];
+            var low2 = lowestCodes[1];
+            lowSentence = 'You are not too ' + STYLE_LOW_PHRASES[low1] + ' and least likely to be ' + STYLE_LOW_PHRASES[low2] + ' unless needed.';
+        } else if (lowestCodes.length === 1) {
+            var low = lowestCodes[0];
+            lowSentence = 'You are relatively less driven by ' + STYLE_LOW_PHRASES[low] + ' unless needed.';
+        }
+        var hasSec = (secondaryCode && scores[secondaryCode] > 0 && secondaryCode !== primaryCode);
+        var secAdj2 = hasSec ? (STYLE_ADJECTIVES[secondaryCode] || STYLE_NAMES[secondaryCode]) : '';
+        var meaningLine = 'Meaning — you ' + primaryMeaning +
+            (hasSec ? ', but also show a ' + secAdj2.toLowerCase() + ' side in some situations.' : '.');
+
+        var summaryHtml = '<h3>SUMMARY OF YOUR NEGOTIATION STYLE</h3><p>' +
+            'You are primarily:<br><strong>' + primaryCode + ' — ' + primaryAdj + ' negotiator</strong><br>' +
+            (secondaryLine ? secondaryLine + '<br><br>' : '<br>') +
+            meaningLine + '<br>' +
+            (lowSentence ? lowSentence : '') +
+            '</p>';
+
+        // Tips
+        var tipsHtml = '';
+        if (primaryCode && STYLE_TIPS[primaryCode]) {
+            var tipList = STYLE_TIPS[primaryCode].map(function(t) { return '<li>' + t + '</li>'; }).join('');
+            var secAdj3 = hasSec ? STYLE_ADJECTIVES[secondaryCode].toLowerCase() : '';
+            var bonusLine = hasSec ? '<br><strong>Bonus:</strong> Lean on your ' + secAdj3 + ' side when the other person needs more of that style.' : '';
+            tipsHtml = '<h3>PRACTICAL TIPS TO USE YOUR STYLE BETTER</h3>' +
+                '<p>Based on your primary style, try these in your next negotiation:</p>' +
+                '<ul>' + tipList + '</ul>' +
+                '<p>' + bonusLine + '</p>';
+        }
+
+        // Selected Actions
+        var selectedActions = [];
+        for (var sId = 1; sId <= 12; sId++) {
+            selectedActions.push({ id: sId, chosen: situationResults[sId].chosen || '-' });
+        }
+
+        // Style Analysis Rows
+        var styleAnalysisRows = [];
+        for (var rId = 1; rId <= 12; rId++) {
+            styleAnalysisRows.push({
+                id: rId,
+                columns: ROW_COLUMNS[rId],
+                chosen: situationResults[rId].chosen || null,
+                colIndex: situationResults[rId].colIndex
+            });
+        }
+
+        var maxRing = Math.max(ringCounts[0], ringCounts[1], ringCounts[2], ringCounts[3]);
+        var domStyles = [];
+        for (var ci = 0; ci < 4; ci++) {
+            if (ringCounts[ci] === maxRing) domStyles.push(COLUMN_STYLES[ci]);
+        }
+        var dominantStyleText = 'Dominant Negotiating Style: ' + (domStyles.length ? domStyles.join(', ') : '—');
+
+        var scoreData = {
+            scores: scores,
+            answered: answered,
+            totalQuestions: TOTAL_QUESTIONS,
+            topStyleLabel: topStyleLabel,
+            styleDescription: styleDescription,
+            answeredHint: answeredHintText,
+            ringCounts: ringCounts,
+            dominantStyleText: dominantStyleText,
+            summaryHtml: summaryHtml,
+            tipsHtml: tipsHtml,
+            selectedActions: selectedActions,
+            styleAnalysisRows: styleAnalysisRows
+        };
+
+        lastScoreData = scoreData;
+
+        // Render results
+        renderResults(scoreData);
+
+        loadingEl.remove();
+        isScoring = false;
+
+        pageAssessment.classList.remove('page-visible');
+        pageAssessment.classList.add('page-hidden');
+        pageResults.classList.remove('page-hidden');
+        pageResults.classList.add('page-visible');
+
+        resultsPanel.classList.remove('hidden');
+        setTimeout(function() {
+            resultsPanel.classList.add('show');
+        }, 50);
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Auto-generate PDF
+        setTimeout(function() { generateAndSavePDF(); }, 800);
+    }
+
+    // ================================================================
+    // RENDER RESULTS
+    // ================================================================
+    function renderResults(data) {
+        var total = data.totalQuestions;
+
+        hbarB.style.width = (data.scores.B / total * 100) + '%';
+        hbarC.style.width = (data.scores.C / total * 100) + '%';
+        hbarA.style.width = (data.scores.A / total * 100) + '%';
+        hbarN.style.width = (data.scores.N / total * 100) + '%';
+
+        scoreTextB.textContent = data.scores.B + ' / ' + total;
+        scoreTextC.textContent = data.scores.C + ' / ' + total;
+        scoreTextA.textContent = data.scores.A + ' / ' + total;
+        scoreTextN.textContent = data.scores.N + ' / ' + total;
+
+        pillB.textContent = 'Balanced (B): ' + data.scores.B;
+        pillC.textContent = 'Comforting (C): ' + data.scores.C;
+        pillA.textContent = 'Assertive (A): ' + data.scores.A;
+        pillN.textContent = 'Negotiator / Collaborative (N): ' + data.scores.N;
+
+        topStyleTag.textContent = data.topStyleLabel;
+        styleDescEl.textContent = data.styleDescription;
+        answeredHint.textContent = data.answeredHint;
+
+        // User details
+        var nowStr = new Date().toLocaleString('en-IN', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
+        var reportDetails = document.getElementById('reportUserDetails');
+        if (reportDetails) {
+            reportDetails.innerHTML =
+                '<div class="detail-item"><div class="detail-label">Name:</div><div class="detail-value">' + esc(gName) + '</div></div>' +
+                '<div class="detail-item"><div class="detail-label">Email:</div><div class="detail-value">' + esc(gEmail) + '</div></div>' +
+                '<div class="detail-item"><div class="detail-label">Phone:</div><div class="detail-value">' + esc(gPhone) + '</div></div>' +
+                '<div class="detail-item"><div class="detail-label">Company:</div><div class="detail-value">' + esc(gCompany) + '</div></div>' +
+                '<div class="detail-item"><div class="detail-label">Designation:</div><div class="detail-value">' + esc(gDesig) + '</div></div>' +
+                '<div class="detail-item"><div class="detail-label">Address:</div><div class="detail-value">' + esc(gAddress) + '</div></div>' +
+                '<div class="detail-item"><div class="detail-label">Generated:</div><div class="detail-value">' + esc(nowStr) + '</div></div>';
+        }
+
+        // Selected Actions
+        var selBody = document.querySelector('#selectedActionsTable tbody');
+        if (selBody) {
+            selBody.innerHTML = '';
+            data.selectedActions.forEach(function(row) {
+                var tr = document.createElement('tr');
+                tr.innerHTML = '<td>' + row.id + '</td><td>' + esc(row.chosen) + '</td>';
+                selBody.appendChild(tr);
+            });
+        }
+
+        // Style Analysis
+        var styleBody = document.querySelector('#styleAnalysisTable tbody');
+        if (styleBody) {
+            styleBody.innerHTML = '';
+            data.styleAnalysisRows.forEach(function(row) {
+                var tr = document.createElement('tr');
+                var td1 = document.createElement('td');
+                td1.textContent = row.id;
+                tr.appendChild(td1);
+                row.columns.forEach(function(letter) {
+                    var td = document.createElement('td');
+                    if (row.chosen === letter) {
+                        td.innerHTML = '<span class="circle">' + letter + '</span>';
+                    } else {
+                        td.textContent = letter;
+                    }
+                    tr.appendChild(td);
+                });
+                styleBody.appendChild(tr);
+            });
+            document.getElementById('ring1').textContent = data.ringCounts[0];
+            document.getElementById('ring2').textContent = data.ringCounts[1];
+            document.getElementById('ring3').textContent = data.ringCounts[2];
+            document.getElementById('ring4').textContent = data.ringCounts[3];
+            document.getElementById('dominantStyleText').textContent = data.dominantStyleText;
+        }
+
+        // Summary & Tips
+        summaryBlock.innerHTML = data.summaryHtml;
+        summaryBlock.classList.remove('hidden');
+        tipsBlock.innerHTML = data.tipsHtml;
+        tipsBlock.classList.remove('hidden');
+    }
+
+    // ================================================================
+    // PDF GENERATION
+    // ================================================================
+    function generateAndSavePDF() {
+        if (isPDFGenerating) return;
+        isPDFGenerating = true;
+
+        var overlay = document.getElementById('pdf-overlay');
+        if (overlay) overlay.classList.add('active');
+
+        var ensureLibs = function() {
+            var ready = function() { return window.jspdf && window.jspdf.jsPDF && typeof window.html2canvas === 'function'; };
+            if (ready()) return Promise.resolve();
+            return new Promise(function(resolve, reject) {
+                var start = Date.now();
+                var iv = setInterval(function() {
+                    if (ready()) { clearInterval(iv); resolve(); }
+                    else if (Date.now() - start > 5000) { clearInterval(iv); reject(new Error('PDF libraries failed to load.')); }
+                }, 100);
+            });
+        };
+
+        ensureLibs().then(function() {
+            var cleanName = gName.replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_\-]/g, '_');
+            var today = new Date().toISOString().split('T')[0];
+            var filename = 'Negotiation_Assessment_' + (cleanName || 'participant') + '_' + today + '.pdf';
+
+            var element1 = document.getElementById('pdfPage1');
+            var element2 = document.getElementById('pdfPage2');
+            var opt = { scale: 2, useCORS: true, backgroundColor: null, windowWidth: 1280, logging: false };
+
+            var pageWidth = 210, pageHeight = 297, margin = 10;
+            var contentWidth = pageWidth - (margin * 2);
+
+            var addToPDF = function(canvas, doc, isFirst) {
+                var imgData = canvas.toDataURL('image/jpeg', 1.0);
+                var imgProps = doc.getImageProperties(imgData);
+                var imgHeight = (imgProps.height * contentWidth) / imgProps.width;
+                if (!isFirst) doc.addPage();
+                doc.setFillColor(255, 255, 255);
+                doc.rect(0, 0, pageWidth, pageHeight, 'F');
+                doc.setDrawColor(0, 0, 0);
+                doc.setLineWidth(1);
+                doc.rect(0, 0, pageWidth, pageHeight, 'S');
+                doc.addImage(imgData, 'JPEG', margin, margin, contentWidth, imgHeight);
+            };
+
+            return Promise.all([
+                html2canvas(element1, opt),
+                html2canvas(element2, opt)
+            ]).then(function(canvases) {
+                var jsPDFCtor = window.jspdf.jsPDF;
+                var doc = new jsPDFCtor('p', 'mm', 'a4');
+                addToPDF(canvases[0], doc, true);
+                addToPDF(canvases[1], doc, false);
+
+                var pdfBlob = doc.output('blob');
+                var downloadLink = document.createElement('a');
+                downloadLink.href = URL.createObjectURL(pdfBlob);
+                downloadLink.download = filename;
+                document.body.appendChild(downloadLink);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+                URL.revokeObjectURL(downloadLink.href);
+
+                if (overlay) overlay.classList.remove('active');
+                showSubmitStatus('✓ Your report has been downloaded successfully!', 'success');
+                isPDFGenerating = false;
+            });
+        }).catch(function(err) {
+            if (overlay) overlay.classList.remove('active');
+            showSubmitStatus('PDF generation failed: ' + (err.message || 'unknown') + '. Please try again.', 'error');
+            isPDFGenerating = false;
+        });
+    }
+
+    // ================================================================
+    // RETAKE
+    // ================================================================
+    function retakeAll() {
+        for (var key in answers) delete answers[key];
+        currentIndex = 0;
+        isScoring = false;
+        isPDFGenerating = false;
+
+        resultsPanel.classList.add('hidden');
+        resultsPanel.classList.remove('show');
+        summaryBlock.classList.add('hidden');
+        summaryBlock.innerHTML = '';
+        tipsBlock.classList.add('hidden');
+        tipsBlock.innerHTML = '';
+        topStyleTag.textContent = '';
+        styleDescEl.textContent = '';
+        answeredHint.textContent = '';
+
+        hbarB.style.width = '0%';
+        hbarC.style.width = '0%';
+        hbarA.style.width = '0%';
+        hbarN.style.width = '0%';
+        scoreTextB.textContent = '0 / 12';
+        scoreTextC.textContent = '0 / 12';
+        scoreTextA.textContent = '0 / 12';
+        scoreTextN.textContent = '0 / 12';
+        pillB.textContent = 'Balanced (B): 0';
+        pillC.textContent = 'Comforting (C): 0';
+        pillA.textContent = 'Assertive (A): 0';
+        pillN.textContent = 'Negotiator / Collaborative (N): 0';
+
+        var selBody = document.querySelector('#selectedActionsTable tbody');
+        if (selBody) selBody.innerHTML = '';
+        var styleBody = document.querySelector('#styleAnalysisTable tbody');
+        if (styleBody) styleBody.innerHTML = '';
+        document.getElementById('ring1').textContent = '0';
+        document.getElementById('ring2').textContent = '0';
+        document.getElementById('ring3').textContent = '0';
+        document.getElementById('ring4').textContent = '0';
+        document.getElementById('dominantStyleText').textContent = '';
+        document.getElementById('reportUserDetails').innerHTML = '';
+        var ss = document.getElementById('submitStatus');
+        if (ss) { ss.style.display = 'none'; ss.innerHTML = ''; }
+
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+        negStartedAt = null;
+        negElapsed = 0;
+        negExpired = false;
+        timerText.textContent = '10:00';
+        timerText.style.color = '#1a1a1a';
+        timerPill.classList.remove('warning');
+
+        clearStoredSession();
+
+        ['u_name','u_phone','u_email','u_company','u_designation','u_address'].forEach(function(id) {
+            var el = document.getElementById(id);
+            if (el) el.value = '';
+        });
+        var consent = document.getElementById('u_consent');
+        if (consent) consent.checked = false;
+
+        buildDots();
+        renderQuestion();
+
+        pageResults.classList.remove('page-visible');
+        pageResults.classList.add('page-hidden');
+        pageAssessment.classList.remove('page-visible');
+        pageAssessment.classList.add('page-hidden');
+        userFormSection.classList.remove('page-hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    retakeBtn.addEventListener('click', retakeAll);
+    retakeBtnTop.addEventListener('click', retakeAll);
+
+    // ================================================================
+    // PERSISTENCE
+    // ================================================================
+    function persistSnapshotDebounced() {
+        if (persistDebounceIv) clearTimeout(persistDebounceIv);
+        persistDebounceIv = setTimeout(persistSnapshot, 400);
+    }
+
+    function persistSnapshot() {
+        if (suppressPersist) return;
+        if (pageAssessment.classList.contains('page-hidden')) return;
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                v: 1,
+                currentIndex: currentIndex,
+                answers: answers,
+                startedAt: negStartedAt,
+                user: { name: gName, phone: gPhone, email: gEmail, company: gCompany, designation: gDesig, address: gAddress },
+                savedAt: Date.now()
+            }));
+        } catch (e) {}
+    }
+
+    function clearStoredSession() {
+        if (persistDebounceIv) clearTimeout(persistDebounceIv);
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    }
+
+    function getNavType() {
+        try {
+            var en = performance.getEntriesByType('navigation');
+            if (en && en.length) return en[0].type;
+        } catch (e) {}
+        try {
+            var t = (performance.navigation || {}).type;
+            if (t === 1) return 'reload';
+            if (t === 2) return 'back_forward';
+        } catch (e) {}
+        return 'navigate';
+    }
+
+    function loadStoredSnapshot() {
+        try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return null;
+            var snap = JSON.parse(raw);
+            if (!snap || snap.v !== 1) return null;
+            var nav = getNavType();
+            if (nav !== 'reload' && nav !== 'back_forward') { localStorage.removeItem(STORAGE_KEY); return null; }
+            if (Date.now() - (snap.savedAt || 0) > 60 * 60 * 1000) { localStorage.removeItem(STORAGE_KEY); return null; }
+            if (!snap.user || !snap.user.name) { localStorage.removeItem(STORAGE_KEY); return null; }
+            return snap;
+        } catch (e) { try { localStorage.removeItem(STORAGE_KEY); } catch (e2) {} return null; }
+    }
+
+    function restoreFromSnapshot(snap) {
+        var u = snap.user || {};
+        gName = u.name || '';
+        gPhone = u.phone || '';
+        gEmail = u.email || '';
+        gCompany = u.company || '';
+        gDesig = u.designation || '';
+        gAddress = u.address || '';
+
+        var setV = function(id, v) {
+            var el = document.getElementById(id);
+            if (el && typeof v === 'string') el.value = v;
+        };
+        setV('u_name', gName);
+        setV('u_phone', (gPhone || '').replace(/^\+91\s*/, ''));
+        setV('u_email', gEmail);
+        setV('u_company', gCompany);
+        setV('u_designation', gDesig);
+        setV('u_address', gAddress);
+        var cc = document.getElementById('u_consent');
+        if (cc) cc.checked = true;
+
+        if (snap.answers && typeof snap.answers === 'object') {
+            Object.keys(snap.answers).forEach(function(k) {
+                answers[k] = snap.answers[k];
+            });
+        }
+
+        currentIndex = (typeof snap.currentIndex === 'number' && snap.currentIndex >= 0 && snap.currentIndex < SITUATIONS.length) ? snap.currentIndex : 0;
+        negStartedAt = (typeof snap.startedAt === 'number') ? snap.startedAt : Date.now();
+        negElapsed = Math.max(0, Math.floor((Date.now() - negStartedAt) / 1000));
+        negExpired = false;
+
+        userFormSection.classList.add('page-hidden');
+        pageAssessment.classList.remove('page-hidden');
+        pageAssessment.classList.add('page-visible');
+
+        buildDots();
+        renderQuestion();
+
+        if (negElapsed >= TOTAL_SECONDS) { handleTimeUp(); return; }
+        startTimer(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function bindResume() {
+        var snap = loadStoredSnapshot();
+        if (!snap) return;
+        var card = document.getElementById('resumeCard');
+        if (!card) return;
+        card.style.display = 'block';
+        document.getElementById('resumeBtn').addEventListener('click', function() {
+            restoreFromSnapshot(snap);
+            card.style.display = 'none';
+        });
+        document.getElementById('discardBtn').addEventListener('click', function() {
+            clearStoredSession();
+            card.style.display = 'none';
+        });
+    }
+
+    // Auto-save periodically
+    setInterval(function() {
+        if (!pageAssessment.classList.contains('page-hidden') && !suppressPersist) persistSnapshot();
+    }, 5000);
+
+    window.addEventListener('beforeunload', function() {
+        try { persistSnapshot(); } catch (e) {}
+    });
+
+    // ================================================================
+    // INIT
+    // ================================================================
+    pageAssessment.classList.remove('page-visible');
+    pageAssessment.classList.add('page-hidden');
+    buildDots();
+    renderQuestion();
+    bindResume();
+
+})();
+</script>
+</body>
+</html>
